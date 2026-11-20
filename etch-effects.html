@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Hiệu ứng khắc và cách kiểm soát" data-title-en="Etch effects and control">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etch effects and control · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="CD, LER and LWR, micro- and macro-loading, residues, over-etch and OES endpoint detection.">
+<meta property="og:title" content="Etch effects and control">
+<meta property="og:description" content="CD, LER and LWR, micro- and macro-loading, residues, over-etch and OES endpoint detection.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="processing.html"><span class="l-vi">Công nghệ chế tạo bán dẫn tiên tiến</span><span class="l-en">Advanced Semiconductor Processing Technology</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 9 · Bài 2</span><span class="l-en">Part 9 · Lesson 2</span></p>
+  <h1><span class="l-vi">Hiệu ứng khắc và cách kiểm soát</span><span class="l-en">Etch effects and control</span></h1>
+  <p class="sub"><span class="l-vi">CD, LER và LWR, tải vi mô và vĩ mô, cặn, khắc quá và phát hiện điểm kết thúc bằng OES.</span><span class="l-en">CD, LER and LWR, micro- and macro-loading, residues, over-etch and OES endpoint detection.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Ngoài tốc độ và độ chọn lọc, một quy trình khắc còn bị đánh giá bởi kích thước tới hạn thực tế, độ nhám mép đường, các hiệu ứng tải, cặn còn lại và cách biết khi nào thì dừng. Bài này đi qua từng hiệu ứng và cách kiểm soát.</p>
+
+<h2 id="v-s1">1. Kích thước tới hạn (CD)</h2>
+<p>CD là kích thước của chi tiết quan trọng nhất (bề rộng cổng, đường kính lỗ tiếp xúc). Thiết kế vẽ hình chữ nhật hoàn hảo, nhưng profile thật sau khắc có thể nghiêng, phình, khía chân, nên "bề rộng" phụ thuộc vào chỗ đo: đỉnh, giữa hay đáy. CD được đo trong dây chuyền bằng CD-SEM nhìn từ trên xuống, hoặc bằng phương pháp quang học (scatterometry), và cắt ngang (SEM, TEM) để kiểm tra profile.</p>
+
+<h2 id="v-s2">2. Độ nhám mép đường (LER) và bề rộng (LWR)</h2>
+<p>LER là độ lệch của một mép đường so với đường thẳng; LWR là dao động của bề rộng dọc theo đường. Nguồn gốc là các hiệu ứng ngẫu nhiên trong thạch bản: nhiễu lượng tử photon (shot noise), phân bố thống kê của chất sinh axit trong cản quang khuếch đại hóa học, bước ngẫu nhiên của axit khi khuếch tán, và kích thước hữu hạn của phân tử polymer khi tráng rửa. Chưa rõ cơ chế nào chiếm ưu thế. Khắc có thể làm nhám tăng hay giảm. LER trở nên quan trọng khi chi tiết cỡ 100 nm trở xuống, vì vài nanomet nhám đã là một phần đáng kể của CD, và là giới hạn chính của điều khiển CD từ nút 65 nm.</p>
+
+<h2 id="v-s3">3. Hiệu ứng tải</h2>
+<p><strong>Tải vi mô (micro-loading, RIE lag)</strong>: tốc độ khắc phụ thuộc kích thước chi tiết. Lỗ và rãnh nhỏ khắc chậm hơn vì chất khắc khó lọt xuống đáy và sản phẩm khó thoát ra. Hạ áp suất giảm hiệu ứng này: quãng đường tự do dài hơn, ion và chất khắc đi thẳng hơn tới đáy, sản phẩm dễ thoát. (Trong một số điều kiện còn có RIE lag ngược: chi tiết nhỏ khắc nhanh hơn.)</p>
+<p><strong>Tải vĩ mô (macro-loading)</strong>: với lượng chất phản ứng cấp vào cố định, tốc độ khắc giảm khi tổng diện tích vật liệu bị khắc trên wafer (hay số wafer trong buồng) tăng, vì chất khắc bị tiêu thụ nhiều hơn. Hệ quả: tốc độ khắc của một lớp phụ thuộc vào mật độ mẫu của từng sản phẩm, và tốc độ tăng vọt khi màng sắp khắc xong (diện tích còn lại nhỏ).</p>
+
+<h2 id="v-s4">4. Cặn</h2>
+<p>Tổ hợp không phù hợp giữa vật liệu và khí có thể để lại rỗ hay cặn trên bề mặt. Ví dụ điển hình là "silicon đen" (black Si, grass): các hạt nhỏ (bụi, oxide, polymer) làm mặt nạ vi mô, mỗi hạt che một điểm trong khi xung quanh bị khắc sâu, để lại rừng gai Si hấp thụ gần hết ánh sáng. Vấn đề nặng hơn khi kích thước nhỏ đi và khi dùng vật liệu mới.</p>
+
+<h2 id="v-s5">5. Khắc quá và phát hiện điểm kết thúc</h2>
+<p>Màng không đều độ dày và tốc độ khắc không đều trên wafer, nên phải khắc quá (over-etch) một khoảng để chắc chắn không còn màng ở chỗ dày nhất. Trong lúc đó, chỗ đã khắc xong tiếp xúc với plasma, nên độ chọn lọc với lớp dưới là then chốt.</p>
+<p><strong>Phát hiện điểm kết thúc bằng phổ phát xạ (OES)</strong>: mỗi nguyên tử, phân tử phát ra các vạch đặc trưng, nên màu plasma thay đổi khi vật liệu đang bị khắc thay đổi. Ví dụ khi khắc SiO₂ bằng plasma flo-carbon, vạch của CO (sản phẩm) giảm khi oxide đã hết. Cảm biến quang theo dõi vạch đó tại chỗ, không xâm lấn, và báo điểm kết thúc; quy trình chuyển sang bước khắc quá với điều kiện chọn lọc cao hơn. Diện tích hở nhỏ (lỗ tiếp xúc) cho tín hiệu yếu, nên khó phát hiện hơn.</p>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p>
+<p>Khi khắc mesa hay vây Ga₂O₃, khó có lớp dừng khắc tự nhiên và tín hiệu OES của Ga yếu, nên chiều sâu thường được điều khiển bằng thời gian và đo lại bằng máy đo bậc hay AFM. Hiệu ứng tải vi mô thấy rõ khi khắc rãnh hẹp cho FinFET Ga₂O₃: rãnh càng hẹp càng nông. Khắc quá lại kéo dài thời gian bắn phá ion lên bề mặt đã lộ ra, nơi sau đó đặt tiếp xúc Schottky (Pearton và cộng sự, 2018).</p></div>
+
+<h2 id="v-s6">6. Bài tập</h2>
+<ol>
+<li>Màng poly-Si 500 nm có độ dày dao động ±5 %, tốc độ khắc 250 nm/phút dao động ±5 %. Cần thời gian khắc bao nhiêu để chắc chắn xong ở mọi điểm? Tương ứng bao nhiêu phần trăm khắc quá so với thời gian danh định?</li>
+<li>Với điều kiện trên và độ chọn lọc poly-Si/SiO₂ = 50, oxide cổng ở điểm khắc xong sớm nhất mất bao nhiêu?</li>
+<li>Vì sao tốc độ khắc thường tăng vọt ngay trước điểm kết thúc?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> Trường hợp xấu nhất: chỗ dày nhất (525 nm) có tốc độ chậm nhất (237,5 nm/phút) xong sau 2,21 phút. Thời gian danh định 500/250 = 2,0 phút, nên khắc quá khoảng 10,5 %; thực tế thêm biên an toàn, ví dụ 20 %.</p>
+<p><strong>2.</strong> Chỗ mỏng nhất (475 nm) có tốc độ nhanh nhất (262,5 nm/phút) xong sau 1,81 phút, rồi tiếp xúc plasma thêm 0,40 phút. Oxide bị khắc với tốc độ 262,5/50 = 5,25 nm/phút, mất khoảng 2,1 nm: rất đáng kể nếu oxide cổng chỉ dày vài nm. Vì thế bước khắc quá dùng điều kiện có độ chọn lọc cao hơn nhiều.</p>
+<p><strong>3.</strong> Hiệu ứng tải vĩ mô: khi phần lớn màng đã khắc xong, diện tích vật liệu còn lại nhỏ nên lượng chất khắc trên một đơn vị diện tích tăng; các chỗ còn sót bị khắc nhanh hơn, và lớp dưới cũng chịu nồng độ chất khắc cao.</p>
+</details>
+
+<h2 id="v-s7">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. S. Hwang, bài giảng <em>Etch Process Effects and Control</em>, Korea Aerospace University.</li>
+<li>J. D. Plummer, M. D. Deal, P. B. Griffin, <em>Silicon VLSI Technology</em>, Prentice Hall (2000), chương 10.</li>
+<li>C. A. Mack, <em>Fundamental Principles of Optical Lithography</em>, Wiley (2007), chương về LER.</li>
+<li>S. J. Pearton et al., <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">Beyond rate and selectivity, an etch process is judged by the real critical dimension, line-edge roughness, loading effects, residues and knowing when to stop. This lesson goes through each effect and how it is controlled.</p>
+
+<h2 id="e-s1">1. Critical dimension (CD)</h2>
+<p>The CD is the size of the most important feature (gate width, contact diameter). The design draws perfect rectangles, but real etched profiles can be sloped, bowed or notched, so the "width" depends on where it is measured: top, middle or bottom. CD is measured in line by top-down CD-SEM or optically (scatterometry), with cross-sections (SEM, TEM) to check the profile.</p>
+
+<h2 id="e-s2">2. Line-edge roughness (LER) and line-width roughness (LWR)</h2>
+<p>LER is the deviation of a line edge from a straight line; LWR is the variation of width along the line. They come from random effects in lithography: photon shot noise, the statistical distribution of photoacid generators in chemically amplified resists, the random walk of acid diffusion, and the finite size of resist polymers during development. Which dominates is unclear. Etching can make roughness better or worse. LER matters for features of about 100 nm and below, where a few nanometres of roughness is a sizeable fraction of the CD, and became the main limit on CD control from the 65 nm node.</p>
+
+<h2 id="e-s3">3. Loading effects</h2>
+<p><strong>Micro-loading (RIE lag)</strong>: the etch rate depends on feature size. Small holes and trenches etch more slowly because etchants struggle to reach the bottom and by-products struggle to escape. Lower pressure reduces the effect: a longer mean free path, more directional ions and etchants reaching the bottom, easier escape of products. (Under some conditions inverse RIE lag occurs: small features etch faster.)</p>
+<p><strong>Macro-loading</strong>: with a fixed supply of reactants, the etch rate falls as the total area of material being etched (or the number of wafers in the chamber) grows, because more etchant is consumed. Consequences: a layer's etch rate depends on each product's pattern density, and the rate shoots up as the film is about to clear (little area left).</p>
+
+<h2 id="e-s4">4. Residues</h2>
+<p>An unsuitable combination of material and gas can leave pits or residue on the surface. A classic example is "black silicon" (grass): small particles (dust, oxide, polymer) act as micro-masks, each protecting a spot while its surroundings are etched deep, leaving a forest of Si spikes that absorbs nearly all light. The problem grows as features shrink and new materials are introduced.</p>
+
+<h2 id="e-s5">5. Over-etch and endpoint detection</h2>
+<p>Film thickness and etch rate are not uniform across the wafer, so some over-etch is needed to be sure no film remains at the thickest spot. Meanwhile, areas that have already cleared are exposed to the plasma, so selectivity to the underlying layer is critical.</p>
+<p><strong>Endpoint detection by optical emission (OES)</strong>: each atom and molecule emits characteristic lines, so the plasma's colour changes when the material being etched changes. For example, when etching SiO₂ in a fluorocarbon plasma, the CO (product) emission drops once the oxide is gone. An optical sensor tracks that line in situ and non-intrusively and flags the endpoint; the recipe then switches to an over-etch step with more selective conditions. Small open areas (contact holes) give weak signals and are harder to detect.</p>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p>
+<p>When etching Ga₂O₃ mesas or fins there is rarely a natural etch stop and the Ga OES signal is weak, so depth is usually controlled by time and checked with a profiler or AFM. Micro-loading shows up clearly in narrow trenches for Ga₂O₃ FinFETs: the narrower the trench, the shallower. Over-etch also prolongs ion bombardment of the exposed surface, where Schottky contacts are later placed (Pearton et al., 2018).</p></div>
+
+<h2 id="e-s6">6. Exercises</h2>
+<ol>
+<li>A 500 nm poly-Si film varies by ±5 % in thickness, and the 250 nm/min etch rate varies by ±5 %. How long must you etch to be sure every point clears? What over-etch percentage is that relative to the nominal time?</li>
+<li>Under those conditions, with a poly-Si/SiO₂ selectivity of 50, how much gate oxide is lost where the film clears first?</li>
+<li>Why does the etch rate often shoot up just before endpoint?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> Worst case: the thickest spot (525 nm) with the slowest rate (237.5 nm/min) clears after 2.21 min. The nominal time is 500/250 = 2.0 min, so about 10.5 % over-etch; in practice add margin, e.g. 20 %.</p>
+<p><strong>2.</strong> The thinnest spot (475 nm) with the fastest rate (262.5 nm/min) clears after 1.81 min, then sees the plasma for another 0.40 min. Oxide etches at 262.5/50 = 5.25 nm/min, losing about 2.1 nm: very significant for a gate oxide only a few nm thick. Hence the over-etch step uses far more selective conditions.</p>
+<p><strong>3.</strong> Macro-loading: once most of the film has cleared, little material is left, so etchant per unit area rises; the remaining spots etch faster, and the underlying layer also sees a high etchant concentration.</p>
+</details>
+
+<h2 id="e-s7">References</h2>
+<ol class="refs">
+<li>W. S. Hwang, lecture <em>Etch Process Effects and Control</em>, Korea Aerospace University.</li>
+<li>J. D. Plummer, M. D. Deal, P. B. Griffin, <em>Silicon VLSI Technology</em>, Prentice Hall (2000), chapter 10.</li>
+<li>C. A. Mack, <em>Fundamental Principles of Optical Lithography</em>, Wiley (2007), chapter on LER.</li>
+<li>S. J. Pearton et al., <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<nav class="pager"><a href="etch-fundamentals.html">← <span class="l-vi">Khắc plasma: các chỉ tiêu cơ bản</span><span class="l-en">Plasma etching: basic metrics</span></a><a class="n" href="etch-mechanisms.html"><span class="l-vi">Cơ chế khắc plasma</span><span class="l-en">Plasma etching mechanisms</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên học phần của GS. Wan Sik Hwang, Korea Aerospace University. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt. Hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on the course by Prof. Wan Sik Hwang, Korea Aerospace University. Written by Thi-Thanh-Huong Vo. Figures were redrawn for this page.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

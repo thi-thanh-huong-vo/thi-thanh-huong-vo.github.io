@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Điều khiển quy trình khắc" data-title-en="Etch process control">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etch process control · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="F, Cl and Br chemistries, the effect of H₂, pressure, residence time, temperature (Arrhenius) and chamber walls.">
+<meta property="og:title" content="Etch process control">
+<meta property="og:description" content="F, Cl and Br chemistries, the effect of H₂, pressure, residence time, temperature (Arrhenius) and chamber walls.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="processing.html"><span class="l-vi">Công nghệ chế tạo bán dẫn tiên tiến</span><span class="l-en">Advanced Semiconductor Processing Technology</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 9 · Bài 6</span><span class="l-en">Part 9 · Lesson 6</span></p>
+  <h1><span class="l-vi">Điều khiển quy trình khắc</span><span class="l-en">Etch process control</span></h1>
+  <p class="sub"><span class="l-vi">Hóa học F, Cl, Br, ảnh hưởng của H₂, áp suất, thời gian lưu, nhiệt độ (Arrhenius) và thành buồng.</span><span class="l-en">F, Cl and Br chemistries, the effect of H₂, pressure, residence time, temperature (Arrhenius) and chamber walls.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Bài này đi qua từng "núm vặn" của quy trình khắc: chọn họ halogen, thêm H₂ hay O₂, áp suất, lưu lượng, nhiệt độ và thành buồng, và cách mỗi núm kéo tốc độ, độ chọn lọc và dị hướng theo những hướng khác nhau.</p>
+
+<h2 id="v-s1">1. Hóa học F, Cl và Br cho Si</h2>
+<ul>
+<li><strong>Gốc F</strong> (CF₄, SF₆, NF₃): khắc nhanh, có xu hướng đẳng hướng. Khi không cần dị hướng, SF₆/O₂ cho độ chọn lọc cao. Khi cần dị hướng, dùng CF₄/H₂ (hay CHF₃) để có lớp ức chế, hoặc hạ áp suất để tăng khắc có ion hỗ trợ; vẫn có thể bị khoét ngang.</li>
+<li><strong>Gốc Cl</strong> (Cl₂, HCl, SiCl₄, BCl₃): dị hướng và chọn lọc, tốc độ thấp hơn F. Cl hầu như không khắc Si tự phát, cần ion hỗ trợ, nên dị hướng mà không cần polymer. Độ chọn lọc so với oxide rất cao (cỡ 100:1). Thêm một ít O₂ tạo lớp SiOₓ ức chế trên thành, lớp ở đáy bị ion bắn phá đi.</li>
+<li><strong>Gốc Br</strong> (HBr, Br₂): giống Cl, tốc độ còn chậm hơn, nhưng dị hướng và chọn lọc với oxide tốt hơn cả F và Cl. Thêm O₂ tăng lớp ức chế và tăng độ chọn lọc với oxide. HBr là khí chính khắc cổng poly-Si trên oxide cổng mỏng.</li>
+</ul>
+
+<h2 id="v-s2">2. Ảnh hưởng của H₂ tới profile</h2>
+<p>Thêm H₂ vào CF₄ khi khắc Si làm giảm F (tạo HF), giảm F/C, tăng lắng đọng polymer trên thành; profile chuyển từ khoét ngang sang thẳng đứng, rồi sang nghiêng nếu thêm quá nhiều. Tốc độ khắc Si giảm, còn tốc độ khắc SiO₂ giữ gần như không đổi (xem <a href="etch-anisotropy.html">bài trước</a>).</p>
+
+<h2 id="v-s3">3. Áp suất</h2>
+<figure><svg viewBox="0 0 600 270" class="fig-svg" role="img"><line x1="70" y1="225" x2="560" y2="225" class="ax"/><line x1="70" y1="225" x2="70" y2="30" class="ax"/><path d="M100.0,35.0 L104.5,42.8 L109.0,50.2 L113.5,57.3 L118.0,64.1 L122.5,70.6 L127.0,76.8 L131.5,82.7 L136.0,88.3 L140.5,93.8 L145.0,98.9 L149.5,103.9 L154.0,108.6 L158.5,113.1 L163.0,117.4 L167.5,121.5 L172.0,125.4 L176.5,129.2 L181.0,132.8 L185.5,136.2 L190.0,139.5 L194.5,142.6 L199.0,145.6 L203.5,148.5 L208.0,151.2 L212.5,153.8 L217.0,156.3 L221.5,158.7 L226.0,161.0 L230.5,163.2 L235.0,165.2 L239.5,167.2 L244.0,169.1 L248.5,171.0 L253.0,172.7 L257.5,174.3 L262.0,175.9 L266.5,177.4 L271.0,178.9 L275.5,180.3 L280.0,181.6 L284.5,182.9 L289.0,184.1 L293.5,185.2 L298.0,186.3 L302.5,187.4 L307.0,188.4 L311.5,189.3 L316.0,190.3 L320.5,191.1 L325.0,192.0 L329.5,192.8 L334.0,193.5 L338.5,194.3 L343.0,195.0 L347.5,195.6 L352.0,196.3 L356.5,196.9 L361.0,197.5 L365.5,198.0 L370.0,198.6 L374.5,199.1 L379.0,199.5 L383.5,200.0 L388.0,200.5 L392.5,200.9 L397.0,201.3 L401.5,201.7 L406.0,202.0 L410.5,202.4 L415.0,202.7 L419.5,203.1 L424.0,203.4 L428.5,203.7 L433.0,203.9 L437.5,204.2 L442.0,204.5 L446.5,204.7 L451.0,205.0 L455.5,205.2 L460.0,205.4 L464.5,205.6 L469.0,205.8 L473.5,206.0 L478.0,206.2 L482.5,206.3 L487.0,206.5 L491.5,206.6 L496.0,206.8 L500.5,206.9 L505.0,207.1 L509.5,207.2 L514.0,207.3 L518.5,207.4 L523.0,207.6 L527.5,207.7 L532.0,207.8 L536.5,207.9 L541.0,208.0 L545.5,208.1" class="s1" fill="none"/><text x="160" y="48" class="ns" text-anchor="start">Phún xạ vật lý (< 10 mTorr)</text><text x="260" y="125" class="ns" text-anchor="start">Khắc có ion hỗ trợ</text><text x="550" y="195" class="ns" text-anchor="end">Khắc hóa học (> 100 mTorr)</text><text x="315.0" y="256" class="lab" text-anchor="middle">Áp suất</text><text x="18" y="127.5" class="lab" text-anchor="middle" transform="rotate(-90 18 127.5)">Năng lượng ion</text><text x="80" y="243" class="tk" text-anchor="start">dị hướng, ít chọn lọc</text><text x="560" y="243" class="tk" text-anchor="end">đẳng hướng, chọn lọc cao</text></svg><figcaption>Hình 1. Áp suất quyết định chế độ khắc. Áp suất thấp: quãng đường tự do dài, ion năng lượng cao và có hướng (phún xạ, dị hướng nhưng kém chọn lọc). Áp suất cao: nhiều va chạm, khắc hóa học đẳng hướng. Khắc có ion hỗ trợ nằm ở giữa.</figcaption></figure>
+<p>Dải áp suất của plasma gia công là khoảng 1 mTorr đến 10 Torr.</p>
+<ul>
+<li>Áp suất thấp (dưới 10 mTorr) tăng quãng đường tự do và điện áp rơi trên vỏ, ion tới với năng lượng cao và có hướng: dị hướng hơn nhưng kém chọn lọc, và tốc độ chậm vì mật độ ion, gốc tự do thấp. Năng lượng ion quá cao còn gây hư hỏng.</li>
+<li>Áp suất cao (trên 100 mTorr): quãng đường tự do ngắn, điện áp vỏ thấp, khắc hóa học đẳng hướng.</li>
+<li>Có một áp suất tối ưu cho tốc độ khắc lớn nhất, nhưng tốc độ không phải tiêu chí duy nhất; nếu dị hướng quan trọng nhất thì dùng áp suất thấp. Đôi khi tốc độ không phụ thuộc áp suất vì bị giới hạn bởi phản ứng hóa học (phụ thuộc nhiệt độ).</li>
+</ul>
+<p>Mong muốn lý tưởng là <strong>áp suất thấp nhưng mật độ ion cao</strong>: đó là động lực của các nguồn plasma mật độ cao (ICP, ECR) ở <a href="etch-advanced.html">bài sau</a>.</p>
+
+<h2 id="v-s4">4. Lưu lượng và thời gian lưu</h2>
+<p>Thời gian lưu trung bình của khí trong buồng là</p>
+$$\tau=\frac{pV}{Q}$$
+<p>với \(p\) là áp suất, \(V\) là thể tích buồng và \(Q\) là lưu lượng (đơn vị Torr·L/s). Lưu lượng thấp (\(\tau\) dài): chất khắc bị tiêu thụ hết, tốc độ bị giới hạn bởi nguồn cấp, và sản phẩm khắc lưu lâu, có thể phân ly lại và lắng đọng. Lưu lượng cao (\(\tau\) ngắn): khí bị bơm đi trước khi kịp phân ly, tốc độ cũng giảm. Vì vậy tốc độ khắc thường đạt cực đại ở một lưu lượng trung gian.</p>
+
+<h2 id="v-s5">5. Nhiệt độ</h2>
+<p>Cần phân biệt nhiệt độ khí với nhiệt độ bề mặt wafer. Nhiệt độ khí khó điều khiển vì phụ thuộc công suất và truyền nhiệt; nhiệt độ wafer được điều khiển qua mâm giữ có làm mát bằng He mặt sau. Nhiệt độ ảnh hưởng tới tốc độ phản ứng, độ chọn lọc, hình thái bề mặt và sự biến chất của cản quang. Khi tốc độ bị giới hạn bởi phản ứng, nó theo định luật Arrhenius:</p>
+$$R=A\exp\left(-\frac{E_a}{kT}\right)$$
+<figure><svg viewBox="0 0 560 300" class="fig-svg" role="img"><line x1="66" y1="255" x2="536" y2="255" class="ax"/><line x1="66" y1="255" x2="66" y2="20" class="ax"/><line x1="107.8" y1="255" x2="107.8" y2="260" class="ax"/><text x="107.8" y="275" class="tk" text-anchor="middle">450</text><line x1="160.0" y1="255" x2="160.0" y2="260" class="ax"/><text x="160.0" y="275" class="tk" text-anchor="middle">400</text><line x1="227.1" y1="255" x2="227.1" y2="260" class="ax"/><text x="227.1" y="275" class="tk" text-anchor="middle">350</text><line x1="316.7" y1="255" x2="316.7" y2="260" class="ax"/><text x="316.7" y="275" class="tk" text-anchor="middle">300</text><line x1="442.0" y1="255" x2="442.0" y2="260" class="ax"/><text x="442.0" y="275" class="tk" text-anchor="middle">250</text><line x1="61" y1="255.0" x2="66" y2="255.0" class="ax"/><line x1="66" y1="255.0" x2="536" y2="255.0" class="grid"/><text x="57" y="259.0" class="tk" text-anchor="end">10<tspan dy="-6" style="font-size:9px">0</tspan><tspan dy="6"> </tspan></text><line x1="61" y1="202.8" x2="66" y2="202.8" class="ax"/><line x1="66" y1="202.8" x2="536" y2="202.8" class="grid"/><text x="57" y="206.8" class="tk" text-anchor="end">10<tspan dy="-6" style="font-size:9px">1</tspan><tspan dy="6"> </tspan></text><line x1="61" y1="150.6" x2="66" y2="150.6" class="ax"/><line x1="66" y1="150.6" x2="536" y2="150.6" class="grid"/><text x="57" y="154.6" class="tk" text-anchor="end">10<tspan dy="-6" style="font-size:9px">2</tspan><tspan dy="6"> </tspan></text><line x1="61" y1="98.3" x2="66" y2="98.3" class="ax"/><line x1="66" y1="98.3" x2="536" y2="98.3" class="grid"/><text x="57" y="102.3" class="tk" text-anchor="end">10<tspan dy="-6" style="font-size:9px">3</tspan><tspan dy="6"> </tspan></text><line x1="61" y1="46.1" x2="66" y2="46.1" class="ax"/><line x1="66" y1="46.1" x2="536" y2="46.1" class="grid"/><text x="57" y="50.1" class="tk" text-anchor="end">10<tspan dy="-6" style="font-size:9px">4</tspan><tspan dy="6"> </tspan></text><text x="301.0" y="294" class="lab" text-anchor="middle">Nhiệt độ (K), trục theo 1000/T</text><text x="14" y="137.5" class="lab" text-anchor="middle" transform="rotate(-90 14 137.5)">Tốc độ khắc (Å/phút)</text><path d="M66.0,35.3 L75.4,37.0 L84.8,38.7 L94.2,40.4 L103.6,42.1 L113.0,43.7 L122.4,45.4 L131.8,47.1 L141.2,48.7 L150.6,50.4 L160.0,52.0 L169.4,53.6 L178.8,55.3 L188.2,56.9 L197.6,58.5 L207.0,60.2 L216.4,61.8 L225.8,63.4 L235.2,65.0 L244.6,66.6 L254.0,68.2 L263.4,69.8 L272.8,71.4 L282.2,73.0 L291.6,74.6 L301.0,76.2 L310.4,77.8 L319.8,79.4 L329.2,81.0 L338.6,82.6 L348.0,84.1 L357.4,85.7 L366.8,87.3 L376.2,88.9 L385.6,90.4 L395.0,92.0 L404.4,93.6 L413.8,95.1 L423.2,96.7 L432.6,98.2 L442.0,99.8 L451.4,101.4 L460.8,102.9 L470.2,104.5 L479.6,106.0 L489.0,107.6 L498.4,109.1 L507.8,110.7 L517.2,112.2 L526.6,113.7 L536.0,115.3" class="s1" fill="none"/><path d="M66.0,99.8 L75.4,102.3 L84.8,104.7 L94.2,107.1 L103.6,109.5 L113.0,111.9 L122.4,114.3 L131.8,116.7 L141.2,119.1 L150.6,121.4 L160.0,123.8 L169.4,126.2 L178.8,128.5 L188.2,130.9 L197.6,133.3 L207.0,135.6 L216.4,138.0 L225.8,140.3 L235.2,142.7 L244.6,145.0 L254.0,147.3 L263.4,149.7 L272.8,152.0 L282.2,154.3 L291.6,156.6 L301.0,159.0 L310.4,161.3 L319.8,163.6 L329.2,165.9 L338.6,168.2 L348.0,170.5 L357.4,172.8 L366.8,175.1 L376.2,177.5 L385.6,179.8 L395.0,182.0 L404.4,184.3 L413.8,186.6 L423.2,188.9 L432.6,191.2 L442.0,193.5 L451.4,195.8 L460.8,198.1 L470.2,200.4 L479.6,202.6 L489.0,204.9 L498.4,207.2 L507.8,209.5 L517.2,211.8 L526.6,214.0 L536.0,216.3" class="s2" fill="none"/><line x1="440" y1="32" x2="464" y2="32" class="s1"/><text x="470" y="36" class="tk">Si</text><line x1="440" y1="50" x2="464" y2="50" class="s2"/><text x="470" y="54" class="tk">SiO₂</text><text x="366.8" y="35.66666666666666" class="ns" text-anchor="middle">n<tspan dy="3" style="font-size:9px">F</tspan><tspan dy="-3"> </tspan>= 3 × 10¹⁵ cm⁻³</text></svg><figcaption>Hình 2. Tốc độ khắc Si và SiO₂ bằng nguyên tử F theo 1000/T, tính từ biểu thức của Flamm và cộng sự (1981) với cùng mật độ F. Đường của SiO₂ dốc hơn (năng lượng hoạt hóa lớn hơn), nên hạ nhiệt độ làm tăng độ chọn lọc Si/SiO₂.</figcaption></figure>
+<p>Flamm và cộng sự đo được, với \(n_F\) tính bằng cm⁻³:</p>
+$$R_{Si}=2{,}91\times10^{-12}\,n_F\,T^{1/2}e^{-1248/T}$$
+$$R_{SiO_2}=6{,}14\times10^{-13}\,n_F\,T^{1/2}e^{-1892/T}$$
+<p>(Å/phút). Năng lượng hoạt hóa tương ứng khoảng 0,11 eV cho Si và 0,16 eV cho SiO₂. Tỉ số hai tốc độ là \(4{,}74\,e^{644/T}\): khoảng 40 ở 300 K và khoảng 119 ở 200 K.</p>
+
+<h2 id="v-s6">6. Hiệu ứng thành buồng</h2>
+<p>Nguyên tử F có thể tái hợp hoặc phản ứng trên thành buồng. Xác suất mất mỗi lần va chạm thay đổi theo vật liệu thành cỡ vài bậc độ lớn: Teflon dưới 10⁻⁴, thạch anh cỡ 10⁻⁴, Al và Si cỡ 10⁻³, Cu trên 10⁻² (số liệu tổng hợp trong Lieberman và Lichtenberg). Vì vậy cùng một công thức cho mật độ F khác nhau trên hai máy khác nhau, và trạng thái thành (đã phủ polymer hay vừa làm sạch) làm tốc độ khắc trôi dần, gọi là hiệu ứng nhớ. Các nhà máy dùng bước làm sạch buồng và "chạy mồi" (seasoning) để giữ thành ổn định.</p>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p>
+<p>Với Ga₂O₃, núm vặn mạnh nhất thường là công suất phân cực và nhiệt độ đế, vì tốc độ bị giới hạn bởi việc phá liên kết và giải hấp GaClₓ. Nâng nhiệt độ đế giúp sản phẩm bay hơi và giảm cặn, nhưng cản quang chịu nhiệt kém, nên khi khắc sâu thường chuyển sang mặt nạ cứng (SiO₂, Ni hay Cr). Áp suất thấp giúp mesa thẳng thành hơn, đổi lại hư hỏng do ion tăng (Pearton và cộng sự, 2018).</p></div>
+
+<h2 id="v-s7">7. Bài tập</h2>
+<ol>
+<li>Buồng 20 L, áp suất 50 mTorr, lưu lượng 100 sccm (1 sccm ≈ 0,0127 Torr·L/s). Tính thời gian lưu.</li>
+<li>Từ biểu thức Flamm, tính độ chọn lọc Si/SiO₂ ở 250 K. Vì sao nhiệt độ thấp cho độ chọn lọc cao hơn?</li>
+<li>Quãng đường tự do của ion Ar xấp xỉ \(\lambda_i\approx 1/(330\,p)\) cm với \(p\) tính bằng Torr. Tính \(\lambda_i\) ở 5 mTorr và 200 mTorr, và nhận xét so với bề dày vỏ cỡ 1 mm.</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> \(Q=100\times0{,}0127=1{,}27\) Torr·L/s; \(pV=0{,}05\times20=1\) Torr·L; \(\tau\approx0{,}79\) s.</p>
+<p><strong>2.</strong> \(4{,}74\,e^{644/250}=4{,}74\times13{,}1\approx62\). Năng lượng hoạt hóa của SiO₂ lớn hơn nên tốc độ của nó giảm nhanh hơn khi hạ nhiệt độ; tỉ số vì thế tăng.</p>
+<p><strong>3.</strong> 5 mTorr: \(\lambda_i\approx0{,}6\) cm, lớn hơn nhiều bề dày vỏ, ion bay qua vỏ hầu như không va chạm, tới wafer với năng lượng cao và gần vuông góc. 200 mTorr: \(\lambda_i\approx0{,}015\) cm = 0,15 mm, nhỏ hơn bề dày vỏ, ion va chạm nhiều lần, mất năng lượng và lệch hướng: khắc kém dị hướng.</p>
+</details>
+
+<h2 id="v-s8">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. S. Hwang, bài giảng <em>Plasma Etching Process Control</em>, Korea Aerospace University.</li>
+<li>D. L. Flamm, V. M. Donnelly, J. A. Mucha, "The reaction of fluorine atoms with silicon," <em>Journal of Applied Physics</em> 52, 3633 (1981).</li>
+<li>M. A. Lieberman, A. J. Lichtenberg, <em>Principles of Plasma Discharges and Materials Processing</em>, 2nd ed., Wiley (2005), chương 15.</li>
+<li>J. D. Plummer, M. D. Deal, P. B. Griffin, <em>Silicon VLSI Technology</em>, Prentice Hall (2000), chương 10.</li>
+<li>S. J. Pearton et al., <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">This lesson goes through each "knob" of an etch process: the choice of halogen, adding H₂ or O₂, pressure, flow, temperature and chamber walls, and how each pulls rate, selectivity and anisotropy in different directions.</p>
+
+<h2 id="e-s1">1. F, Cl and Br chemistries for Si</h2>
+<ul>
+<li><strong>F-based</strong> (CF₄, SF₆, NF₃): fast, tends to be isotropic. When anisotropy is not needed, SF₆/O₂ gives high selectivity. When it is, use CF₄/H₂ (or CHF₃) for an inhibitor layer, or lower the pressure to boost ion-assisted etching; undercut may still occur.</li>
+<li><strong>Cl-based</strong> (Cl₂, HCl, SiCl₄, BCl₃): anisotropic and selective, slower than F. Cl barely etches Si spontaneously and needs ion assistance, so it is anisotropic without polymer. Selectivity to oxide is very high (around 100:1). A little O₂ forms an SiOₓ inhibitor on the sidewalls; the layer on the bottom is bombarded away.</li>
+<li><strong>Br-based</strong> (HBr, Br₂): like Cl, slower still, but more anisotropic and selective to oxide than both F and Cl. O₂ addition strengthens the inhibitor and raises oxide selectivity. HBr is the main gas for etching poly-Si gates on thin gate oxide.</li>
+</ul>
+
+<h2 id="e-s2">2. Effect of H₂ on profile</h2>
+<p>Adding H₂ to CF₄ for Si etching removes F (as HF), lowers F/C and increases polymer on the sidewalls; the profile goes from undercut to vertical, then to sloped with too much. The Si etch rate falls while the SiO₂ rate stays nearly constant (see the <a href="etch-anisotropy.html">previous lesson</a>).</p>
+
+<h2 id="e-s3">3. Pressure</h2>
+<figure><svg viewBox="0 0 600 270" class="fig-svg" role="img"><line x1="70" y1="225" x2="560" y2="225" class="ax"/><line x1="70" y1="225" x2="70" y2="30" class="ax"/><path d="M100.0,35.0 L104.5,42.8 L109.0,50.2 L113.5,57.3 L118.0,64.1 L122.5,70.6 L127.0,76.8 L131.5,82.7 L136.0,88.3 L140.5,93.8 L145.0,98.9 L149.5,103.9 L154.0,108.6 L158.5,113.1 L163.0,117.4 L167.5,121.5 L172.0,125.4 L176.5,129.2 L181.0,132.8 L185.5,136.2 L190.0,139.5 L194.5,142.6 L199.0,145.6 L203.5,148.5 L208.0,151.2 L212.5,153.8 L217.0,156.3 L221.5,158.7 L226.0,161.0 L230.5,163.2 L235.0,165.2 L239.5,167.2 L244.0,169.1 L248.5,171.0 L253.0,172.7 L257.5,174.3 L262.0,175.9 L266.5,177.4 L271.0,178.9 L275.5,180.3 L280.0,181.6 L284.5,182.9 L289.0,184.1 L293.5,185.2 L298.0,186.3 L302.5,187.4 L307.0,188.4 L311.5,189.3 L316.0,190.3 L320.5,191.1 L325.0,192.0 L329.5,192.8 L334.0,193.5 L338.5,194.3 L343.0,195.0 L347.5,195.6 L352.0,196.3 L356.5,196.9 L361.0,197.5 L365.5,198.0 L370.0,198.6 L374.5,199.1 L379.0,199.5 L383.5,200.0 L388.0,200.5 L392.5,200.9 L397.0,201.3 L401.5,201.7 L406.0,202.0 L410.5,202.4 L415.0,202.7 L419.5,203.1 L424.0,203.4 L428.5,203.7 L433.0,203.9 L437.5,204.2 L442.0,204.5 L446.5,204.7 L451.0,205.0 L455.5,205.2 L460.0,205.4 L464.5,205.6 L469.0,205.8 L473.5,206.0 L478.0,206.2 L482.5,206.3 L487.0,206.5 L491.5,206.6 L496.0,206.8 L500.5,206.9 L505.0,207.1 L509.5,207.2 L514.0,207.3 L518.5,207.4 L523.0,207.6 L527.5,207.7 L532.0,207.8 L536.5,207.9 L541.0,208.0 L545.5,208.1" class="s1" fill="none"/><text x="160" y="48" class="ns" text-anchor="start">Physical sputtering (< 10 mTorr)</text><text x="260" y="125" class="ns" text-anchor="start">Ion-assisted etching</text><text x="550" y="195" class="ns" text-anchor="end">Chemical etching (> 100 mTorr)</text><text x="315.0" y="256" class="lab" text-anchor="middle">Pressure</text><text x="18" y="127.5" class="lab" text-anchor="middle" transform="rotate(-90 18 127.5)">Ion energy</text><text x="80" y="243" class="tk" text-anchor="start">anisotropic, low selectivity</text><text x="560" y="243" class="tk" text-anchor="end">isotropic, high selectivity</text></svg><figcaption>Figure 1. Pressure sets the etch regime. Low pressure: long mean free path, energetic and directional ions (sputtering, anisotropic but poorly selective). High pressure: many collisions, isotropic chemical etching. Ion-assisted etching sits in between.</figcaption></figure>
+<p>Processing plasmas run from about 1 mTorr to 10 Torr.</p>
+<ul>
+<li>Low pressure (below 10 mTorr) raises the mean free path and the sheath voltage, so ions arrive energetic and directional: more anisotropic but less selective, and slower because ion and radical densities are low. Too much ion energy also causes damage.</li>
+<li>High pressure (above 100 mTorr): short mean free path, low sheath voltage, isotropic chemical etching.</li>
+<li>There is an optimum pressure for maximum rate, but rate is not the only criterion; if anisotropy matters most, use low pressure. Sometimes the rate hardly depends on pressure because it is limited by the chemical reaction (temperature dependent).</li>
+</ul>
+<p>The ideal is <strong>low pressure with high ion density</strong>: that is the motivation for the high-density plasma sources (ICP, ECR) in the <a href="etch-advanced.html">next lesson</a>.</p>
+
+<h2 id="e-s4">4. Flow and residence time</h2>
+<p>The mean residence time of gas in the chamber is</p>
+$$\tau=\frac{pV}{Q}$$
+<p>where \(p\) is pressure, \(V\) chamber volume and \(Q\) the flow (in Torr·L/s). Low flow (long \(\tau\)): the etchant is used up, the rate is supply-limited, and products linger and may re-dissociate and redeposit. High flow (short \(\tau\)): gas is pumped away before it dissociates, and the rate falls too. So the etch rate usually peaks at an intermediate flow.</p>
+
+<h2 id="e-s5">5. Temperature</h2>
+<p>Gas temperature must be distinguished from wafer surface temperature. Gas temperature is hard to control because it depends on power and heat transfer; wafer temperature is controlled through a chuck with backside He cooling. Temperature affects reaction rates, selectivity, surface morphology and resist degradation. When the rate is reaction-limited it follows Arrhenius:</p>
+$$R=A\exp\left(-\frac{E_a}{kT}\right)$$
+<figure><svg viewBox="0 0 560 300" class="fig-svg" role="img"><line x1="66" y1="255" x2="536" y2="255" class="ax"/><line x1="66" y1="255" x2="66" y2="20" class="ax"/><line x1="107.8" y1="255" x2="107.8" y2="260" class="ax"/><text x="107.8" y="275" class="tk" text-anchor="middle">450</text><line x1="160.0" y1="255" x2="160.0" y2="260" class="ax"/><text x="160.0" y="275" class="tk" text-anchor="middle">400</text><line x1="227.1" y1="255" x2="227.1" y2="260" class="ax"/><text x="227.1" y="275" class="tk" text-anchor="middle">350</text><line x1="316.7" y1="255" x2="316.7" y2="260" class="ax"/><text x="316.7" y="275" class="tk" text-anchor="middle">300</text><line x1="442.0" y1="255" x2="442.0" y2="260" class="ax"/><text x="442.0" y="275" class="tk" text-anchor="middle">250</text><line x1="61" y1="255.0" x2="66" y2="255.0" class="ax"/><line x1="66" y1="255.0" x2="536" y2="255.0" class="grid"/><text x="57" y="259.0" class="tk" text-anchor="end">10<tspan dy="-6" style="font-size:9px">0</tspan><tspan dy="6"> </tspan></text><line x1="61" y1="202.8" x2="66" y2="202.8" class="ax"/><line x1="66" y1="202.8" x2="536" y2="202.8" class="grid"/><text x="57" y="206.8" class="tk" text-anchor="end">10<tspan dy="-6" style="font-size:9px">1</tspan><tspan dy="6"> </tspan></text><line x1="61" y1="150.6" x2="66" y2="150.6" class="ax"/><line x1="66" y1="150.6" x2="536" y2="150.6" class="grid"/><text x="57" y="154.6" class="tk" text-anchor="end">10<tspan dy="-6" style="font-size:9px">2</tspan><tspan dy="6"> </tspan></text><line x1="61" y1="98.3" x2="66" y2="98.3" class="ax"/><line x1="66" y1="98.3" x2="536" y2="98.3" class="grid"/><text x="57" y="102.3" class="tk" text-anchor="end">10<tspan dy="-6" style="font-size:9px">3</tspan><tspan dy="6"> </tspan></text><line x1="61" y1="46.1" x2="66" y2="46.1" class="ax"/><line x1="66" y1="46.1" x2="536" y2="46.1" class="grid"/><text x="57" y="50.1" class="tk" text-anchor="end">10<tspan dy="-6" style="font-size:9px">4</tspan><tspan dy="6"> </tspan></text><text x="301.0" y="294" class="lab" text-anchor="middle">Temperature (K), axis in 1000/T</text><text x="14" y="137.5" class="lab" text-anchor="middle" transform="rotate(-90 14 137.5)">Etch rate (Å/min)</text><path d="M66.0,35.3 L75.4,37.0 L84.8,38.7 L94.2,40.4 L103.6,42.1 L113.0,43.7 L122.4,45.4 L131.8,47.1 L141.2,48.7 L150.6,50.4 L160.0,52.0 L169.4,53.6 L178.8,55.3 L188.2,56.9 L197.6,58.5 L207.0,60.2 L216.4,61.8 L225.8,63.4 L235.2,65.0 L244.6,66.6 L254.0,68.2 L263.4,69.8 L272.8,71.4 L282.2,73.0 L291.6,74.6 L301.0,76.2 L310.4,77.8 L319.8,79.4 L329.2,81.0 L338.6,82.6 L348.0,84.1 L357.4,85.7 L366.8,87.3 L376.2,88.9 L385.6,90.4 L395.0,92.0 L404.4,93.6 L413.8,95.1 L423.2,96.7 L432.6,98.2 L442.0,99.8 L451.4,101.4 L460.8,102.9 L470.2,104.5 L479.6,106.0 L489.0,107.6 L498.4,109.1 L507.8,110.7 L517.2,112.2 L526.6,113.7 L536.0,115.3" class="s1" fill="none"/><path d="M66.0,99.8 L75.4,102.3 L84.8,104.7 L94.2,107.1 L103.6,109.5 L113.0,111.9 L122.4,114.3 L131.8,116.7 L141.2,119.1 L150.6,121.4 L160.0,123.8 L169.4,126.2 L178.8,128.5 L188.2,130.9 L197.6,133.3 L207.0,135.6 L216.4,138.0 L225.8,140.3 L235.2,142.7 L244.6,145.0 L254.0,147.3 L263.4,149.7 L272.8,152.0 L282.2,154.3 L291.6,156.6 L301.0,159.0 L310.4,161.3 L319.8,163.6 L329.2,165.9 L338.6,168.2 L348.0,170.5 L357.4,172.8 L366.8,175.1 L376.2,177.5 L385.6,179.8 L395.0,182.0 L404.4,184.3 L413.8,186.6 L423.2,188.9 L432.6,191.2 L442.0,193.5 L451.4,195.8 L460.8,198.1 L470.2,200.4 L479.6,202.6 L489.0,204.9 L498.4,207.2 L507.8,209.5 L517.2,211.8 L526.6,214.0 L536.0,216.3" class="s2" fill="none"/><line x1="440" y1="32" x2="464" y2="32" class="s1"/><text x="470" y="36" class="tk">Si</text><line x1="440" y1="50" x2="464" y2="50" class="s2"/><text x="470" y="54" class="tk">SiO₂</text><text x="366.8" y="35.66666666666666" class="ns" text-anchor="middle">n<tspan dy="3" style="font-size:9px">F</tspan><tspan dy="-3"> </tspan>= 3 × 10¹⁵ cm⁻³</text></svg><figcaption>Figure 2. Si and SiO₂ etch rates by F atoms versus 1000/T, computed from the expressions of Flamm et al. (1981) at the same F density. The SiO₂ line is steeper (higher activation energy), so lowering the temperature raises the Si/SiO₂ selectivity.</figcaption></figure>
+<p>Flamm et al. measured, with \(n_F\) in cm⁻³:</p>
+$$R_{Si}=2.91\times10^{-12}\,n_F\,T^{1/2}e^{-1248/T}$$
+$$R_{SiO_2}=6.14\times10^{-13}\,n_F\,T^{1/2}e^{-1892/T}$$
+<p>(Å/min). The activation energies are about 0.11 eV for Si and 0.16 eV for SiO₂. The ratio of the two rates is \(4.74\,e^{644/T}\): about 40 at 300 K and about 119 at 200 K.</p>
+
+<h2 id="e-s6">6. Wall effects</h2>
+<p>F atoms can recombine or react on the chamber walls. The loss probability per impact varies by orders of magnitude with wall material: Teflon below 10⁻⁴, quartz about 10⁻⁴, Al and Si about 10⁻³, Cu above 10⁻² (data compiled in Lieberman and Lichtenberg). So the same recipe gives different F densities on two tools, and the wall condition (polymer-coated or freshly cleaned) makes the etch rate drift, the memory effect. Fabs use chamber cleans and "seasoning" runs to keep the walls stable.</p>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p>
+<p>For Ga₂O₃ the strongest knobs are usually bias power and substrate temperature, since the rate is limited by bond breaking and GaClₓ desorption. A hotter substrate helps products evaporate and reduces residue, but resist tolerates heat poorly, so deep etches usually switch to hard masks (SiO₂, Ni or Cr). Low pressure gives straighter mesa sidewalls at the cost of more ion damage (Pearton et al., 2018).</p></div>
+
+<h2 id="e-s7">7. Exercises</h2>
+<ol>
+<li>A 20 L chamber at 50 mTorr with 100 sccm flow (1 sccm ≈ 0.0127 Torr·L/s). Compute the residence time.</li>
+<li>From the Flamm expressions, compute the Si/SiO₂ selectivity at 250 K. Why does lower temperature give higher selectivity?</li>
+<li>The Ar ion mean free path is roughly \(\lambda_i\approx 1/(330\,p)\) cm with \(p\) in Torr. Compute \(\lambda_i\) at 5 mTorr and 200 mTorr and compare with a sheath about 1 mm thick.</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> \(Q=100\times0.0127=1.27\) Torr·L/s; \(pV=0.05\times20=1\) Torr·L; \(\tau\approx0.79\) s.</p>
+<p><strong>2.</strong> \(4.74\,e^{644/250}=4.74\times13.1\approx62\). SiO₂ has the higher activation energy, so its rate drops faster as temperature falls; the ratio rises.</p>
+<p><strong>3.</strong> 5 mTorr: \(\lambda_i\approx0.6\) cm, far larger than the sheath, so ions cross it almost collisionlessly and arrive energetic and near-normal. 200 mTorr: \(\lambda_i\approx0.015\) cm = 0.15 mm, smaller than the sheath, so ions collide several times, lose energy and direction: poor anisotropy.</p>
+</details>
+
+<h2 id="e-s8">References</h2>
+<ol class="refs">
+<li>W. S. Hwang, lecture <em>Plasma Etching Process Control</em>, Korea Aerospace University.</li>
+<li>D. L. Flamm, V. M. Donnelly, J. A. Mucha, "The reaction of fluorine atoms with silicon," <em>Journal of Applied Physics</em> 52, 3633 (1981).</li>
+<li>M. A. Lieberman, A. J. Lichtenberg, <em>Principles of Plasma Discharges and Materials Processing</em>, 2nd ed., Wiley (2005), chapter 15.</li>
+<li>J. D. Plummer, M. D. Deal, P. B. Griffin, <em>Silicon VLSI Technology</em>, Prentice Hall (2000), chapter 10.</li>
+<li>S. J. Pearton et al., <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<nav class="pager"><a href="etch-chemistry.html">← <span class="l-vi">Hóa học khắc plasma</span><span class="l-en">Plasma etching chemistry</span></a><a class="n" href="etch-advanced.html"><span class="l-vi">Phương pháp khắc nâng cao</span><span class="l-en">Advanced etch methods</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên học phần của GS. Wan Sik Hwang, Korea Aerospace University. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt. Hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on the course by Prof. Wan Sik Hwang, Korea Aerospace University. Written by Thi-Thanh-Huong Vo. Figures were redrawn for this page.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

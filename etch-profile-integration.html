@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Kiểm soát profile và tích hợp mẫu" data-title-en="Profile control and pattern integration">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile control and pattern integration · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="Charging-induced notching, profile defects, plasma damage, BT/ME/OE recipes, spacers and SADP.">
+<meta property="og:title" content="Profile control and pattern integration">
+<meta property="og:description" content="Charging-induced notching, profile defects, plasma damage, BT/ME/OE recipes, spacers and SADP.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="processing.html"><span class="l-vi">Công nghệ chế tạo bán dẫn tiên tiến</span><span class="l-en">Advanced Semiconductor Processing Technology</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 9 · Bài 8</span><span class="l-en">Part 9 · Lesson 8</span></p>
+  <h1><span class="l-vi">Kiểm soát profile và tích hợp mẫu</span><span class="l-en">Profile control and pattern integration</span></h1>
+  <p class="sub"><span class="l-vi">Khía chân do tích điện, profile sai lệch, hư hỏng plasma, công thức BT/ME/OE, spacer và SADP.</span><span class="l-en">Charging-induced notching, profile defects, plasma damage, BT/ME/OE recipes, spacers and SADP.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Bài cuối của phần khắc ghép các khái niệm lại ở mức tích hợp: hiện tượng khía chân do tích điện, các dạng profile sai lệch, hư hỏng do plasma, công thức khắc cổng nhiều bước, chế tạo spacer và kỹ thuật tạo mẫu kép tự căn chỉnh (SADP).</p>
+
+<h2 id="v-s1">1. Khía chân do tích điện (notching)</h2>
+<figure><svg viewBox="0 0 660 260" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="60" y="210" width="480" height="35" style="fill:var(--rule);stroke:var(--muted)"/><text x="300" y="232" class="ns" text-anchor="middle">oxide (cách điện)</text><path d="M120,90 V210 H230 V90 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><rect x="120" y="76" width="110" height="14" style="fill:var(--s1);opacity:.85"/><path d="M320,90 V210 H430 V90 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><rect x="320" y="76" width="110" height="14" style="fill:var(--s1);opacity:.85"/><path d="M230,205 l-14,5 h14 z M320,205 l14,5 h-14 z" style="fill:var(--paper);stroke:var(--s3)"/><path d="M255,20 V200" class="arr" marker-end="url(#mv)"/><path d="M275,20 V200" class="arr" marker-end="url(#mv)"/><path d="M295,20 V200" class="arr" marker-end="url(#mv)"/><text x="275" y="14" class="ns" text-anchor="middle">ion: gần thẳng đứng</text><path d="M180,30 L236,120" style="stroke:var(--s2);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#mv)"/><path d="M380,30 L318,110" style="stroke:var(--s2);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#mv)"/><text x="150" y="26" class="ns" text-anchor="end">electron: phân bố góc rộng</text><text x="242" y="110" class="nt" text-anchor="middle">−</text><text x="312" y="110" class="nt" text-anchor="middle">−</text><text x="242" y="135" class="nt" text-anchor="middle">−</text><text x="312" y="135" class="nt" text-anchor="middle">−</text><text x="242" y="160" class="nt" text-anchor="middle">−</text><text x="312" y="160" class="nt" text-anchor="middle">−</text><text x="250" y="204" class="nt" text-anchor="middle">+</text><text x="270" y="204" class="nt" text-anchor="middle">+</text><text x="290" y="204" class="nt" text-anchor="middle">+</text><text x="442" y="150" class="ns" text-anchor="start">đáy tích điện dương</text><text x="442" y="166" class="ns" text-anchor="start">làm lệch ion sang chân thành:</text><text x="442" y="182" class="ns" text-anchor="start">khía chân (notching)</text></svg><figcaption>Hình 1. Ion dương được vỏ gia tốc gần vuông góc, còn electron tới với phân bố góc rộng và bị giữ lại trên thành trên của khe hẹp. Đáy khe (trên lớp điện môi) tích điện dương, làm lệch ion sang chân thành và khoét chân cổng poly-Si.</figcaption></figure>
+<p>Ion dương bắn vào wafer gần vuông góc, còn electron bị điện trường vỏ đẩy lùi nên chỉ những electron đủ nóng mới tới, với phân bố góc rộng. Trong các khe hẹp (cỡ dưới 0,2 µm), electron dễ bị bắt trên thành, nên đáy khe dư điện tích dương. Khi poly-Si vừa khắc xong và lộ ra oxide cổng (cách điện), điện tích dương ở đáy không thoát được, uốn quỹ đạo ion mới tới sang chân thành và khía chân cổng (Arnold và Sawin, 1991). Hiện tượng nặng nhất ở mép trong cùng của dãy đường hẹp nối với vùng hở rộng. Cách giảm: plasma xung (pulsed) để electron âm có thể tới đáy trong khoảng tắt, tần số phân cực thấp, giảm thời gian khắc quá.</p>
+
+<h2 id="v-s2">2. Các dạng profile sau khắc</h2>
+<figure><svg viewBox="0 0 640 250" class="fig-svg" role="img"><g transform="translate(58,50)"><path d="M0,0 H40 V48 L34,54 H86 L80,48 V0 H120 V70 H0 Z" style="fill:var(--rule);stroke:var(--muted)"/></g><text x="118" y="40" class="nt" text-anchor="middle">Khía chân</text><g transform="translate(270,50)"><path d="M0,0 H40 Q30,25 40,50 H80 Q90,25 80,0 H120 V70 H0 Z" style="fill:var(--rule);stroke:var(--muted)"/></g><text x="330" y="40" class="nt" text-anchor="middle">Thành phình</text><g transform="translate(482,50)"><path d="M0,0 H45 L35,50 H85 L75,0 H120 V70 H0 Z" style="fill:var(--rule);stroke:var(--muted)"/></g><text x="542" y="40" class="nt" text-anchor="middle">Thành ngược</text><g transform="translate(58,165)"><path d="M0,0 H30 Q25,50 60,50 Q95,50 90,0 H120 V70 H0 Z" style="fill:var(--rule);stroke:var(--muted)"/></g><text x="118" y="155" class="nt" text-anchor="middle">Khoét dưới mặt nạ</text><g transform="translate(270,165)"><path d="M0,0 H25 L45,50 H75 L95,0 H120 V70 H0 Z" style="fill:var(--rule);stroke:var(--muted)"/></g><text x="330" y="155" class="nt" text-anchor="middle">Thành nghiêng</text><g transform="translate(482,165)"><path d="M0,10 L30,0 H35 L45,10 V50 H75 V10 L85,0 H90 L120,10 V70 H0 Z" style="fill:var(--rule);stroke:var(--muted)"/></g><text x="542" y="155" class="nt" text-anchor="middle">Vát mép (faceting)</text></svg><figcaption>Hình 2. Các dạng profile sai lệch thường gặp: khía chân, phình thành (bowing), profile ngược, khoét dưới mặt nạ, thành nghiêng và vát góc mặt nạ (faceting).</figcaption></figure>
+<ul>
+<li><strong>Phình thành (bowing)</strong>: ion bị tán xạ bởi mép mặt nạ hay bị lệch hướng đập vào giữa thành; thường gặp khi khắc lỗ tiếp xúc tỉ lệ sâu/rộng cao.</li>
+<li><strong>Thành nghiêng</strong>: lắng đọng thụ động hóa quá mạnh (F/C thấp, nhiều H₂ hay O₂).</li>
+<li><strong>Khoét dưới mặt nạ</strong>: khắc hóa học bởi gốc tự do quá mạnh, thụ động hóa yếu.</li>
+<li><strong>Vát góc mặt nạ (faceting)</strong>: hiệu suất phún xạ cực đại ở góc tới khoảng 45–60°, nên góc mặt nạ bị bào xiên, làm CD thay đổi.</li>
+</ul>
+
+<h2 id="v-s3">3. Hư hỏng do plasma</h2>
+<div class="tablewrap"><table>
+<tr><th>Quy trình</th><th>Giai đoạn gây hư hỏng</th></tr>
+<tr><td>Bóc cản quang</td><td>Khắc quá (cản quang đã hết, wafer vẫn tiếp xúc plasma)</td></tr>
+<tr><td>Khắc poly-Si và kim loại</td><td>Ở điểm kết thúc với độ không đồng đều: các đường dẫn bị cô lập dần và tích điện như ăng-ten</td></tr>
+<tr><td>Khắc lỗ tiếp xúc</td><td>Khắc quá</td></tr>
+</table></div>
+<p>Điện tích thu được trên các đường dẫn nối với cổng (hiệu ứng ăng-ten) có thể tạo dòng xuyên qua oxide cổng, sinh bẫy và làm giảm điện tích đánh thủng \(Q_{bd}\). \(Q_{bd}\) giảm khi thời gian khắc quá tăng và khi tỉ số diện tích ăng-ten trên diện tích cổng tăng. Vì vậy thiết kế có "luật ăng-ten" và đi-ốt bảo vệ.</p>
+
+<h2 id="v-s4">4. Thách thức về độ chọn lọc ở cổng high-k/kim loại</h2>
+<p>Chồng cổng hiện đại gồm cản quang, mặt nạ cứng, poly-Si, kim loại cổng (TiN, TaN), high-k (HfO₂) và lớp SiO₂ mỏng trên Si. Mỗi lớp cần hóa học riêng và phải dừng trên lớp dưới mà không làm hỏng nó: poly-Si dừng trên TiN, TiN dừng trên HfO₂, HfO₂ phải bỏ đi mà không khoét Si ở vùng nguồn, máng (Si recess). Sản phẩm của Hf và kim loại cổng kém bay hơi (xem <a href="etch-chemistry.html">bài hóa học khắc</a>), nên khó có cả tốc độ lẫn độ chọn lọc.</p>
+
+<h2 id="v-s5">5. Công thức khắc nhiều bước</h2>
+<div class="tablewrap"><table>
+<tr><th>Bước</th><th>Mục đích</th><th>Hóa học điển hình</th></tr>
+<tr><td>Phá lớp oxide tự nhiên (BT)</td><td>Bỏ lớp oxide mỏng trên poly-Si</td><td>CF₄ (ion năng lượng cao, ngắn)</td></tr>
+<tr><td>Khắc chính (ME)</td><td>Khắc phần lớn poly-Si, định hình profile</td><td>Cl₂/HBr/O₂</td></tr>
+<tr><td>Khắc quá (OE)</td><td>Dọn phần còn sót, dừng trên oxide cổng</td><td>HBr/O₂, năng lượng ion thấp, chọn lọc rất cao</td></tr>
+</table></div>
+<p>Điểm chuyển từ ME sang OE được đặt bởi phát hiện điểm kết thúc bằng OES.</p>
+
+<h2 id="v-s6">6. Chế tạo spacer</h2>
+<p>Phủ một lớp điện môi (Si₃N₄ hay SiO₂) đồng đều bằng CVD lên cổng, rồi khắc dị hướng không có mặt nạ. Ở mặt ngang, màng bị khắc hết; dọc thành cổng, chiều dày theo phương đứng lớn hơn nhiều nên còn lại một dải, chính là spacer. Bề rộng spacer xấp xỉ bằng độ dày màng đã phủ và được điều khiển bằng độ dày lắng đọng cùng thời gian khắc quá. Bước này đòi hỏi dị hướng cao và chọn lọc cao so với Si bên dưới.</p>
+
+<h2 id="v-s7">7. Tạo mẫu kép tự căn chỉnh (SADP)</h2>
+<figure><svg viewBox="0 0 640 200" class="fig-svg" role="img"><rect x="10" y="130" width="140" height="35" style="fill:var(--rule);stroke:var(--muted)"/><rect x="35" y="80" width="30" height="50" style="fill:var(--s1);opacity:.85"/><rect x="95" y="80" width="30" height="50" style="fill:var(--s1);opacity:.85"/><text x="80" y="40" class="ns" text-anchor="middle">1. Khắc lõi</text><rect x="168" y="130" width="140" height="35" style="fill:var(--rule);stroke:var(--muted)"/><path d="M168,130 V122 H185 V72 H231 V122 H245 V72 H291 V122 H308 V130 Z" style="fill:var(--s3);opacity:.75"/><rect x="193" y="80" width="30" height="50" style="fill:var(--s1);opacity:.85"/><rect x="253" y="80" width="30" height="50" style="fill:var(--s1);opacity:.85"/><text x="238" y="40" class="ns" text-anchor="middle">2. Phủ spacer</text><rect x="326" y="130" width="140" height="35" style="fill:var(--rule);stroke:var(--muted)"/><rect x="343" y="80" width="8" height="50" style="fill:var(--s3);opacity:.75"/><rect x="381" y="80" width="8" height="50" style="fill:var(--s3);opacity:.75"/><rect x="403" y="80" width="8" height="50" style="fill:var(--s3);opacity:.75"/><rect x="441" y="80" width="8" height="50" style="fill:var(--s3);opacity:.75"/><text x="396" y="40" class="ns" text-anchor="middle">3. Khắc spacer, bỏ lõi</text><rect x="484" y="130" width="140" height="35" style="fill:var(--rule);stroke:var(--muted)"/><rect x="501" y="100" width="8" height="30" style="fill:var(--muted)"/><rect x="539" y="100" width="8" height="30" style="fill:var(--muted)"/><rect x="561" y="100" width="8" height="30" style="fill:var(--muted)"/><rect x="599" y="100" width="8" height="30" style="fill:var(--muted)"/><rect x="484" y="130" width="140" height="35" style="fill:var(--rule);stroke:var(--muted)"/><text x="554" y="40" class="ns" text-anchor="middle">4. Chuyển mẫu</text><text x="320" y="190" class="ns" text-anchor="middle">hai lõi in thạch bản → bốn đường: bước lưới giảm một nửa</text></svg><figcaption>Hình 3. SADP: in thạch bản các lõi, phủ spacer đồng đều, khắc spacer rồi bỏ lõi, cuối cùng dùng spacer làm mặt nạ. Mỗi lõi cho hai đường nên bước lưới giảm một nửa.</figcaption></figure>
+<p>SADP dùng đúng kỹ thuật spacer để vượt giới hạn phân giải của thạch bản: bề rộng đường cuối cùng do độ dày màng spacer quyết định (điều khiển tới cỡ nanomet bằng CVD hay ALD), không phải do thạch bản. Lặp lại hai lần cho SAQP (giảm bước lưới bốn lần), được dùng cho vây FinFET và đường kim loại ở các nút 10 nm trở xuống. Mọi bước đều là khắc: khắc lõi, khắc spacer, bỏ lõi chọn lọc và chuyển mẫu, nên yêu cầu về độ chọn lọc và profile tích lũy qua từng bước.</p>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p>
+<p>Hư hỏng do plasma là mối quan tâm hàng đầu với Ga₂O₃. Yang và cộng sự (2017) cho thấy khắc ICP BCl₃/Ar trước khi đặt tiếp xúc làm giảm chiều cao rào Schottky và tăng hệ số lý tưởng của đi-ốt Ga₂O₃, mức độ tăng theo công suất plasma; một nghiên cứu tiếp theo của cùng nhóm cho thấy ủ sau khắc phục hồi được một phần. Cơ chế được gán cho các sai hỏng gần bề mặt, có thể liên quan tới nút khuyết oxy (oxygen vacancies) mang tính donor. Cách làm thường gặp là hạ công suất phân cực ở bước cuối (tương tự bước OE), xử lý ướt sau khắc, hoặc ủ trước khi lắng đọng kim loại Schottky. Trong mô phỏng TCAD, vùng hư hỏng này hay được mô hình bằng một lớp bẫy donor nông gần bề mặt.</p></div>
+
+<h2 id="v-s8">8. Bài tập</h2>
+<ol>
+<li>Vì sao khía chân xuất hiện chủ yếu ở cuối quá trình khắc poly-Si chứ không phải ở đầu?</li>
+<li>Màng Si₃N₄ dày 40 nm phủ đồng đều lên cổng cao 100 nm, rồi khắc dị hướng 40 nm cộng 15 % khắc quá. Bề rộng spacer xấp xỉ bao nhiêu và chiều cao spacer ra sao?</li>
+<li>Với SADP, lõi được in ở bước lưới 80 nm. Bước lưới cuối cùng là bao nhiêu? Nếu muốn đường và khe bằng nhau, bề rộng lõi và độ dày spacer cần là bao nhiêu?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> Khi poly-Si chưa khắc hết, đáy khe là poly-Si dẫn điện, nối với phần còn lại của màng, nên điện tích được trung hòa. Chỉ khi màng đã khắc thủng và lộ oxide cách điện, điện tích dương mới tích lại ở đáy. Do đó thời gian khắc quá càng dài, khía chân càng sâu.</p>
+<p><strong>2.</strong> Bề rộng spacer gần bằng độ dày màng, khoảng 40 nm ở chân. Khắc quá 6 nm làm đỉnh spacer thấp hơn đỉnh cổng một chút và vai spacer bị bo tròn; chiều cao spacer xấp xỉ chiều cao cổng.</p>
+<p><strong>3.</strong> Bước lưới cuối 40 nm. Để đường và khe đều 20 nm: độ dày spacer 20 nm (bề rộng đường), lõi rộng 20 nm, và khe giữa hai spacer kề nhau của hai lõi cạnh nhau là 80 − 20 − 2×20 = 20 nm.</p>
+</details>
+
+<h2 id="v-s9">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. S. Hwang, bài giảng <em>Profile Control and Pattern Integration</em>, Korea Aerospace University.</li>
+<li>J. C. Arnold, H. H. Sawin, "Charging of pattern features during plasma etching," <em>Journal of Applied Physics</em> 70, 5314 (1991).</li>
+<li>J. D. Plummer, M. D. Deal, P. B. Griffin, <em>Silicon VLSI Technology</em>, Prentice Hall (2000), chương 10.</li>
+<li>J. Yang, S. Ahn, F. Ren, S. J. Pearton et al., "Inductively coupled plasma etch damage in (−201) Ga₂O₃ Schottky diodes," <em>Applied Physics Letters</em> 110, 142101 (2017).</li>
+<li>J. Yang et al., "Annealing of dry etch damage in metallized and bare (−201) Ga₂O₃," <em>Journal of Vacuum Science &amp; Technology B</em> (2017), doi:10.1116/1.4986300.</li>
+<li>S. J. Pearton et al., <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">The last etch lesson brings the concepts together at the integration level: charging-induced notching, the common profile defects, plasma damage, multi-step gate etch recipes, spacer formation and self-aligned double patterning (SADP).</p>
+
+<h2 id="e-s1">1. Charging-induced notching</h2>
+<figure><svg viewBox="0 0 660 260" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="60" y="210" width="480" height="35" style="fill:var(--rule);stroke:var(--muted)"/><text x="300" y="232" class="ns" text-anchor="middle">oxide (insulating)</text><path d="M120,90 V210 H230 V90 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><rect x="120" y="76" width="110" height="14" style="fill:var(--s1);opacity:.85"/><path d="M320,90 V210 H430 V90 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><rect x="320" y="76" width="110" height="14" style="fill:var(--s1);opacity:.85"/><path d="M230,205 l-14,5 h14 z M320,205 l14,5 h-14 z" style="fill:var(--paper);stroke:var(--s3)"/><path d="M255,20 V200" class="arr" marker-end="url(#me)"/><path d="M275,20 V200" class="arr" marker-end="url(#me)"/><path d="M295,20 V200" class="arr" marker-end="url(#me)"/><text x="275" y="14" class="ns" text-anchor="middle">ions: nearly vertical</text><path d="M180,30 L236,120" style="stroke:var(--s2);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#me)"/><path d="M380,30 L318,110" style="stroke:var(--s2);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#me)"/><text x="150" y="26" class="ns" text-anchor="end">electrons: broad angles</text><text x="242" y="110" class="nt" text-anchor="middle">−</text><text x="312" y="110" class="nt" text-anchor="middle">−</text><text x="242" y="135" class="nt" text-anchor="middle">−</text><text x="312" y="135" class="nt" text-anchor="middle">−</text><text x="242" y="160" class="nt" text-anchor="middle">−</text><text x="312" y="160" class="nt" text-anchor="middle">−</text><text x="250" y="204" class="nt" text-anchor="middle">+</text><text x="270" y="204" class="nt" text-anchor="middle">+</text><text x="290" y="204" class="nt" text-anchor="middle">+</text><text x="442" y="150" class="ns" text-anchor="start">positive charge at the bottom</text><text x="442" y="166" class="ns" text-anchor="start">deflects ions into the foot:</text><text x="442" y="182" class="ns" text-anchor="start">notching</text></svg><figcaption>Figure 1. Positive ions are accelerated by the sheath nearly vertically, while electrons arrive with a broad angular spread and are caught on the upper sidewalls of narrow gaps. The gap bottom (on the dielectric) charges positive, deflecting ions into the foot of the sidewall and notching the poly-Si gate.</figcaption></figure>
+<p>Positive ions strike the wafer nearly vertically, while electrons are repelled by the sheath field so only hot enough electrons arrive, with a broad angular distribution. In narrow gaps (below about 0.2 µm), electrons are easily trapped on the sidewalls, leaving excess positive charge at the bottom. Once the poly-Si clears and the (insulating) gate oxide is exposed, the positive charge at the bottom cannot escape; it bends incoming ion trajectories into the sidewall foot and notches the gate (Arnold and Sawin, 1991). It is worst at the innermost edge of a line array next to a wide open area. Remedies: pulsed plasmas, so negative electrons can reach the bottom during the off-time, low bias frequency, and shorter over-etch.</p>
+
+<h2 id="e-s2">2. Profiles after plasma etching</h2>
+<figure><svg viewBox="0 0 640 250" class="fig-svg" role="img"><g transform="translate(58,50)"><path d="M0,0 H40 V48 L34,54 H86 L80,48 V0 H120 V70 H0 Z" style="fill:var(--rule);stroke:var(--muted)"/></g><text x="118" y="40" class="nt" text-anchor="middle">Notching</text><g transform="translate(270,50)"><path d="M0,0 H40 Q30,25 40,50 H80 Q90,25 80,0 H120 V70 H0 Z" style="fill:var(--rule);stroke:var(--muted)"/></g><text x="330" y="40" class="nt" text-anchor="middle">Bowing</text><g transform="translate(482,50)"><path d="M0,0 H45 L35,50 H85 L75,0 H120 V70 H0 Z" style="fill:var(--rule);stroke:var(--muted)"/></g><text x="542" y="40" class="nt" text-anchor="middle">Retrograde</text><g transform="translate(58,165)"><path d="M0,0 H30 Q25,50 60,50 Q95,50 90,0 H120 V70 H0 Z" style="fill:var(--rule);stroke:var(--muted)"/></g><text x="118" y="155" class="nt" text-anchor="middle">Undercut</text><g transform="translate(270,165)"><path d="M0,0 H25 L45,50 H75 L95,0 H120 V70 H0 Z" style="fill:var(--rule);stroke:var(--muted)"/></g><text x="330" y="155" class="nt" text-anchor="middle">Sloped</text><g transform="translate(482,165)"><path d="M0,10 L30,0 H35 L45,10 V50 H75 V10 L85,0 H90 L120,10 V70 H0 Z" style="fill:var(--rule);stroke:var(--muted)"/></g><text x="542" y="155" class="nt" text-anchor="middle">Faceting</text></svg><figcaption>Figure 2. Common profile defects: notching, bowing, re-entrant profile, undercut beneath the mask, sloped sidewalls and mask faceting.</figcaption></figure>
+<ul>
+<li><strong>Bowing</strong>: ions scattered by the mask edge or deflected strike the middle of the sidewall; typical of high-aspect-ratio contact etching.</li>
+<li><strong>Sloped walls</strong>: too much passivation (low F/C, too much H₂ or O₂).</li>
+<li><strong>Undercut</strong>: too much radical chemical etching, weak passivation.</li>
+<li><strong>Faceting</strong>: sputter yield peaks at incidence angles around 45–60°, so mask corners are cut at an angle, shifting the CD.</li>
+</ul>
+
+<h2 id="e-s3">3. Plasma damage</h2>
+<div class="tablewrap"><table>
+<tr><th>Process</th><th>Stage causing damage</th></tr>
+<tr><td>Resist stripping</td><td>Over-etch (resist gone, wafer still exposed to plasma)</td></tr>
+<tr><td>Etching poly-Si and metal conductors</td><td>At endpoint with non-uniformity: lines become isolated one by one and charge up like antennas</td></tr>
+<tr><td>Contact etching</td><td>Over-etch</td></tr>
+</table></div>
+<p>Charge collected on conductors connected to a gate (the antenna effect) can drive current through the gate oxide, creating traps and lowering the charge-to-breakdown \(Q_{bd}\). \(Q_{bd}\) falls as over-etch time grows and as the ratio of antenna area to gate area grows. Hence design "antenna rules" and protection diodes.</p>
+
+<h2 id="e-s4">4. Selectivity challenges in high-k/metal gates</h2>
+<p>A modern gate stack has resist, hard mask, poly-Si, gate metal (TiN, TaN), high-k (HfO₂) and a thin SiO₂ layer on Si. Each layer needs its own chemistry and must stop on the layer below without damaging it: poly-Si stops on TiN, TiN stops on HfO₂, and HfO₂ must be removed without recessing the Si in source and drain (Si recess). Hf and gate-metal products are poorly volatile (see the <a href="etch-chemistry.html">etch chemistry lesson</a>), so rate and selectivity are hard to get together.</p>
+
+<h2 id="e-s5">5. Multi-step etch recipes</h2>
+<div class="tablewrap"><table>
+<tr><th>Step</th><th>Purpose</th><th>Typical chemistry</th></tr>
+<tr><td>Breakthrough (BT)</td><td>Remove the thin native oxide on poly-Si</td><td>CF₄ (high ion energy, short)</td></tr>
+<tr><td>Main etch (ME)</td><td>Etch most of the poly-Si, set the profile</td><td>Cl₂/HBr/O₂</td></tr>
+<tr><td>Over-etch (OE)</td><td>Clear the remains, stop on gate oxide</td><td>HBr/O₂, low ion energy, very high selectivity</td></tr>
+</table></div>
+<p>The switch from ME to OE is triggered by OES endpoint detection.</p>
+
+<h2 id="e-s6">6. Spacer formation</h2>
+<p>A dielectric film (Si₃N₄ or SiO₂) is deposited conformally by CVD over the gate, then etched anisotropically with no mask. On horizontal surfaces the film clears; along the gate sidewalls the vertical thickness is much larger, so a strip remains: the spacer. Its width is roughly the deposited film thickness and is controlled by deposition thickness and over-etch time. This step needs high anisotropy and high selectivity to the Si below.</p>
+
+<h2 id="e-s7">7. Self-aligned double patterning (SADP)</h2>
+<figure><svg viewBox="0 0 640 200" class="fig-svg" role="img"><rect x="10" y="130" width="140" height="35" style="fill:var(--rule);stroke:var(--muted)"/><rect x="35" y="80" width="30" height="50" style="fill:var(--s1);opacity:.85"/><rect x="95" y="80" width="30" height="50" style="fill:var(--s1);opacity:.85"/><text x="80" y="40" class="ns" text-anchor="middle">1. Mandrels</text><rect x="168" y="130" width="140" height="35" style="fill:var(--rule);stroke:var(--muted)"/><path d="M168,130 V122 H185 V72 H231 V122 H245 V72 H291 V122 H308 V130 Z" style="fill:var(--s3);opacity:.75"/><rect x="193" y="80" width="30" height="50" style="fill:var(--s1);opacity:.85"/><rect x="253" y="80" width="30" height="50" style="fill:var(--s1);opacity:.85"/><text x="238" y="40" class="ns" text-anchor="middle">2. Spacer film</text><rect x="326" y="130" width="140" height="35" style="fill:var(--rule);stroke:var(--muted)"/><rect x="343" y="80" width="8" height="50" style="fill:var(--s3);opacity:.75"/><rect x="381" y="80" width="8" height="50" style="fill:var(--s3);opacity:.75"/><rect x="403" y="80" width="8" height="50" style="fill:var(--s3);opacity:.75"/><rect x="441" y="80" width="8" height="50" style="fill:var(--s3);opacity:.75"/><text x="396" y="40" class="ns" text-anchor="middle">3. Spacer etch</text><rect x="484" y="130" width="140" height="35" style="fill:var(--rule);stroke:var(--muted)"/><rect x="501" y="100" width="8" height="30" style="fill:var(--muted)"/><rect x="539" y="100" width="8" height="30" style="fill:var(--muted)"/><rect x="561" y="100" width="8" height="30" style="fill:var(--muted)"/><rect x="599" y="100" width="8" height="30" style="fill:var(--muted)"/><rect x="484" y="130" width="140" height="35" style="fill:var(--rule);stroke:var(--muted)"/><text x="554" y="40" class="ns" text-anchor="middle">4. Transfer</text><text x="320" y="190" class="ns" text-anchor="middle">two printed mandrels → four lines: pitch halved</text></svg><figcaption>Figure 3. SADP: print mandrels by lithography, deposit a conformal spacer film, etch the spacer and remove the mandrel, then use the spacers as the mask. Each mandrel gives two lines, halving the pitch.</figcaption></figure>
+<p>SADP uses the same spacer technique to beat the lithographic resolution limit: the final line width is set by the spacer film thickness (controlled to the nanometre by CVD or ALD), not by lithography. Repeating it gives SAQP (pitch divided by four), used for FinFET fins and metal lines at the 10 nm node and below. Every step is an etch: mandrel etch, spacer etch, selective mandrel removal and pattern transfer, so selectivity and profile requirements accumulate step by step.</p>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p>
+<p>Plasma damage is a top concern for Ga₂O₃. Yang et al. (2017) showed that BCl₃/Ar ICP etching before contact deposition lowers the Schottky barrier height and raises the ideality factor of Ga₂O₃ diodes, increasingly with plasma power; a follow-up study by the same group showed that post-etch annealing partly recovers it. The mechanism is attributed to near-surface defects, possibly related to donor-like oxygen vacancies. Common practice is to lower bias power in the final step (like the OE step), use a wet clean after etching, or anneal before Schottky metal deposition. In TCAD this damaged region is often modelled as a thin layer of shallow donor traps near the surface.</p></div>
+
+<h2 id="e-s8">8. Exercises</h2>
+<ol>
+<li>Why does notching appear mainly at the end of a poly-Si etch rather than at the start?</li>
+<li>A 40 nm Si₃N₄ film is deposited conformally over a 100 nm tall gate, then etched anisotropically by 40 nm plus 15 % over-etch. Roughly how wide is the spacer, and how tall?</li>
+<li>In SADP, mandrels are printed at an 80 nm pitch. What is the final pitch? For equal lines and spaces, what mandrel width and spacer thickness are needed?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> While poly-Si remains, the gap bottom is conducting poly-Si connected to the rest of the film, so charge is neutralized. Only once the film is etched through and the insulating oxide is exposed does positive charge build up at the bottom. So the longer the over-etch, the deeper the notch.</p>
+<p><strong>2.</strong> The spacer width is close to the film thickness, about 40 nm at the foot. The 6 nm over-etch leaves the spacer top slightly below the gate top with a rounded shoulder; the spacer height is roughly the gate height.</p>
+<p><strong>3.</strong> The final pitch is 40 nm. For 20 nm lines and spaces: spacer thickness 20 nm (the line width), mandrel width 20 nm, and the gap between adjacent spacers of neighbouring mandrels is 80 − 20 − 2×20 = 20 nm.</p>
+</details>
+
+<h2 id="e-s9">References</h2>
+<ol class="refs">
+<li>W. S. Hwang, lecture <em>Profile Control and Pattern Integration</em>, Korea Aerospace University.</li>
+<li>J. C. Arnold, H. H. Sawin, "Charging of pattern features during plasma etching," <em>Journal of Applied Physics</em> 70, 5314 (1991).</li>
+<li>J. D. Plummer, M. D. Deal, P. B. Griffin, <em>Silicon VLSI Technology</em>, Prentice Hall (2000), chapter 10.</li>
+<li>J. Yang, S. Ahn, F. Ren, S. J. Pearton et al., "Inductively coupled plasma etch damage in (−201) Ga₂O₃ Schottky diodes," <em>Applied Physics Letters</em> 110, 142101 (2017).</li>
+<li>J. Yang et al., "Annealing of dry etch damage in metallized and bare (−201) Ga₂O₃," <em>Journal of Vacuum Science &amp; Technology B</em> (2017), doi:10.1116/1.4986300.</li>
+<li>S. J. Pearton et al., <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<nav class="pager"><a href="etch-advanced.html">← <span class="l-vi">Phương pháp khắc nâng cao</span><span class="l-en">Advanced etch methods</span></a><a class="n" href="quiz.html"><span class="l-vi">Kiểm tra kiến thức</span><span class="l-en">Test your knowledge</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên học phần của GS. Wan Sik Hwang, Korea Aerospace University. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt. Hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on the course by Prof. Wan Sik Hwang, Korea Aerospace University. Written by Thi-Thanh-Huong Vo. Figures were redrawn for this page.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

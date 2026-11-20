@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Phương pháp khắc nâng cao" data-title-en="Advanced etch methods">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced etch methods · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="Resist ashing, RIE, DRIE and the Bosch process, high-density ICP and ECR plasmas.">
+<meta property="og:title" content="Advanced etch methods">
+<meta property="og:description" content="Resist ashing, RIE, DRIE and the Bosch process, high-density ICP and ECR plasmas.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="processing.html"><span class="l-vi">Công nghệ chế tạo bán dẫn tiên tiến</span><span class="l-en">Advanced Semiconductor Processing Technology</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 9 · Bài 7</span><span class="l-en">Part 9 · Lesson 7</span></p>
+  <h1><span class="l-vi">Phương pháp khắc nâng cao</span><span class="l-en">Advanced etch methods</span></h1>
+  <p class="sub"><span class="l-vi">Tro hóa cản quang, RIE, DRIE và quy trình Bosch, plasma mật độ cao ICP và ECR.</span><span class="l-en">Resist ashing, RIE, DRIE and the Bosch process, high-density ICP and ECR plasmas.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Bài này trình bày các phương pháp khắc nâng cao: tro hóa cản quang bằng plasma oxy, bản chất thật của RIE, khắc ion phản ứng sâu (DRIE) theo quy trình Bosch, và các nguồn plasma mật độ cao ICP và ECR cho phép vừa áp suất thấp vừa mật độ ion cao.</p>
+
+<h2 id="v-s1">1. Tro hóa và bóc cản quang</h2>
+<p>Gốc oxy tạo ra trong plasma O₂ tấn công cản quang hữu cơ, cắt mạch polymer và tạo sản phẩm bay hơi CO, CO₂ và H₂O. Tốc độ bóc tăng theo nồng độ oxy và nhiệt độ; nhiệt độ xử lý thường trên nhiệt độ chuyển thủy tinh \(T_g\) của cản quang. Vì chỉ cần gốc tự do, tro hóa thường dùng plasma từ xa (downstream) để wafer không bị ion bắn phá và không bị hư hỏng do điện tích.</p>
+
+<h2 id="v-s2">2. Khắc ion phản ứng (RIE)</h2>
+<p>Trong máy RIE kiểu điện cực song song, wafer đặt trên điện cực cấp RF nhỏ hơn, nên chịu điện áp tự phân cực âm lớn. Bốn quá trình diễn ra cùng lúc: phún xạ ion, khắc có ion hỗ trợ, tạo gốc tự do và khắc bằng gốc tự do. Năng lượng ion thực tế chỉ vài chục eV, nhỏ hơn nhiều điện áp rơi trên vỏ vì mất năng lượng do va chạm, và mật độ ion rất thấp, nên phần khắc do riêng ion bắn phá là không đáng kể. Cái tên khắc "ion" phản ứng vì vậy dễ gây hiểu nhầm: ion không trực tiếp khắc mà chỉ "hỗ trợ" khắc hóa học.</p>
+<p>Hạn chế của RIE thông thường: mật độ plasma và năng lượng ion cùng được đặt bởi một nguồn RF duy nhất, nên muốn tăng mật độ (tăng tốc độ) thì năng lượng ion cũng tăng (tăng hư hỏng, giảm chọn lọc).</p>
+
+<h2 id="v-s3">3. Khắc ion phản ứng sâu (DRIE) và quy trình Bosch</h2>
+<figure><svg viewBox="0 0 640 240" class="fig-svg" role="img"><rect x="10" y="60" width="140" height="150" style="fill:var(--rule);stroke:var(--muted)"/><rect x="10" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><rect x="95" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><path d="M65,60 V120 H95 V60 Z" style="fill:var(--paper)"/><path d="M65,48 V120 H69 V52 H91 V120 H95 V48" style="fill:var(--s3);opacity:.8"/><rect x="65" y="116" width="30" height="4" style="fill:var(--s3);opacity:.8"/><text x="80" y="34" class="ns" text-anchor="middle">1. Lắng đọng C₄F₈</text><rect x="168" y="60" width="140" height="150" style="fill:var(--rule);stroke:var(--muted)"/><rect x="168" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><rect x="253" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><path d="M223,60 V120 H253 V60 Z" style="fill:var(--paper)"/><path d="M223,48 V120 H227 V52 M249,52 V120 H253 V48" style="fill:var(--s3);opacity:.8"/><path d="M230,20 V44" class="arr" marker-end="url(#mv)"/><path d="M238,20 V44" class="arr" marker-end="url(#mv)"/><path d="M246,20 V44" class="arr" marker-end="url(#mv)"/><text x="238" y="14" class="ns" text-anchor="middle">2. Ion phá lớp polymer ở đáy</text><rect x="326" y="60" width="140" height="150" style="fill:var(--rule);stroke:var(--muted)"/><rect x="326" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><rect x="411" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><path d="M381,60 V145 H411 V60 Z" style="fill:var(--paper)"/><path d="M381,120 Q376,132 382,145 H410 Q416,132 411,120 Z" style="fill:var(--paper)"/><rect x="381" y="48" width="4" height="72" style="fill:var(--s3);opacity:.8"/><rect x="407" y="48" width="4" height="72" style="fill:var(--s3);opacity:.8"/><text x="396" y="34" class="ns" text-anchor="middle">3. Khắc SF₆ đẳng hướng ngắn</text><rect x="484" y="60" width="140" height="150" style="fill:var(--rule);stroke:var(--muted)"/><rect x="484" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><rect x="569" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><path d="M539,60 Q533,71 539,82 Q533,93 539,104 Q533,115 539,126 Q533,137 539,148 Q533,159 539,170 Q533,181 539,192 H569 Q575,181 569,170 Q575,159 569,148 Q575,137 569,126 Q575,115 569,104 Q575,93 569,82 Q575,71 569,60 Z" style="fill:var(--paper);stroke:var(--muted)"/><text x="554" y="226" class="tk" text-anchor="middle">thành có vảy (scallop)</text><text x="554" y="34" class="ns" text-anchor="middle">Sau nhiều chu kỳ</text><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs></svg><figcaption>Hình 1. Quy trình Bosch lặp lại các bước: (1) lắng đọng polymer C₄F₈ phủ khắp nơi, (2) ion loại polymer ở đáy, (3) SF₆ khắc Si đẳng hướng một đoạn ngắn. Thành còn polymer nên được bảo vệ. Kết quả là rãnh sâu, thành thẳng nhưng có gợn hình vỏ sò (scallop).</figcaption></figure>
+<p>DRIE là công nghệ chủ chốt để chế tạo vi cấu trúc MEMS, đường xuyên Si (TSV) và nhiều ứng dụng khác, với tỉ lệ sâu/rộng có thể vượt 20:1 và chiều sâu hàng trăm micromet. Quy trình Bosch (Laermer và Schilp, bằng sáng chế US 5,501,893) xen kẽ chu kỳ thụ động hóa và chu kỳ khắc, mỗi chu kỳ chỉ vài giây. Biên độ gợn vỏ sò tỉ lệ với lượng khắc trong mỗi chu kỳ; rút ngắn chu kỳ khắc giúp thành mịn hơn nhưng giảm tốc độ trung bình. Thành mịn quan trọng cho ống dẫn sóng quang Si (Gao và cộng sự, 2014).</p>
+<p>Vấn đề thường gặp trong DRIE là silicon đen (grass): các cấu trúc hình kim mọc ở vùng hở rộng do mặt nạ vi mô, ví dụ polymer chưa bị loại hết ở đáy. Cách khắc phục là tăng bước loại polymer (năng lượng ion) hoặc giảm thời gian lắng đọng.</p>
+
+<h2 id="v-s4">4. Plasma mật độ cao</h2>
+<p>Như bài trước đã nói, ta muốn áp suất thấp (dị hướng, tỉ lệ sâu/rộng cao) mà vẫn có mật độ ion cao (tốc độ). Trong RIE thông thường, mật độ plasma bị giới hạn bởi cách ghép năng lượng RF vào plasma qua điện cực. Các nguồn mật độ cao tách việc tạo plasma khỏi việc phân cực wafer:</p>
+<ul>
+<li><strong>ICP (inductively coupled plasma)</strong>: cuộn dây bên ngoài cửa sổ điện môi tạo từ trường biến thiên, cảm ứng điện trường xoáy trong plasma. Mật độ đạt 10¹¹–10¹² cm⁻³, gấp khoảng 10–100 lần RIE, ở áp suất vài mTorr. Một nguồn RF thứ hai trên mâm wafer điều khiển độc lập năng lượng ion.</li>
+<li><strong>ECR (electron cyclotron resonance)</strong>: magnetron tạo vi sóng 2,45 GHz, nam châm làm electron chuyển động tròn. Khi tần số vi sóng bằng tần số cyclotron \(\omega_{ce}=eB/m_e\) thì electron hấp thụ năng lượng cộng hưởng; với 2,45 GHz cần \(B=875\) G. Ưu điểm so với ICP: mật độ có thể cao hơn, điện áp tự phân cực và tích điện đế thấp.</li>
+</ul>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p>
+<p>Gần như toàn bộ các mesa, vây (fin) và rãnh cho linh kiện Ga₂O₃ được khắc bằng ICP với BCl₃/Cl₂ hay BCl₃/Ar, chính vì ICP cho phép giữ mật độ ion cao (tốc độ chấp nhận được) trong khi đặt riêng năng lượng ion. Ngược lại, các linh kiện Ga₂O₃ dạng màng mỏng tách lớp lại thường dùng ăn mòn ướt hoặc khắc có hỗ trợ kim loại (MacEtch) để tránh hư hỏng do plasma. Không có quy trình Bosch "chuẩn" cho Ga₂O₃, vì không có cặp khí khắc tự phát và khí thụ động hóa như SF₆/C₄F₈ cho Si.</p></div>
+
+<h2 id="v-s5">5. Bài tập</h2>
+<ol>
+<li>Kiểm tra giá trị 875 G cho ECR ở 2,45 GHz (\(e=1{,}602\times10^{-19}\) C, \(m_e=9{,}109\times10^{-31}\) kg).</li>
+<li>Một quy trình Bosch khắc 0,8 µm mỗi chu kỳ, mỗi chu kỳ 8 s. Cần bao lâu để khắc xuyên wafer dày 300 µm (bỏ qua RIE lag)? Nếu chia mỗi chu kỳ khắc thành nửa, chuyện gì xảy ra với gợn vỏ sò và thời gian?</li>
+<li>Vì sao tro hóa cản quang thường làm bằng plasma từ xa thay vì trong máy RIE?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> \(B=2\pi f m_e/e=2\pi\times2{,}45\times10^9\times9{,}109\times10^{-31}/1{,}602\times10^{-19}\approx0{,}0875\) T = 875 G.</p>
+<p><strong>2.</strong> 300/0,8 = 375 chu kỳ × 8 s = 3000 s = 50 phút. Thực tế lâu hơn vì RIE lag làm tốc độ giảm theo chiều sâu. Nếu mỗi chu kỳ chỉ khắc 0,4 µm, gợn vỏ sò nhỏ đi, nhưng số chu kỳ gấp đôi và bước thụ động hóa không ngắn đi tương ứng, nên tổng thời gian tăng.</p>
+<p><strong>3.</strong> Tro hóa chỉ cần gốc O; ion và điện tích không mang lại lợi ích mà lại gây hư hỏng oxide cổng, tích điện và làm cứng bề mặt cản quang. Plasma từ xa chỉ đưa gốc tự do trung hòa tới wafer.</p>
+</details>
+
+<h2 id="v-s6">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. S. Hwang, bài giảng <em>Advanced Etch Methods</em>, Korea Aerospace University.</li>
+<li>F. Laermer, A. Schilp, "Method of anisotropically etching silicon," US Patent 5,501,893 (1996).</li>
+<li>F. Gao, S. Ylinen, M. Kainlauri, M. Kapulainen, "Smooth silicon sidewall etching for waveguide structures using a modified Bosch process," <em>J. Micro/Nanolithography, MEMS, and MOEMS</em> 13, 013010 (2014).</li>
+<li>M. A. Lieberman, A. J. Lichtenberg, <em>Principles of Plasma Discharges and Materials Processing</em>, 2nd ed., Wiley (2005), chương 12–13.</li>
+<li>S. J. Pearton et al., <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">This lesson covers advanced etch methods: resist ashing in oxygen plasma, what RIE really is, deep reactive ion etching (DRIE) by the Bosch process, and the high-density plasma sources ICP and ECR that combine low pressure with high ion density.</p>
+
+<h2 id="e-s1">1. Ashing and resist stripping</h2>
+<p>Oxygen radicals from an O₂ plasma attack organic resist, cutting the polymer chains and forming volatile CO, CO₂ and H₂O. The strip rate rises with oxygen concentration and temperature; the process temperature is usually above the resist's glass transition temperature \(T_g\). Since only radicals are needed, ashing often uses a remote (downstream) plasma so the wafer sees no ion bombardment and no charging damage.</p>
+
+<h2 id="e-s2">2. Reactive ion etching (RIE)</h2>
+<p>In a parallel-plate RIE, the wafer sits on the smaller RF-driven electrode and so develops a large negative self-bias. Four processes run at once: ion sputtering, ion-assisted etching, radical formation and radical etching. The actual ion energy is only a few tens of eV, much less than the sheath voltage because of collisional losses, and the ion density is very low, so etching by ion bombardment alone is negligible. The name reactive "ion" etching is therefore misleading: ions do not etch directly, they just "help" chemical etching.</p>
+<p>A limitation of conventional RIE: plasma density and ion energy are both set by a single RF source, so raising the density (more rate) also raises the ion energy (more damage, less selectivity).</p>
+
+<h2 id="e-s3">3. Deep reactive ion etching (DRIE) and the Bosch process</h2>
+<figure><svg viewBox="0 0 640 240" class="fig-svg" role="img"><rect x="10" y="60" width="140" height="150" style="fill:var(--rule);stroke:var(--muted)"/><rect x="10" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><rect x="95" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><path d="M65,60 V120 H95 V60 Z" style="fill:var(--paper)"/><path d="M65,48 V120 H69 V52 H91 V120 H95 V48" style="fill:var(--s3);opacity:.8"/><rect x="65" y="116" width="30" height="4" style="fill:var(--s3);opacity:.8"/><text x="80" y="34" class="ns" text-anchor="middle">1. C₄F₈ deposition</text><rect x="168" y="60" width="140" height="150" style="fill:var(--rule);stroke:var(--muted)"/><rect x="168" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><rect x="253" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><path d="M223,60 V120 H253 V60 Z" style="fill:var(--paper)"/><path d="M223,48 V120 H227 V52 M249,52 V120 H253 V48" style="fill:var(--s3);opacity:.8"/><path d="M230,20 V44" class="arr" marker-end="url(#me)"/><path d="M238,20 V44" class="arr" marker-end="url(#me)"/><path d="M246,20 V44" class="arr" marker-end="url(#me)"/><text x="238" y="14" class="ns" text-anchor="middle">2. Ions clear the bottom polymer</text><rect x="326" y="60" width="140" height="150" style="fill:var(--rule);stroke:var(--muted)"/><rect x="326" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><rect x="411" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><path d="M381,60 V145 H411 V60 Z" style="fill:var(--paper)"/><path d="M381,120 Q376,132 382,145 H410 Q416,132 411,120 Z" style="fill:var(--paper)"/><rect x="381" y="48" width="4" height="72" style="fill:var(--s3);opacity:.8"/><rect x="407" y="48" width="4" height="72" style="fill:var(--s3);opacity:.8"/><text x="396" y="34" class="ns" text-anchor="middle">3. Short isotropic SF₆ etch</text><rect x="484" y="60" width="140" height="150" style="fill:var(--rule);stroke:var(--muted)"/><rect x="484" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><rect x="569" y="48" width="55" height="12" style="fill:var(--s1);opacity:.85"/><path d="M539,60 Q533,71 539,82 Q533,93 539,104 Q533,115 539,126 Q533,137 539,148 Q533,159 539,170 Q533,181 539,192 H569 Q575,181 569,170 Q575,159 569,148 Q575,137 569,126 Q575,115 569,104 Q575,93 569,82 Q575,71 569,60 Z" style="fill:var(--paper);stroke:var(--muted)"/><text x="554" y="226" class="tk" text-anchor="middle">scalloped sidewall</text><text x="554" y="34" class="ns" text-anchor="middle">After many cycles</text><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs></svg><figcaption>Figure 1. The Bosch process repeats: (1) C₄F₈ polymer deposited everywhere, (2) ions remove the polymer at the bottom, (3) SF₆ etches Si isotropically for a short step. Sidewalls keep their polymer and stay protected. The result is a deep trench with straight but scalloped sidewalls.</figcaption></figure>
+<p>DRIE is a key technology for MEMS microstructures, through-silicon vias (TSV) and many other applications, with aspect ratios beyond 20:1 and depths of hundreds of micrometres. The Bosch process (Laermer and Schilp, US Patent 5,501,893) alternates passivation and etch cycles of a few seconds each. Scallop amplitude scales with the etch per cycle; shorter etch steps give smoother walls but a lower average rate. Smooth walls matter for Si optical waveguides (Gao et al., 2014).</p>
+<p>A common DRIE problem is black silicon (grass): needle-like structures growing in large open areas because of micro-masking, for example polymer not fully cleared from the bottom. The fix is a stronger polymer-removal step (ion energy) or a shorter deposition step.</p>
+
+<h2 id="e-s4">4. High-density plasmas</h2>
+<p>As the previous lesson said, we want low pressure (anisotropy, high aspect ratio) and high ion density (rate). In conventional RIE, plasma density is limited by how RF energy couples into the plasma through the electrode. High-density sources separate plasma generation from wafer biasing:</p>
+<ul>
+<li><strong>ICP (inductively coupled plasma)</strong>: a coil outside a dielectric window creates a time-varying magnetic field that induces a circulating electric field in the plasma. Densities reach 10¹¹–10¹² cm⁻³, about 10–100 times RIE, at a few mTorr. A second RF supply on the wafer chuck controls ion energy independently.</li>
+<li><strong>ECR (electron cyclotron resonance)</strong>: a magnetron makes 2.45 GHz microwaves and magnets make electrons circle. When the microwave frequency equals the cyclotron frequency \(\omega_{ce}=eB/m_e\), electrons absorb energy resonantly; at 2.45 GHz this needs \(B=875\) G. Advantages over ICP: potentially higher density, low self-bias and low substrate charging.</li>
+</ul>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p>
+<p>Almost all mesas, fins and trenches for Ga₂O₃ devices are etched by ICP in BCl₃/Cl₂ or BCl₃/Ar, precisely because ICP keeps ion density high (acceptable rate) while ion energy is set separately. Conversely, some Ga₂O₃ devices use wet etching or metal-assisted chemical etching (MacEtch) to avoid plasma damage. There is no "standard" Bosch process for Ga₂O₃, because there is no pair of spontaneous etch gas and passivation gas like SF₆/C₄F₈ for Si.</p></div>
+
+<h2 id="e-s5">5. Exercises</h2>
+<ol>
+<li>Check the 875 G value for ECR at 2.45 GHz (\(e=1.602\times10^{-19}\) C, \(m_e=9.109\times10^{-31}\) kg).</li>
+<li>A Bosch process etches 0.8 µm per cycle, 8 s per cycle. How long to etch through a 300 µm wafer (ignoring RIE lag)? If each etch step is halved, what happens to the scallops and the time?</li>
+<li>Why is resist ashing usually done in a remote plasma rather than in an RIE tool?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> \(B=2\pi f m_e/e=2\pi\times2.45\times10^9\times9.109\times10^{-31}/1.602\times10^{-19}\approx0.0875\) T = 875 G.</p>
+<p><strong>2.</strong> 300/0.8 = 375 cycles × 8 s = 3000 s = 50 min. In practice longer, since RIE lag slows the rate with depth. With 0.4 µm per cycle the scallops shrink, but the number of cycles doubles while the passivation step does not shrink correspondingly, so total time increases.</p>
+<p><strong>3.</strong> Ashing needs only O radicals; ions and charge bring no benefit but damage the gate oxide, cause charging and harden the resist surface. A remote plasma delivers only neutral radicals to the wafer.</p>
+</details>
+
+<h2 id="e-s6">References</h2>
+<ol class="refs">
+<li>W. S. Hwang, lecture <em>Advanced Etch Methods</em>, Korea Aerospace University.</li>
+<li>F. Laermer, A. Schilp, "Method of anisotropically etching silicon," US Patent 5,501,893 (1996).</li>
+<li>F. Gao, S. Ylinen, M. Kainlauri, M. Kapulainen, "Smooth silicon sidewall etching for waveguide structures using a modified Bosch process," <em>J. Micro/Nanolithography, MEMS, and MOEMS</em> 13, 013010 (2014).</li>
+<li>M. A. Lieberman, A. J. Lichtenberg, <em>Principles of Plasma Discharges and Materials Processing</em>, 2nd ed., Wiley (2005), chapters 12–13.</li>
+<li>S. J. Pearton et al., <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<nav class="pager"><a href="etch-process-control.html">← <span class="l-vi">Điều khiển quy trình khắc</span><span class="l-en">Etch process control</span></a><a class="n" href="etch-profile-integration.html"><span class="l-vi">Kiểm soát profile và tích hợp mẫu</span><span class="l-en">Profile control and pattern integration</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên học phần của GS. Wan Sik Hwang, Korea Aerospace University. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt. Hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on the course by Prof. Wan Sik Hwang, Korea Aerospace University. Written by Thi-Thanh-Huong Vo. Figures were redrawn for this page.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

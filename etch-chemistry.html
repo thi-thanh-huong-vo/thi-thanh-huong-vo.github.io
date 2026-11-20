@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Hóa học khắc plasma" data-title-en="Plasma etching chemistry">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plasma etching chemistry · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="Process variables, plasma collisions, volatility of etch products, materials and etch gases.">
+<meta property="og:title" content="Plasma etching chemistry">
+<meta property="og:description" content="Process variables, plasma collisions, volatility of etch products, materials and etch gases.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="processing.html"><span class="l-vi">Công nghệ chế tạo bán dẫn tiên tiến</span><span class="l-en">Advanced Semiconductor Processing Technology</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 9 · Bài 5</span><span class="l-en">Part 9 · Lesson 5</span></p>
+  <h1><span class="l-vi">Hóa học khắc plasma</span><span class="l-en">Plasma etching chemistry</span></h1>
+  <p class="sub"><span class="l-vi">Biến số quy trình, các va chạm trong plasma, độ bay hơi của sản phẩm khắc, vật liệu và khí khắc.</span><span class="l-en">Process variables, plasma collisions, volatility of etch products, materials and etch gases.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Một quy trình khắc plasma có nhiều biến số điều khiển và hàng chục phản ứng xảy ra đồng thời trong pha khí. Bài này phân loại các va chạm chính, rồi đi tới tiêu chí quan trọng nhất khi chọn khí khắc: sản phẩm phải bay hơi được.</p>
+
+<h2 id="v-s1">1. Biến số của quy trình</h2>
+<p>Người vận hành chỉ trực tiếp đặt được các thông số đầu vào: loại khí và tỉ lệ khí, lưu lượng, áp suất, công suất nguồn và công suất phân cực, tần số, nhiệt độ đế, thời gian. Các đại lượng thực sự quyết định kết quả lại là các thông số trung gian: mật độ và nhiệt độ electron, mật độ gốc tự do, thông lượng và năng lượng ion, trạng thái thành buồng. Một thay đổi đầu vào (ví dụ tăng áp suất) thường làm thay đổi nhiều thông số trung gian cùng lúc, nên khó tách riêng nguyên nhân và kết quả.</p>
+
+<h2 id="v-s2">2. Các va chạm trong plasma</h2>
+<div class="tablewrap"><table>
+<tr><th>Loại</th><th>Ví dụ</th><th>Ý nghĩa</th></tr>
+<tr><td>Tán xạ đàn hồi</td><td>e + Ar → e + Ar</td><td>Đổi hướng electron, hầu như không mất năng lượng</td></tr>
+<tr><td>Ion hóa</td><td>e + Ar → 2e + Ar⁺</td><td>Duy trì plasma</td></tr>
+<tr><td>Kích thích</td><td>e + Ar → e + Ar*</td><td>Tạo trạng thái kích thích</td></tr>
+<tr><td>Hồi phục bức xạ</td><td>Ar* → Ar + hν</td><td>Ánh sáng plasma, dùng cho OES</td></tr>
+<tr><td>Phân ly</td><td>e + CF₄ → e + CF₃ + F</td><td>Tạo gốc tự do khắc</td></tr>
+<tr><td>Va chạm ion–nguyên tử đàn hồi</td><td>Ar⁺ + Ar → Ar⁺ + Ar</td><td>Làm ion mất hướng, mất năng lượng</td></tr>
+<tr><td>Trao đổi điện tích cộng hưởng</td><td>Ar⁺ + Ar → Ar + Ar⁺</td><td>Ion nhanh thành nguyên tử nhanh, ion mới chậm; làm rộng phân bố năng lượng ion</td></tr>
+<tr><td>Trao đổi điện tích không cộng hưởng</td><td>B⁺ + C → B + C⁺</td><td>Giữa hai loại khác nhau</td></tr>
+<tr><td>Tái hợp</td><td>e + Ar⁺ + (M hoặc thành) → Ar</td><td>Mất hạt tích điện, chủ yếu trên thành buồng</td></tr>
+</table></div>
+<p>Tái hợp hai vật (e + Ar⁺ → Ar) rất khó xảy ra trong pha khí vì phải thải năng lượng và bảo toàn động lượng cùng lúc; cần một vật thứ ba hay thành buồng. Ở áp suất thấp, thành buồng là nơi mất hạt tích điện chính.</p>
+
+<h2 id="v-s3">3. Độ bay hơi của sản phẩm khắc</h2>
+<p>Khắc hóa học và khắc có ion hỗ trợ chỉ lấy được vật liệu đi khi sản phẩm bay hơi ở nhiệt độ đế và áp suất buồng. Nhiệt độ sôi (hay thăng hoa) thấp nghĩa là dễ bơm đi. Khắc vật lý (phún xạ) không cần điều kiện này, nên được dùng cho vật liệu không có sản phẩm bay hơi.</p>
+<div class="tablewrap"><table>
+<tr><th>Nguyên tố</th><th>Florua</th><th>Clorua</th><th>Bromua</th></tr>
+<tr><td>Si</td><td>SiF₄: −86 °C (thăng hoa)</td><td>SiCl₄: 57,6 °C</td><td>SiBr₄: 153 °C</td></tr>
+<tr><td>W</td><td>WF₆: 17,5 °C</td><td>WCl₆: 347 °C</td><td></td></tr>
+<tr><td>Ti</td><td>TiF₄: 284 °C (thăng hoa)</td><td>TiCl₄: 136 °C</td><td></td></tr>
+<tr><td>Al</td><td>AlF₃: ~1290 °C (thăng hoa)</td><td>AlCl₃: ~180 °C (thăng hoa)</td><td></td></tr>
+<tr><td>Cu</td><td></td><td>CuCl: ~1490 °C</td><td></td></tr>
+<tr><td>Hf</td><td></td><td>HfCl₄: ~317 °C (thăng hoa)</td><td></td></tr>
+<tr><td>Ga</td><td>GaF₃: ~1000 °C (thăng hoa)</td><td>GaCl₃: 201 °C</td><td></td></tr>
+</table></div>
+<p>Một số hệ quả: (1) Si khắc được bằng cả F, Cl, Br, nhưng florua dễ bay hơi nhất. (2) Al phải khắc bằng Cl; AlF₃ không bay hơi nên plasma flo gần như không khắc Al (và Al₂O₃). (3) Cu không có halogenua nào đủ bay hơi ở nhiệt độ phòng, đó là lý do dây đồng được làm bằng quy trình damascene (khắc rãnh trong điện môi rồi lấp Cu và mài CMP) thay vì khắc Cu. (4) Ở chồng cổng high-k/kim loại, HfO₂ và các kim loại cổng cho sản phẩm khó bay hơi, nên phải dùng hóa học Cl hay BCl₃ kèm bắn phá ion mạnh, có khi nâng nhiệt độ đế.</p>
+
+<h2 id="v-s4">4. Vật liệu và khí khắc thông dụng</h2>
+<div class="tablewrap"><table>
+<tr><th>Vật liệu</th><th>Khí điển hình</th></tr>
+<tr><td>Si, poly-Si</td><td>SF₆, CF₄/O₂, Cl₂, HBr, HBr/Cl₂/O₂</td></tr>
+<tr><td>SiO₂</td><td>CF₄/H₂, CHF₃, C₄F₈, C₂F₆ (+Ar, O₂)</td></tr>
+<tr><td>Si₃N₄</td><td>CF₄/O₂, CHF₃/O₂, SF₆</td></tr>
+<tr><td>Al</td><td>Cl₂, BCl₃, BCl₃/Cl₂</td></tr>
+<tr><td>W</td><td>SF₆, NF₃, CF₄/O₂</td></tr>
+<tr><td>Cản quang, polymer</td><td>O₂ (tro hóa)</td></tr>
+<tr><td>Ga₂O₃, GaN</td><td>BCl₃/Cl₂, BCl₃/Ar, Cl₂/Ar</td></tr>
+</table></div>
+<p>Phần lớn hệ thống trong phòng thí nghiệm chỉ có khí gốc flo (SF₆, CF₄, CHF₃) vì chúng tương đối an toàn; khí gốc clo ăn mòn đường ống và độc hơn, cần hệ thống xử lý khí thải riêng. Hầu hết máy RIE có thêm Ar và O₂, một số có H₂ và He.</p>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p>
+<p>Bảng trên giải thích vì sao Ga₂O₃ được khắc bằng hóa học clo chứ không phải flo: GaCl₃ sôi ở khoảng 200 °C, còn GaF₃ gần như không bay hơi. Ngay cả với clo, Ga₂O₃ khắc chậm hơn GaN nhiều, vì phải phá liên kết Ga–O. BCl₃ thường được dùng vì B có ái lực mạnh với O, giúp lấy oxy đi dưới dạng sản phẩm chứa B–O–Cl. Các báo cáo đầu tiên về khắc ICP Ga₂O₃ bằng BCl₃/Ar và Cl₂/Ar cho thấy tốc độ tăng gần tuyến tính theo công suất phân cực (Hogan và cộng sự, 2016; Pearton và cộng sự, 2018).</p></div>
+
+<h2 id="v-s5">5. Bài tập</h2>
+<ol>
+<li>Dựa vào bảng nhiệt độ sôi, giải thích vì sao khí gốc flo được ưu tiên hơn khí gốc clo khi khắc Si, nếu không cần dị hướng cao.</li>
+<li>Vì sao không thể dùng SF₆ để khắc lớp Al₂O₃ làm lớp dừng khắc?</li>
+<li>Trao đổi điện tích cộng hưởng trong vỏ ảnh hưởng thế nào tới phân bố năng lượng ion tới wafer?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> SiF₄ thăng hoa ở −86 °C, rất dễ bay hơi; SiCl₄ sôi ở 57,6 °C, kém bay hơi hơn. Vì vậy F khắc Si tự phát, nhanh, không cần ion hỗ trợ; Cl và Br cần ion bắn phá. Ngoài ra khí flo an toàn và ít ăn mòn hơn. Đổi lại, khắc bằng F có xu hướng đẳng hướng.</p>
+<p><strong>2.</strong> Sản phẩm AlF₃ gần như không bay hơi, nên Al₂O₃ bị plasma flo khắc cực chậm (chỉ có phún xạ). Chính vì vậy Al₂O₃ lại là một lớp dừng khắc rất tốt trong hóa học flo.</p>
+<p><strong>3.</strong> Ion nhanh nhường điện tích cho nguyên tử chậm, trở thành nguyên tử nhanh trung hòa; ion mới sinh ra chỉ được gia tốc qua phần còn lại của vỏ. Phân bố năng lượng ion vì thế có thêm đuôi năng lượng thấp và phân bố góc rộng hơn, làm giảm tính dị hướng. Hiệu ứng mạnh hơn khi áp suất cao (vỏ có nhiều va chạm).</p>
+</details>
+
+<h2 id="v-s6">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. S. Hwang, bài giảng <em>Plasma Etching Chemistry</em>, Korea Aerospace University.</li>
+<li>M. A. Lieberman, A. J. Lichtenberg, <em>Principles of Plasma Discharges and Materials Processing</em>, 2nd ed., Wiley (2005), chương 3, 15.</li>
+<li>CRC <em>Handbook of Chemistry and Physics</em> (nhiệt độ sôi, thăng hoa).</li>
+<li>J. E. Hogan, S. W. Kaun, E. Ahmadi, Y. Oshima, J. S. Speck, "Chlorine-based dry etching of β-Ga₂O₃," <em>Semiconductor Science and Technology</em> 31, 065006 (2016).</li>
+<li>S. J. Pearton et al., <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">A plasma etch process has many control variables and dozens of reactions happening at once in the gas phase. This lesson sorts the main collisions, then reaches the most important criterion for choosing an etch gas: the product must be volatile.</p>
+
+<h2 id="e-s1">1. Process variables</h2>
+<p>The operator can only set the inputs directly: gas types and ratios, flow, pressure, source and bias power, frequency, substrate temperature, time. What really decides the result are the internal parameters: electron density and temperature, radical density, ion flux and energy, chamber-wall condition. One input change (raising pressure, say) usually shifts several internal parameters at once, which makes cause and effect hard to separate.</p>
+
+<h2 id="e-s2">2. Collisions in the plasma</h2>
+<div class="tablewrap"><table>
+<tr><th>Type</th><th>Example</th><th>Role</th></tr>
+<tr><td>Elastic scattering</td><td>e + Ar → e + Ar</td><td>Redirects electrons, almost no energy loss</td></tr>
+<tr><td>Ionization</td><td>e + Ar → 2e + Ar⁺</td><td>Sustains the plasma</td></tr>
+<tr><td>Excitation</td><td>e + Ar → e + Ar*</td><td>Creates excited states</td></tr>
+<tr><td>Radiative relaxation</td><td>Ar* → Ar + hν</td><td>Plasma glow, used for OES</td></tr>
+<tr><td>Dissociation</td><td>e + CF₄ → e + CF₃ + F</td><td>Creates etching radicals</td></tr>
+<tr><td>Elastic ion–atom collision</td><td>Ar⁺ + Ar → Ar⁺ + Ar</td><td>Ions lose direction and energy</td></tr>
+<tr><td>Resonant charge exchange</td><td>Ar⁺ + Ar → Ar + Ar⁺</td><td>A fast ion becomes a fast neutral, the new ion is slow; broadens the ion energy distribution</td></tr>
+<tr><td>Non-resonant charge exchange</td><td>B⁺ + C → B + C⁺</td><td>Between different species</td></tr>
+<tr><td>Recombination</td><td>e + Ar⁺ + (M or wall) → Ar</td><td>Loss of charged particles, mostly at the walls</td></tr>
+</table></div>
+<p>Two-body recombination (e + Ar⁺ → Ar) is very unlikely in the gas phase because it must shed energy and conserve momentum at once; a third body or a wall is needed. At low pressure the walls are the main sink for charged particles.</p>
+
+<h2 id="e-s3">3. Volatility of etch products</h2>
+<p>Chemical and ion-assisted etching only remove material when the product is volatile at the substrate temperature and chamber pressure. A low boiling (or sublimation) point means it is easy to pump away. Physical etching (sputtering) does not need this, which is why it is used for materials with no volatile products.</p>
+<div class="tablewrap"><table>
+<tr><th>Element</th><th>Fluoride</th><th>Chloride</th><th>Bromide</th></tr>
+<tr><td>Si</td><td>SiF₄: −86 °C (subl.)</td><td>SiCl₄: 57.6 °C</td><td>SiBr₄: 153 °C</td></tr>
+<tr><td>W</td><td>WF₆: 17.5 °C</td><td>WCl₆: 347 °C</td><td></td></tr>
+<tr><td>Ti</td><td>TiF₄: 284 °C (subl.)</td><td>TiCl₄: 136 °C</td><td></td></tr>
+<tr><td>Al</td><td>AlF₃: ~1290 °C (subl.)</td><td>AlCl₃: ~180 °C (subl.)</td><td></td></tr>
+<tr><td>Cu</td><td></td><td>CuCl: ~1490 °C</td><td></td></tr>
+<tr><td>Hf</td><td></td><td>HfCl₄: ~317 °C (subl.)</td><td></td></tr>
+<tr><td>Ga</td><td>GaF₃: ~1000 °C (subl.)</td><td>GaCl₃: 201 °C</td><td></td></tr>
+</table></div>
+<p>Some consequences: (1) Si can be etched by F, Cl and Br, but the fluoride is the most volatile. (2) Al must be etched with Cl; AlF₃ is non-volatile, so fluorine plasmas barely etch Al (or Al₂O₃). (3) Cu has no halide volatile enough at room temperature, which is why copper wiring uses damascene (etch trenches in the dielectric, fill with Cu, polish by CMP) instead of etching Cu. (4) In high-k/metal-gate stacks, HfO₂ and gate metals give poorly volatile products, so Cl or BCl₃ chemistry with strong ion bombardment is needed, sometimes with a heated substrate.</p>
+
+<h2 id="e-s4">4. Materials and common etch gases</h2>
+<div class="tablewrap"><table>
+<tr><th>Material</th><th>Typical gases</th></tr>
+<tr><td>Si, poly-Si</td><td>SF₆, CF₄/O₂, Cl₂, HBr, HBr/Cl₂/O₂</td></tr>
+<tr><td>SiO₂</td><td>CF₄/H₂, CHF₃, C₄F₈, C₂F₆ (+Ar, O₂)</td></tr>
+<tr><td>Si₃N₄</td><td>CF₄/O₂, CHF₃/O₂, SF₆</td></tr>
+<tr><td>Al</td><td>Cl₂, BCl₃, BCl₃/Cl₂</td></tr>
+<tr><td>W</td><td>SF₆, NF₃, CF₄/O₂</td></tr>
+<tr><td>Resist, polymers</td><td>O₂ (ashing)</td></tr>
+<tr><td>Ga₂O₃, GaN</td><td>BCl₃/Cl₂, BCl₃/Ar, Cl₂/Ar</td></tr>
+</table></div>
+<p>Most lab systems have only fluorine-based gases (SF₆, CF₄, CHF₃) because they are relatively safe; chlorine-based gases corrode gas lines and are more toxic, needing dedicated exhaust abatement. Most RIE tools also have Ar and O₂, some H₂ and He.</p>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p>
+<p>The table explains why Ga₂O₃ is etched with chlorine rather than fluorine chemistry: GaCl₃ boils at about 200 °C, while GaF₃ is essentially non-volatile. Even with chlorine, Ga₂O₃ etches much more slowly than GaN because the Ga–O bond must be broken. BCl₃ is often used because B has a strong affinity for O, helping remove oxygen as B–O–Cl products. Early reports of ICP etching of Ga₂O₃ in BCl₃/Ar and Cl₂/Ar showed the rate rising almost linearly with bias power (Hogan et al., 2016; Pearton et al., 2018).</p></div>
+
+<h2 id="e-s5">5. Exercises</h2>
+<ol>
+<li>Using the boiling-point table, explain why fluorine-based gases are preferred over chlorine-based gases for Si etching when high anisotropy is not needed.</li>
+<li>Why can't SF₆ be used to etch an Al₂O₃ layer that serves as an etch stop?</li>
+<li>How does resonant charge exchange in the sheath affect the energy distribution of ions reaching the wafer?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> SiF₄ sublimes at −86 °C and is very volatile; SiCl₄ boils at 57.6 °C and is less volatile. So F etches Si spontaneously and fast with no ion assistance; Cl and Br need ion bombardment. Fluorine gases are also safer and less corrosive. The price is that F etching tends to be isotropic.</p>
+<p><strong>2.</strong> The product AlF₃ is essentially non-volatile, so a fluorine plasma etches Al₂O₃ extremely slowly (by sputtering only). That is exactly why Al₂O₃ makes an excellent etch stop in fluorine chemistry.</p>
+<p><strong>3.</strong> A fast ion hands its charge to a slow atom and becomes a fast neutral; the newly created ion is accelerated only across the rest of the sheath. The ion energy distribution therefore gains a low-energy tail and a broader angular spread, reducing anisotropy. The effect is stronger at high pressure (a collisional sheath).</p>
+</details>
+
+<h2 id="e-s6">References</h2>
+<ol class="refs">
+<li>W. S. Hwang, lecture <em>Plasma Etching Chemistry</em>, Korea Aerospace University.</li>
+<li>M. A. Lieberman, A. J. Lichtenberg, <em>Principles of Plasma Discharges and Materials Processing</em>, 2nd ed., Wiley (2005), chapters 3, 15.</li>
+<li>CRC <em>Handbook of Chemistry and Physics</em> (boiling and sublimation points).</li>
+<li>J. E. Hogan, S. W. Kaun, E. Ahmadi, Y. Oshima, J. S. Speck, "Chlorine-based dry etching of β-Ga₂O₃," <em>Semiconductor Science and Technology</em> 31, 065006 (2016).</li>
+<li>S. J. Pearton et al., <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<nav class="pager"><a href="etch-anisotropy.html">← <span class="l-vi">Dị hướng và mô hình F/C</span><span class="l-en">Anisotropy and the F/C model</span></a><a class="n" href="etch-process-control.html"><span class="l-vi">Điều khiển quy trình khắc</span><span class="l-en">Etch process control</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên học phần của GS. Wan Sik Hwang, Korea Aerospace University. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt. Hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on the course by Prof. Wan Sik Hwang, Korea Aerospace University. Written by Thi-Thanh-Huong Vo. Figures were redrawn for this page.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

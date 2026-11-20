@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Cơ chế khắc plasma" data-title-en="Plasma etching mechanisms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plasma etching mechanisms · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="Chemical and physical etching, ion-assisted etching (Coburn–Winters) and inhibitor layers.">
+<meta property="og:title" content="Plasma etching mechanisms">
+<meta property="og:description" content="Chemical and physical etching, ion-assisted etching (Coburn–Winters) and inhibitor layers.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="processing.html"><span class="l-vi">Công nghệ chế tạo bán dẫn tiên tiến</span><span class="l-en">Advanced Semiconductor Processing Technology</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 9 · Bài 3</span><span class="l-en">Part 9 · Lesson 3</span></p>
+  <h1><span class="l-vi">Cơ chế khắc plasma</span><span class="l-en">Plasma etching mechanisms</span></h1>
+  <p class="sub"><span class="l-vi">Khắc hóa học và vật lý, khắc có ion hỗ trợ (Coburn–Winters) và lớp ức chế.</span><span class="l-en">Chemical and physical etching, ion-assisted etching (Coburn–Winters) and inhibitor layers.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Plasma khắc vật liệu theo ba cách: hóa học (gốc tự do phản ứng tạo sản phẩm bay hơi), vật lý (ion phún xạ) và kết hợp cả hai (khắc có ion hỗ trợ). Hiểu sự khác nhau giữa chúng là chìa khóa để vừa có thành thẳng vừa có độ chọn lọc cao.</p>
+
+<h2 id="v-s1">1. Khắc ướt và khắc khô</h2>
+<div class="tablewrap"><table>
+<tr><th></th><th>Khắc hóa học (ướt, gốc tự do)</th><th>Khắc ion phản ứng</th><th>Khắc vật lý (phún xạ)</th></tr>
+<tr><td>Tốc độ</td><td>Cao</td><td>Trung bình</td><td>Thấp</td></tr>
+<tr><td>Độ chọn lọc</td><td>Cao</td><td>Trung bình đến cao</td><td>Thấp</td></tr>
+<tr><td>Profile</td><td>Đẳng hướng</td><td>Dị hướng</td><td>Dị hướng</td></tr>
+</table></div>
+
+<h2 id="v-s2">2. Khắc hóa học</h2>
+<p>Gốc tự do từ pha khí tới bề mặt, phản ứng và tạo sản phẩm <strong>bay hơi</strong> được bơm đi. Nếu sản phẩm không đủ bay hơi, nó nằm lại trên bề mặt và chặn phản ứng tiếp. Khắc hóa học không có hướng (gốc tự do tới từ mọi phía) nhưng chọn lọc cao, vì chỉ vật liệu tạo được sản phẩm bay hơi mới bị khắc.</p>
+<p>Ví dụ: Si trong plasma SF₆. Nguyên tử F khắc Si tự phát ở nhiệt độ phòng, Si + 4F → SiF₄. Tăng công suất nguồn làm SF₆ phân ly sâu hơn, nhiều F hơn, nên tốc độ khắc cao. Không có lớp thụ động hóa thành nên profile đẳng hướng. Giống CVD, quá trình có thể giới hạn bởi phản ứng bề mặt (phụ thuộc nhiệt độ) hoặc bởi vận chuyển chất khắc (phụ thuộc lưu lượng và áp suất).</p>
+
+<h2 id="v-s3">3. Khắc vật lý</h2>
+<p>Ion dương (Ar⁺ trong phún xạ thuần túy, hoặc Cl₂⁺, CF₃⁺...) được gia tốc qua vỏ nhờ điện thế tự phân cực (xem bài <a href="plasma-discharge.html">phóng điện</a>) và đập vào wafer, phún xạ nguyên tử bề mặt. Khắc có hướng nhưng không chọn lọc, vì hiệu suất phún xạ của các vật liệu chênh nhau không nhiều. (Ion phản ứng như CF₃⁺ còn khắc Si về mặt hóa học, nên lúc đó có thể chọn lọc cao.) Vật liệu bị bật ra có thể bám lại lên thành hay mặt nạ (tái lắng đọng).</p>
+
+<h2 id="v-s4">4. Khắc có ion hỗ trợ</h2>
+<figure><svg viewBox="0 0 600 280" class="fig-svg" role="img"><line x1="70" y1="230" x2="570" y2="230" class="ax"/><line x1="70" y1="230" x2="70" y2="30" class="ax"/><text x="170.0" y="206.11111111111111" class="ns" text-anchor="middle">chỉ XeF₂</text><text x="370.0" y="67.22222222222223" class="ns" text-anchor="middle">XeF₂ + ion Ar⁺</text><text x="520.0" y="213.05555555555554" class="ns" text-anchor="middle">chỉ ion Ar⁺</text><path d="M70,216.1 H270 V77.2 H470 V223.1 H570" class="s1" fill="none"/><line x1="70" y1="230.0" x2="570" y2="230.0" class="grid"/><text x="62" y="234.0" class="tk" text-anchor="end">0</text><line x1="70" y1="174.4" x2="570" y2="174.4" class="grid"/><text x="62" y="178.44444444444446" class="tk" text-anchor="end">2</text><line x1="70" y1="118.9" x2="570" y2="118.9" class="grid"/><text x="62" y="122.88888888888889" class="tk" text-anchor="end">4</text><line x1="70" y1="63.3" x2="570" y2="63.3" class="grid"/><text x="62" y="67.33333333333334" class="tk" text-anchor="end">6</text><text x="320.0" y="266" class="lab" text-anchor="middle">Thời gian</text><text x="18" y="130.0" class="lab" text-anchor="middle" transform="rotate(-90 18 130.0)">Tốc độ khắc Si (nm/phút)</text></svg><figcaption>Hình 1. Thí nghiệm kinh điển của Coburn và Winters (1979): khí XeF₂ một mình khắc Si chậm, chùm ion Ar⁺ một mình cũng chậm, nhưng khi có cả hai thì tốc độ tăng khoảng một bậc độ lớn, lớn hơn nhiều so với tổng của hai quá trình riêng. Số liệu vẽ lại theo dạng định tính.</figcaption></figure>
+<p>Thí nghiệm này không dùng plasma: chỉ có khí XeF₂ (nguồn F) và một chùm ion Ar⁺ trơ, nên tách riêng được vai trò của từng thành phần. Hiệu ứng hiệp đồng có thể do ion làm hư hại, làm yếu mạng Si, khiến F dễ phản ứng hơn. Tổng quát, bắn phá ion có thể tăng tốc một trong các bước của khắc hóa học:</p>
+<ul>
+<li>hấp phụ chất khắc lên bề mặt;</li>
+<li>phản ứng khắc (phá, làm yếu liên kết của vật liệu);</li>
+<li>loại bỏ sản phẩm phụ hoặc lớp ức chế;</li>
+<li>loại bỏ chất khắc chưa phản ứng.</li>
+</ul>
+<p>Vì ion tới gần như vuông góc, chỉ mặt nằm ngang được tăng tốc; mặt đứng chủ yếu chịu khắc hóa học chậm. Kết quả là khắc vừa dị hướng (do ion có hướng) vừa chọn lọc (do phản ứng hóa học). Khắc ion phản ứng (RIE) là dạng phổ biến nhất của khắc có ion hỗ trợ.</p>
+
+<h2 id="v-s5">5. Lớp ức chế</h2>
+<p>Một số khí tạo ra lớp phủ chặn phản ứng, ví dụ polymer flo-carbon từ CHF₃ khi khắc SiO₂. Ion bắn phá liên tục làm sạch lớp này ở đáy nhưng không chạm tới thành, nên thành được bảo vệ. Khi tốc độ loại bỏ nhỏ hơn nhiều so với tốc độ lắng đọng polymer, sẽ có lắng đọng thực sự thay vì khắc: quá trình trở thành PECVD. Thực tế RIE và PECVD là những thiết bị rất giống nhau, chỉ khác là PECVD thường được nung đế.</p>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p>
+<p>Ga₂O₃ gần như không bị khắc hóa học thuần túy bằng gốc Cl ở nhiệt độ phòng, vì liên kết Ga–O bền và sản phẩm GaClₓ chỉ bay hơi vừa phải. Vì vậy khắc Ga₂O₃ trong BCl₃/Cl₂ là điển hình của khắc có ion hỗ trợ: tốc độ tăng mạnh theo công suất phân cực (năng lượng ion), và BCl₃ còn giúp lấy oxy đi dưới dạng BOClₓ. Đánh đổi là năng lượng ion càng cao thì vùng hư hỏng gần bề mặt càng sâu (Pearton và cộng sự, 2018).</p></div>
+
+<h2 id="v-s6">6. Bài tập</h2>
+<ol>
+<li>Vì sao khắc thuần túy bằng phún xạ Ar hầu như không dùng để khắc cổng poly-Si trên oxide cổng mỏng?</li>
+<li>Trong thí nghiệm Coburn–Winters, tốc độ khắc khi có cả hai là 5,5 nm/phút, XeF₂ riêng 0,5 và ion riêng 0,25. Hệ số hiệp đồng (tốc độ chung chia tổng tốc độ riêng) là bao nhiêu?</li>
+<li>Khi khắc SiO₂ bằng CHF₃ nhưng thấy màng dày lên thay vì mỏng đi, nên chỉnh thông số nào?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> Phún xạ có độ chọn lọc thấp: Si và SiO₂ bị phún xạ với hiệu suất cùng cỡ, nên khi poly-Si hết, oxide cổng vài nm bị xuyên ngay. Ngoài ra tốc độ rất chậm, tái lắng đọng nhiều và hư hỏng do ion năng lượng cao.</p>
+<p><strong>2.</strong> \(5{,}5/(0{,}5+0{,}25)\approx7{,}3\).</p>
+<p><strong>3.</strong> Quá trình đang ở vùng trùng hợp: tăng năng lượng ion (công suất phân cực) để loại polymer nhanh hơn, hoặc tăng tỉ lệ F/C bằng cách thêm O₂ hay chuyển một phần sang CF₄ (xem bài sau).</p>
+</details>
+
+<h2 id="v-s7">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. S. Hwang, bài giảng <em>Plasma Etching Mechanisms</em>, Korea Aerospace University.</li>
+<li>J. W. Coburn, H. F. Winters, "Ion- and electron-assisted gas-surface chemistry: an important effect in plasma etching," <em>Journal of Applied Physics</em> 50, 3189 (1979).</li>
+<li>M. A. Lieberman, A. J. Lichtenberg, <em>Principles of Plasma Discharges and Materials Processing</em>, 2nd ed., Wiley (2005), chương 15.</li>
+<li>S. J. Pearton et al., <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">Plasmas etch materials in three ways: chemically (radicals react to form volatile products), physically (ions sputter) and by combining both (ion-assisted etching). Understanding the difference is the key to getting straight sidewalls and high selectivity at the same time.</p>
+
+<h2 id="e-s1">1. Wet and dry etching</h2>
+<div class="tablewrap"><table>
+<tr><th></th><th>Chemical (wet, radicals)</th><th>Reactive ion etching</th><th>Physical (sputtering)</th></tr>
+<tr><td>Rate</td><td>High</td><td>Medium</td><td>Low</td></tr>
+<tr><td>Selectivity</td><td>High</td><td>Medium to high</td><td>Low</td></tr>
+<tr><td>Profile</td><td>Isotropic</td><td>Anisotropic</td><td>Anisotropic</td></tr>
+</table></div>
+
+<h2 id="e-s2">2. Chemical etching</h2>
+<p>Radicals from the gas phase reach the surface, react and form <strong>volatile</strong> products that are pumped away. If the product is not volatile enough it stays on the surface and blocks further reaction. Chemical etching has no direction (radicals arrive from all sides) but high selectivity, since only materials that form volatile products are etched.</p>
+<p>Example: Si in an SF₆ plasma. F atoms etch Si spontaneously at room temperature, Si + 4F → SiF₄. More source power dissociates more SF₆, giving more F and a higher rate. There is no sidewall passivation, so the profile is isotropic. As in CVD, the process can be limited by the surface reaction (temperature dependent) or by etchant transport (flow and pressure dependent).</p>
+
+<h2 id="e-s3">3. Physical etching</h2>
+<p>Positive ions (Ar⁺ in pure sputter etching, or Cl₂⁺, CF₃⁺...) are accelerated across the sheath by the self-bias (see the <a href="plasma-discharge.html">discharge lesson</a>) and strike the wafer, sputtering surface atoms. It is directional but not selective, because sputter yields of different materials are similar. (Reactive ions like CF₃⁺ also etch Si chemically and can then be highly selective.) Ejected material can stick back onto sidewalls or the mask (redeposition).</p>
+
+<h2 id="e-s4">4. Ion-assisted etching</h2>
+<figure><svg viewBox="0 0 600 280" class="fig-svg" role="img"><line x1="70" y1="230" x2="570" y2="230" class="ax"/><line x1="70" y1="230" x2="70" y2="30" class="ax"/><text x="170.0" y="206.11111111111111" class="ns" text-anchor="middle">XeF₂ only</text><text x="370.0" y="67.22222222222223" class="ns" text-anchor="middle">XeF₂ + Ar⁺ ions</text><text x="520.0" y="213.05555555555554" class="ns" text-anchor="middle">Ar⁺ ions only</text><path d="M70,216.1 H270 V77.2 H470 V223.1 H570" class="s1" fill="none"/><line x1="70" y1="230.0" x2="570" y2="230.0" class="grid"/><text x="62" y="234.0" class="tk" text-anchor="end">0</text><line x1="70" y1="174.4" x2="570" y2="174.4" class="grid"/><text x="62" y="178.44444444444446" class="tk" text-anchor="end">2</text><line x1="70" y1="118.9" x2="570" y2="118.9" class="grid"/><text x="62" y="122.88888888888889" class="tk" text-anchor="end">4</text><line x1="70" y1="63.3" x2="570" y2="63.3" class="grid"/><text x="62" y="67.33333333333334" class="tk" text-anchor="end">6</text><text x="320.0" y="266" class="lab" text-anchor="middle">Time</text><text x="18" y="130.0" class="lab" text-anchor="middle" transform="rotate(-90 18 130.0)">Si etch rate (nm/min)</text></svg><figcaption>Figure 1. The classic Coburn and Winters (1979) experiment: XeF₂ gas alone etches Si slowly, an Ar⁺ ion beam alone is slow too, but together the rate rises by about an order of magnitude, far more than the sum of the two. Redrawn qualitatively.</figcaption></figure>
+<p>This experiment used no plasma: only XeF₂ gas (an F source) and an inert Ar⁺ beam, which separates the role of each. The synergy may come from ions damaging and weakening the Si lattice, making it easier for F to react. In general, ion bombardment can speed up one of the steps of chemical etching:</p>
+<ul>
+<li>adsorption of the etchant on the surface;</li>
+<li>the etching reaction (breaking or weakening the material's bonds);</li>
+<li>removal of by-products or an inhibitor layer;</li>
+<li>removal of unreacted etchant.</li>
+</ul>
+<p>Because ions arrive nearly vertically, only horizontal surfaces are enhanced; vertical sidewalls see mostly slow chemical etching. The result is etching that is both anisotropic (directional ions) and selective (chemistry). Reactive ion etching (RIE) is the most common form of ion-assisted etching.</p>
+
+<h2 id="e-s5">5. Inhibitor layers</h2>
+<p>Some gases form a coating that blocks reaction, for example fluorocarbon polymer from CHF₃ when etching SiO₂. Ion bombardment keeps clearing it from the bottom but does not reach the sidewalls, which stay protected. When the removal rate is much lower than the polymer deposition rate, net deposition rather than etching occurs: the process becomes PECVD. RIE and PECVD are in fact very similar tools, except that PECVD usually heats the substrate.</p>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p>
+<p>Ga₂O₃ is hardly etched by Cl radicals alone at room temperature, because the Ga–O bond is strong and the GaClₓ products are only moderately volatile. Etching Ga₂O₃ in BCl₃/Cl₂ is therefore textbook ion-assisted etching: the rate rises steeply with bias power (ion energy), and BCl₃ also helps remove oxygen as BOClₓ. The trade-off is that higher ion energy damages a deeper near-surface region (Pearton et al., 2018).</p></div>
+
+<h2 id="e-s6">6. Exercises</h2>
+<ol>
+<li>Why is pure Ar sputter etching almost never used to etch a poly-Si gate on a thin gate oxide?</li>
+<li>In the Coburn–Winters experiment the combined rate is 5.5 nm/min, XeF₂ alone 0.5 and ions alone 0.25. What is the synergy factor (combined rate divided by the sum of separate rates)?</li>
+<li>Etching SiO₂ with CHF₃, you see the film grow thicker instead of thinner. What would you adjust?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> Sputtering has low selectivity: Si and SiO₂ sputter with similar yields, so once the poly-Si clears, a few-nm gate oxide is punched through at once. It is also very slow, with heavy redeposition and damage from energetic ions.</p>
+<p><strong>2.</strong> \(5.5/(0.5+0.25)\approx7.3\).</p>
+<p><strong>3.</strong> The process is in the polymerization regime: raise the ion energy (bias power) to remove polymer faster, or raise the F/C ratio by adding O₂ or switching partly to CF₄ (see the next lesson).</p>
+</details>
+
+<h2 id="e-s7">References</h2>
+<ol class="refs">
+<li>W. S. Hwang, lecture <em>Plasma Etching Mechanisms</em>, Korea Aerospace University.</li>
+<li>J. W. Coburn, H. F. Winters, "Ion- and electron-assisted gas-surface chemistry: an important effect in plasma etching," <em>Journal of Applied Physics</em> 50, 3189 (1979).</li>
+<li>M. A. Lieberman, A. J. Lichtenberg, <em>Principles of Plasma Discharges and Materials Processing</em>, 2nd ed., Wiley (2005), chapter 15.</li>
+<li>S. J. Pearton et al., <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<nav class="pager"><a href="etch-effects.html">← <span class="l-vi">Hiệu ứng khắc và cách kiểm soát</span><span class="l-en">Etch effects and control</span></a><a class="n" href="etch-anisotropy.html"><span class="l-vi">Dị hướng và mô hình F/C</span><span class="l-en">Anisotropy and the F/C model</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên học phần của GS. Wan Sik Hwang, Korea Aerospace University. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt. Hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on the course by Prof. Wan Sik Hwang, Korea Aerospace University. Written by Thi-Thanh-Huong Vo. Figures were redrawn for this page.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

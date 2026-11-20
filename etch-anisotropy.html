@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Dị hướng và mô hình F/C" data-title-en="Anisotropy and the F/C model">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anisotropy and the F/C model · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="Energy- and inhibitor-driven anisotropy, sidewall passivation, temperature, the F/C ratio, H₂ and O₂ additions.">
+<meta property="og:title" content="Anisotropy and the F/C model">
+<meta property="og:description" content="Energy- and inhibitor-driven anisotropy, sidewall passivation, temperature, the F/C ratio, H₂ and O₂ additions.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="processing.html"><span class="l-vi">Công nghệ chế tạo bán dẫn tiên tiến</span><span class="l-en">Advanced Semiconductor Processing Technology</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 9 · Bài 4</span><span class="l-en">Part 9 · Lesson 4</span></p>
+  <h1><span class="l-vi">Dị hướng và mô hình F/C</span><span class="l-en">Anisotropy and the F/C model</span></h1>
+  <p class="sub"><span class="l-vi">Dị hướng do năng lượng và do lớp ức chế, thụ động hóa thành, nhiệt độ, tỉ lệ F/C, thêm H₂ và O₂.</span><span class="l-en">Energy- and inhibitor-driven anisotropy, sidewall passivation, temperature, the F/C ratio, H₂ and O₂ additions.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Bài này giải thích hai cơ chế tạo ra khắc dị hướng, vai trò của lớp thụ động hóa thành và nhiệt độ, và mô hình tỉ lệ F/C, công cụ đơn giản giúp dự đoán khi nào plasma flo-carbon khắc và khi nào nó lắng đọng polymer.</p>
+
+<h2 id="v-s1">1. Hai cơ chế dị hướng</h2>
+<ul>
+<li><strong>Dị hướng do năng lượng</strong>: ion bắn phá làm hư hại bề mặt vốn khó phản ứng (tạo liên kết treo, sai hỏng), khiến nó phản ứng mạnh hơn với chất khắc trung hòa. Chỉ mặt bị ion chiếu (mặt ngang) được "kích hoạt". Electron hay photon cũng có thể kích hoạt bề mặt.</li>
+<li><strong>Dị hướng do lớp ức chế</strong>: một lớp ức chế phủ khắp nơi; ion bắn phá loại nó khỏi mặt ngang, còn thành đứng vẫn được thụ động hóa. Chất khắc trung hòa chỉ phản ứng ở chỗ không có lớp phủ.</li>
+</ul>
+<p>Có thể nghĩ rằng ion ít hơn gốc tự do nhiều nên không giúp được bao nhiêu. Nhưng ion có hệ số dính bám gần 1 (mỗi va chạm đều có tác dụng), còn gốc tự do chỉ khoảng 0,01 (đa số va chạm rồi rời đi). Thông lượng tác dụng của hai loại vì vậy không chênh nhau nhiều như mật độ.</p>
+
+<h2 id="v-s2">2. Thụ động hóa thành và nhiệt độ</h2>
+<p>Để thành không bị khắc, có thể tạo một lớp thụ động hóa (ức chế) bảo vệ nó; khi đó có cạnh tranh giữa phản ứng tạo lớp phủ và phản ứng khắc. Nhiệt độ đế đóng vai trò quan trọng vì lớp phủ có bay hơi được hay không phụ thuộc nhiệt độ. Máy khắc lạnh sâu (cryogenic, dưới −100 °C) giữ được lớp thụ động hóa không bay hơi. Ngay cả không có lớp thụ động hóa, hạ nhiệt độ vẫn tăng tính dị hướng vì khắc hóa học ở thành bị chậm lại, còn mặt ngang vẫn được ion hỗ trợ.</p>
+
+<h2 id="v-s3">3. Mô hình tỉ lệ F/C</h2>
+<p>Trong plasma flo-carbon, F là tác nhân khắc còn C tạo polymer kiểu Teflon. Tỉ lệ F/C của các phần tử trong plasma quyết định quá trình khắc hay lắng đọng:</p>
+<ul>
+<li>CF₄ có F/C = 4; Si + CF₄ → SiF₄ + C: carbon còn lại có xu hướng tạo polymer.</li>
+<li>CHF₃: một F kết hợp với H thành HF và bị bơm đi, nên F/C hiệu dụng là 2, không phải 3. Tương tự C₃F₈ (2,67) và C₂F₆ (3) có F/C thấp hơn 4.</li>
+<li><strong>Thêm H₂</strong> tạo HF, làm giảm F/C và tốc độ khắc; ăn mòn cản quang (giàu C) cũng giảm F/C.</li>
+<li><strong>Thêm O₂</strong> tiêu thụ C nhiều hơn F (tạo CO, CO₂), nên tăng F/C.</li>
+</ul>
+<figure><svg viewBox="0 0 600 300" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><line x1="70" y1="250" x2="570" y2="250" class="ax"/><line x1="70" y1="250" x2="70" y2="30" class="ax"/><path d="M127.1,30.0 L184.3,112.5 L241.4,167.5 L298.6,206.0 L355.7,233.5 L398.6,250.0 L70.0,250.0 L70.0,30.0 Z" style="fill:var(--accent-soft);opacity:.7"/><path d="M127.1,30.0 L184.3,112.5 L241.4,167.5 L298.6,206.0 L355.7,233.5 L398.6,250.0" class="s1" fill="none"/><text x="148.57142857142858" y="217.0" class="nt" text-anchor="middle">Trùng hợp</text><text x="148.57142857142858" y="232.0" class="ns" text-anchor="middle">(lắng đọng như PECVD)</text><text x="441.42857142857144" y="112.5" class="nt" text-anchor="middle">Khắc</text><line x1="498.6" y1="250" x2="498.6" y2="256" class="ax"/><text x="498.6" y="270" class="tk" text-anchor="middle">CF₄</text><line x1="355.7" y1="250" x2="355.7" y2="256" class="ax"/><text x="355.7" y="270" class="tk" text-anchor="middle">C₂F₆</text><line x1="308.6" y1="250" x2="308.6" y2="256" class="ax"/><text x="308.6" y="270" class="tk" text-anchor="middle">C₃F₈</text><line x1="212.9" y1="250" x2="212.9" y2="256" class="ax"/><text x="212.9" y="270" class="tk" text-anchor="middle">CHF₃*</text><path d="M384.3,68.5 H527.1" class="arr" marker-end="url(#mv)"/><text x="455.7142857142857" y="60.5" class="ns" text-anchor="middle">+O₂</text><path d="M355.7,46.5 H212.9" class="arr" marker-end="url(#mv)"/><text x="284.2857142857143" y="38.5" class="ns" text-anchor="middle">+H₂, mặt nạ cản quang</text><text x="320.0" y="290" class="lab" text-anchor="middle">Tỉ lệ F/C của các phần tử trong plasma</text><text x="18" y="140.0" class="lab" text-anchor="middle" transform="rotate(-90 18 140.0)">Năng lượng ion bắn phá (eV)</text><text x="62" y="254.0" class="tk" text-anchor="end">0</text><text x="62" y="199.0" class="tk" text-anchor="end">100</text><text x="62" y="144.0" class="tk" text-anchor="end">200</text><text x="62" y="89.0" class="tk" text-anchor="end">300</text><text x="62" y="34.0" class="tk" text-anchor="end">400</text></svg><figcaption>Hình 1. Mô hình F/C dạng định tính: dưới đường biên, polymer lắng đọng nhanh hơn bị loại bỏ (như PECVD); trên đường biên là khắc. Năng lượng ion cao đẩy đường biên về phía F/C thấp.</figcaption></figure>
+<p>Trong RIE, điện áp tự phân cực tăng bắn phá ion và giúp loại sản phẩm không bay hơi, nên vùng khắc được mở rộng về phía F/C thấp. Tốc độ khắc của SiO₂, Si₃N₄, Ti và W chịu ảnh hưởng tương tự của tỉ lệ C/F.</p>
+
+<h2 id="v-s4">4. Chọn lọc SiO₂ so với Si bằng H₂</h2>
+<p>Mô hình F/C giải thích vì sao CF₄ + H₂ khắc SiO₂ chọn lọc so với Si. Thêm H₂ làm F/C giảm dưới 4, nhưng khi khắc SiO₂, oxy giải phóng từ oxide tự lấy đi carbon (SiO₂ + CF₄ → SiF₄ + CO₂), bù lại F/C ngay tại bề mặt. Vì thế tốc độ khắc SiO₂ hầu như không giảm khi thêm H₂, trong khi tốc độ khắc Si giảm mạnh vì bề mặt Si bị polymer phủ. Đây là cơ sở của khắc lỗ tiếp xúc dừng trên Si.</p>
+
+<h2 id="v-s5">5. Thêm O₂ vào CF₄ để khắc Si</h2>
+<p>Một ít O₂ tăng tốc độ khắc Si vì nó tiêu thụ C, giải phóng thêm F. Quá nhiều O₂ lại làm loãng F, và O cạnh tranh với F ở các vị trí bề mặt (tương đương oxy hóa bề mặt Si, mà SiO₂ khắc chậm hơn Si bằng F); O₂ còn có thể phản ứng với SiF₄ tạo SiO₂. Vì lượng O₂ nhỏ ảnh hưởng tới khắc Si nhạy hơn tới khắc SiO₂, có thể điều chỉnh O₂ trong CF₄ để có độ chọn lọc Si so với SiO₂ cao.</p>
+
+<h2 id="v-s6">6. Bài tập</h2>
+<ol>
+<li>Tính tỉ lệ F/C hiệu dụng của C₄F₈ và của CH₂F₂ (giả sử mỗi H lấy đi một F).</li>
+<li>Vì sao khắc cùng một công thức CHF₃ trên wafer có mật độ cản quang lớn lại cho nhiều polymer hơn?</li>
+<li>Nêu hai cách tăng dị hướng khi khắc Si bằng plasma flo mà không thay khí chính.</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> C₄F₈: 8/4 = 2. CH₂F₂: (2 − 2)/1 = 0, tức rất dễ trùng hợp; thực tế CH₂F₂ được dùng như khí "polymer" bổ sung để tăng thụ động hóa và độ chọn lọc.</p>
+<p><strong>2.</strong> Cản quang là polymer giàu carbon; khi bị ăn mòn nó thả C vào plasma, làm F/C giảm, đẩy quá trình về phía trùng hợp.</p>
+<p><strong>3.</strong> (a) Hạ nhiệt độ đế, có thể tới chế độ cryo, để khắc hóa học ở thành chậm lại và lớp thụ động hóa ổn định. (b) Hạ áp suất và tăng công suất phân cực để ion đi thẳng và mạnh hơn; hoặc thêm một ít khí tạo lớp ức chế (như O₂ tạo SiOₓF<sub>y</sub> trên thành, hay CHF₃, C₄F₈).</p>
+</details>
+
+<h2 id="v-s7">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. S. Hwang, bài giảng <em>Anisotropy and Etch Process Control</em>, Korea Aerospace University.</li>
+<li>J. W. Coburn, H. F. Winters, "Plasma etching: a discussion of mechanisms," <em>Journal of Vacuum Science and Technology</em> 16, 391 (1979).</li>
+<li>D. M. Manos, D. L. Flamm (eds.), <em>Plasma Etching: An Introduction</em>, Academic Press (1989).</li>
+<li>M. A. Lieberman, A. J. Lichtenberg, <em>Principles of Plasma Discharges and Materials Processing</em>, 2nd ed., Wiley (2005), chương 15.</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">This lesson explains the two mechanisms behind anisotropic etching, the role of sidewall passivation and temperature, and the F/C ratio model, a simple tool for predicting when a fluorocarbon plasma etches and when it deposits polymer.</p>
+
+<h2 id="e-s1">1. Two anisotropy mechanisms</h2>
+<ul>
+<li><strong>Energy-driven anisotropy</strong>: ion bombardment damages an otherwise unreactive surface (dangling bonds, defects), making it more reactive toward neutral etchants. Only surfaces hit by ions (horizontal ones) are "activated". Electrons or photons can also activate a surface.</li>
+<li><strong>Inhibitor-driven anisotropy</strong>: an inhibitor layer coats everything; ion bombardment removes it from horizontal surfaces while vertical sidewalls stay passivated. Neutral etchants react only where the surface is bare.</li>
+</ul>
+<p>One might think ions help little since they are far fewer than radicals. But ions have a sticking coefficient near 1 (every impact counts), while radicals have about 0.01 (most impacts leave). The effective fluxes of the two are therefore much closer than their densities.</p>
+
+<h2 id="e-s2">2. Sidewall passivation and temperature</h2>
+<p>To stop sidewall etching, a passivation (inhibitor) layer can protect it; there is then a competition between the passivating and the etching reactions. Substrate temperature matters because whether the coating can evaporate depends on temperature. Cryogenic etchers (below −100 °C) keep the passivation layer non-volatile. Even without passivation, lower temperature still increases anisotropy because chemical attack on the sidewall slows while horizontal surfaces are still ion-assisted.</p>
+
+<h2 id="e-s3">3. The F/C ratio model</h2>
+<p>In a fluorocarbon plasma, F is the etchant and C forms Teflon-like polymer. The F/C ratio of the plasma species decides between etching and deposition:</p>
+<ul>
+<li>CF₄ has F/C = 4; Si + CF₄ → SiF₄ + C: the leftover carbon tends to form polymer.</li>
+<li>CHF₃: one F combines with H as HF and is pumped away, so the effective F/C is 2, not 3. Likewise C₃F₈ (2.67) and C₂F₆ (3) have F/C below 4.</li>
+<li><strong>Adding H₂</strong> forms HF, lowering F/C and the etch rate; resist erosion (carbon-rich) also lowers F/C.</li>
+<li><strong>Adding O₂</strong> consumes more C than F (forming CO, CO₂), raising F/C.</li>
+</ul>
+<figure><svg viewBox="0 0 600 300" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><line x1="70" y1="250" x2="570" y2="250" class="ax"/><line x1="70" y1="250" x2="70" y2="30" class="ax"/><path d="M127.1,30.0 L184.3,112.5 L241.4,167.5 L298.6,206.0 L355.7,233.5 L398.6,250.0 L70.0,250.0 L70.0,30.0 Z" style="fill:var(--accent-soft);opacity:.7"/><path d="M127.1,30.0 L184.3,112.5 L241.4,167.5 L298.6,206.0 L355.7,233.5 L398.6,250.0" class="s1" fill="none"/><text x="148.57142857142858" y="217.0" class="nt" text-anchor="middle">Polymerization</text><text x="148.57142857142858" y="232.0" class="ns" text-anchor="middle">(PECVD-like deposition)</text><text x="441.42857142857144" y="112.5" class="nt" text-anchor="middle">Etching</text><line x1="498.6" y1="250" x2="498.6" y2="256" class="ax"/><text x="498.6" y="270" class="tk" text-anchor="middle">CF₄</text><line x1="355.7" y1="250" x2="355.7" y2="256" class="ax"/><text x="355.7" y="270" class="tk" text-anchor="middle">C₂F₆</text><line x1="308.6" y1="250" x2="308.6" y2="256" class="ax"/><text x="308.6" y="270" class="tk" text-anchor="middle">C₃F₈</text><line x1="212.9" y1="250" x2="212.9" y2="256" class="ax"/><text x="212.9" y="270" class="tk" text-anchor="middle">CHF₃*</text><path d="M384.3,68.5 H527.1" class="arr" marker-end="url(#me)"/><text x="455.7142857142857" y="60.5" class="ns" text-anchor="middle">+O₂</text><path d="M355.7,46.5 H212.9" class="arr" marker-end="url(#me)"/><text x="284.2857142857143" y="38.5" class="ns" text-anchor="middle">+H₂, resist erosion</text><text x="320.0" y="290" class="lab" text-anchor="middle">F/C ratio of the plasma species</text><text x="18" y="140.0" class="lab" text-anchor="middle" transform="rotate(-90 18 140.0)">Ion bombardment energy (eV)</text><text x="62" y="254.0" class="tk" text-anchor="end">0</text><text x="62" y="199.0" class="tk" text-anchor="end">100</text><text x="62" y="144.0" class="tk" text-anchor="end">200</text><text x="62" y="89.0" class="tk" text-anchor="end">300</text><text x="62" y="34.0" class="tk" text-anchor="end">400</text></svg><figcaption>Figure 1. The F/C model, qualitatively: below the boundary, polymer deposits faster than it is removed (like PECVD); above it, etching. Higher ion energy pushes the boundary toward lower F/C.</figcaption></figure>
+<p>In RIE the self-bias boosts ion bombardment and helps remove non-volatile products, extending the etching regime toward lower F/C. The etch rates of SiO₂, Si₃N₄, Ti and W respond similarly to the C/F ratio.</p>
+
+<h2 id="e-s4">4. SiO₂-to-Si selectivity with H₂</h2>
+<p>The F/C model explains why CF₄ + H₂ etches SiO₂ selectively over Si. Adding H₂ drops F/C below 4, but when etching SiO₂ the oxygen released from the oxide removes carbon itself (SiO₂ + CF₄ → SiF₄ + CO₂), restoring F/C right at the surface. So the SiO₂ etch rate barely falls with added H₂, while the Si etch rate drops sharply as the Si surface gets polymer-coated. This is the basis of contact etches that stop on Si.</p>
+
+<h2 id="e-s5">5. Adding O₂ to CF₄ for Si etching</h2>
+<p>A little O₂ speeds up Si etching because it consumes C, freeing more F. Too much O₂ dilutes the F, and O competes with F for surface sites (equivalent to oxidizing the Si surface, and SiO₂ etches more slowly than Si in F); O₂ may also react with SiF₄ to form SiO₂. Since small O₂ additions affect Si etching more than SiO₂ etching, tuning O₂ in CF₄ gives high Si-to-SiO₂ selectivity.</p>
+
+<h2 id="e-s6">6. Exercises</h2>
+<ol>
+<li>Compute the effective F/C ratio of C₄F₈ and of CH₂F₂ (assuming each H removes one F).</li>
+<li>Why does the same CHF₃ recipe produce more polymer on wafers with a large resist coverage?</li>
+<li>Give two ways to increase anisotropy when etching Si in a fluorine plasma without changing the main gas.</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> C₄F₈: 8/4 = 2. CH₂F₂: (2 − 2)/1 = 0, i.e. strongly polymerizing; in practice CH₂F₂ is added as a "polymer" gas to boost passivation and selectivity.</p>
+<p><strong>2.</strong> Resist is a carbon-rich polymer; as it erodes it releases C into the plasma, lowering F/C and pushing the process toward polymerization.</p>
+<p><strong>3.</strong> (a) Lower the substrate temperature, possibly to cryogenic, so sidewall chemical etching slows and the passivation layer is stable. (b) Lower the pressure and raise the bias power so ions are more directional and energetic; or add a little inhibitor-forming gas (O₂ forming SiOₓF<sub>y</sub> on sidewalls, or CHF₃, C₄F₈).</p>
+</details>
+
+<h2 id="e-s7">References</h2>
+<ol class="refs">
+<li>W. S. Hwang, lecture <em>Anisotropy and Etch Process Control</em>, Korea Aerospace University.</li>
+<li>J. W. Coburn, H. F. Winters, "Plasma etching: a discussion of mechanisms," <em>Journal of Vacuum Science and Technology</em> 16, 391 (1979).</li>
+<li>D. M. Manos, D. L. Flamm (eds.), <em>Plasma Etching: An Introduction</em>, Academic Press (1989).</li>
+<li>M. A. Lieberman, A. J. Lichtenberg, <em>Principles of Plasma Discharges and Materials Processing</em>, 2nd ed., Wiley (2005), chapter 15.</li>
+</ol>
+</div>
+<nav class="pager"><a href="etch-mechanisms.html">← <span class="l-vi">Cơ chế khắc plasma</span><span class="l-en">Plasma etching mechanisms</span></a><a class="n" href="etch-chemistry.html"><span class="l-vi">Hóa học khắc plasma</span><span class="l-en">Plasma etching chemistry</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên học phần của GS. Wan Sik Hwang, Korea Aerospace University. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt. Hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on the course by Prof. Wan Sik Hwang, Korea Aerospace University. Written by Thi-Thanh-Huong Vo. Figures were redrawn for this page.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>
