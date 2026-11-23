@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="CMP: nguyên lý và ứng dụng" data-title-en="CMP: fundamentals and applications">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMP: fundamentals and applications · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="The CMP tool, the Preston equation, slurry, pad and conditioner, STI, Cu damascene and W plugs.">
+<meta property="og:title" content="CMP: fundamentals and applications">
+<meta property="og:description" content="The CMP tool, the Preston equation, slurry, pad and conditioner, STI, Cu damascene and W plugs.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="processing.html"><span class="l-vi">Công nghệ chế tạo bán dẫn tiên tiến</span><span class="l-en">Advanced Semiconductor Processing Technology</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 10 · Bài 2</span><span class="l-en">Part 10 · Lesson 2</span></p>
+  <h1><span class="l-vi">CMP: nguyên lý và ứng dụng</span><span class="l-en">CMP: fundamentals and applications</span></h1>
+  <p class="sub"><span class="l-vi">Thiết bị CMP, phương trình Preston, vữa, đệm và bộ phục hồi đệm, STI, Cu damascene và nút W.</span><span class="l-en">The CMP tool, the Preston equation, slurry, pad and conditioner, STI, Cu damascene and W plugs.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Mài hóa cơ (CMP) kết hợp phản ứng hóa học làm mềm bề mặt với mài mòn cơ học bằng hạt nano, và là phương pháp duy nhất cho phẳng toàn cục. Bài này mô tả thiết bị, phương trình Preston, vữa mài, đệm và bộ phục hồi đệm, rồi ba ứng dụng then chốt: STI, nút W và dây Cu damascene.</p>
+
+<h2 id="v-s1">1. Thiết bị CMP</h2>
+<figure><svg viewBox="0 0 640 260" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="60" y="180" width="420" height="22" rx="3" style="fill:var(--muted);opacity:.55"/><rect x="60" y="168" width="420" height="12" style="fill:var(--s2);opacity:.45"/><rect x="250" y="202" width="40" height="40" style="fill:var(--muted);opacity:.4"/><rect x="120" y="110" width="140" height="44" rx="4" style="fill:var(--s1);opacity:.8"/><rect x="130" y="154" width="120" height="10" style="fill:var(--accent-soft);stroke:var(--accent)"/><rect x="180" y="60" width="20" height="50" style="fill:var(--s1);opacity:.6"/><path d="M190,30 V56" class="arr" marker-end="url(#mv)"/><text x="196" y="40" class="ns" text-anchor="start">lực ép p</text><rect x="360" y="148" width="60" height="16" rx="3" style="fill:var(--ink);opacity:.6"/><rect x="384" y="100" width="12" height="48" style="fill:var(--muted)"/><path d="M300,60 Q330,60 330,140" style="stroke:var(--s3);stroke-width:3;fill:none"/><circle cx="330" cy="152" r="3" style="fill:var(--s3)"/><circle cx="334" cy="162" r="3" style="fill:var(--s3)"/><path d="M150,95 A60,10 0 0 1 230,95" class="arr" marker-end="url(#mv)"/><path d="M90,225 A180,14 0 0 0 450,225" class="arr" marker-end="url(#mv)"/><text x="500" y="176" class="ns" text-anchor="start">đệm (pad)</text><text x="500" y="196" class="ns" text-anchor="start">bàn quay (platen)</text><text x="110" y="130" class="ns" text-anchor="end">đầu giữ</text><text x="110" y="164" class="ns" text-anchor="end">wafer úp xuống</text><text x="296" y="52" class="ns" text-anchor="end">vữa (slurry)</text><text x="430" y="96" class="ns" text-anchor="start">đĩa phục hồi pad (kim cương)</text><text x="270" y="254" class="tk" text-anchor="middle">cả bàn quay và đầu giữ cùng quay, thường cùng chiều</text></svg><figcaption>Hình 1. Sơ đồ máy CMP: wafer úp xuống trên đầu giữ, ép lên đệm (pad) dán trên bàn quay; vữa được nhỏ liên tục lên đệm; đĩa kim cương quét qua đệm để phục hồi độ nhám.</figcaption></figure>
+<p>Wafer được giữ úp mặt xuống trên đầu giữ (carrier) và ép lên một đệm polymer xốp dán trên bàn quay (platen). Cả bàn quay và đầu giữ đều quay, thường cùng chiều; đầu giữ còn có thể dao động ngang. Vữa mài gốc nước, chứa hạt mài và phụ gia hóa học, được nhỏ liên tục lên đệm. Máy công nghiệp có nhiều bàn mài cho các bước khác nhau (khối, lớp chắn, đánh bóng), kèm trạm làm sạch và sấy, để wafer đi vào khô và ra khô.</p>
+
+<h2 id="v-s2">2. Tốc độ mài: phương trình Preston</h2>
+$$RR=K_p\,p\,\Delta v$$
+<p>với \(p\) là áp suất mài (lực ép chia diện tích tiếp xúc), \(\Delta v\) là vận tốc tương đối giữa wafer và đệm, và \(K_p\) là hệ số Preston, phụ thuộc vào vật liệu, vữa và đệm, phải xác định bằng thực nghiệm. Hệ thức này do F. W. Preston đưa ra năm 1927 cho mài kính quang học. Nó giải thích vì sao CMP làm phẳng được: trên bề mặt có địa hình, đỉnh nhô chịu áp suất cục bộ lớn hơn đáy nên bị mài nhanh hơn, cho tới khi bề mặt phẳng và áp suất đều.</p>
+
+<h2 id="v-s3">3. Vữa mài</h2>
+<p>Vữa là huyền phù keo của hạt SiO₂ (silica) hoặc Al₂O₃ (alumina) cỡ vài chục tới vài trăm nanomet, thành phần và cỡ hạt tùy vật liệu cần mài. Phần hóa học làm mềm bề mặt để mài mòn cơ học dễ hơn:</p>
+<ul>
+<li>mài oxide: silica trong môi trường pH cao (kiềm, KOH hoặc NH₄OH), OH⁻ thủy phân bề mặt SiO₂ thành lớp mềm giàu Si–OH;</li>
+<li>mài kim loại: alumina trong môi trường pH thấp kèm chất oxy hóa (H₂O₂, Fe(NO₃)₃), tạo lớp oxide kim loại mỏng, mềm, rồi hạt mài lấy đi.</li>
+</ul>
+<p>Thêm vào đó là chất tạo phức, chất đệm pH, chất ức chế ăn mòn và chất hoạt động bề mặt để giữ hạt phân tán.</p>
+
+<h2 id="v-s4">4. Đệm và bộ phục hồi đệm</h2>
+<p>Đệm (thường là polyurethane xốp) mang vữa tới bề mặt wafer qua các lỗ và rãnh. Trong quá trình mài, bề mặt đệm bị ép phẳng, lỗ bị bít bởi vữa đã dùng và mảnh vụn (glazing), nên tốc độ mài giảm dần. Bộ phục hồi đệm (pad conditioner) là đĩa quay có hạt kim cương, quét qua đệm để tạo lại độ nhám và lấy đi vữa cũ. Đĩa hiện đại có hạt kim cương cùng cỡ, cùng hình dạng, xếp theo mảng đều, hoặc kim cương phủ bằng CVD lên đế có mẫu, để đệm luôn được phục hồi đồng đều.</p>
+
+<h2 id="v-s5">5. Cách ly rãnh nông (STI)</h2>
+<p>Khắc rãnh trong Si qua mặt nạ Si₃N₄ (trên lớp oxide đệm), lấp rãnh bằng oxide CVD, rồi CMP oxide và dừng trên Si₃N₄. Nitride mài chậm hơn oxide nhiều (vữa ceria cho độ chọn lọc oxide/nitride rất cao), nên đóng vai lớp dừng mài. Sau đó bóc nitride bằng H₃PO₄ nóng.</p>
+
+<h2 id="v-s6">6. Dây Cu damascene</h2>
+<figure><svg viewBox="0 0 640 200" class="fig-svg" role="img"><rect x="8" y="160" width="146" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M8,100 H36 V140 H66 V100 H96 V140 H126 V100 H154 V160 H8 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="81" y="30" class="ns" text-anchor="middle">1. Khắc rãnh trong điện môi</text><rect x="166" y="160" width="146" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M166,100 H194 V140 H224 V100 H254 V140 H284 V100 H312 V160 H166 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><path d="M166,100 H194 V140 H224 V100 H254 V140 H284 V100 H312" style="stroke:var(--ink);stroke-width:3;fill:none;opacity:.6"/><text x="239" y="30" class="ns" text-anchor="middle">2. Lớp chắn + mầm Cu</text><rect x="324" y="160" width="146" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M324,100 H352 V140 H382 V100 H412 V140 H442 V100 H470 V160 H324 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><path d="M324,100 H352 V140 H382 V100 H412 V140 H442 V100 H470" style="stroke:var(--ink);stroke-width:3;fill:none;opacity:.6"/><path d="M325,99 H351 V139 H383 V99 H411 V139 H443 V99 H469 V76 Q427,84 397,80 Q367,84 325,76 Z" style="fill:var(--s3);opacity:.8"/><text x="397" y="30" class="ns" text-anchor="middle">3. Mạ điện Cu</text><rect x="482" y="160" width="146" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M482,100 H510 V140 H540 V100 H570 V140 H600 V100 H628 V160 H482 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><rect x="510" y="100" width="30" height="40" style="fill:var(--s3);opacity:.8"/><path d="M510,100 V140 H540 V100" style="stroke:var(--ink);stroke-width:3;fill:none;opacity:.6"/><rect x="570" y="100" width="30" height="40" style="fill:var(--s3);opacity:.8"/><path d="M570,100 V140 H600 V100" style="stroke:var(--ink);stroke-width:3;fill:none;opacity:.6"/><text x="555" y="30" class="ns" text-anchor="middle">4. CMP: Cu chỉ còn trong rãnh</text></svg><figcaption>Hình 2. Damascene đơn: khắc rãnh trong điện môi, phủ lớp chắn và lớp mầm Cu, mạ điện Cu dư, rồi CMP lấy đi Cu và lớp chắn ngoài rãnh.</figcaption></figure>
+<p>Như bài <a href="etch-chemistry.html">hóa học khắc</a> đã nêu, Cu không có hợp chất halogen bay hơi ở nhiệt độ phòng nên không khắc plasma được. Giải pháp là đảo ngược thứ tự: khắc rãnh trong điện môi trước, lấp Cu, rồi dùng CMP lấy đi phần Cu thừa. Tên damascene lấy từ kỹ thuật khảm kim loại quý vào thép ở Damascus thời xưa: khắc rãnh, đắp kim loại, rồi mài đi phần trên bề mặt.</p>
+<ul>
+<li>Lớp chắn (Ta/TaN hoặc TiN) ngăn Cu khuếch tán vào điện môi và Si, nơi Cu tạo mức sâu (deep level) làm giảm thời gian sống hạt tải.</li>
+<li>Lớp mầm Cu mỏng bằng PVD để mạ điện có điện cực.</li>
+<li><strong>Damascene kép (dual damascene)</strong>: khắc cả lỗ via và rãnh dây trong cùng lớp điện môi, rồi lấp và mài một lần. Tiết kiệm một bước lắng đọng và một bước CMP so với làm via và dây riêng.</li>
+</ul>
+<p>IBM đưa dây Cu damascene vào sản xuất năm 1997–1998, thay Al nhờ điện trở suất thấp hơn (khoảng 1,7 so với 2,7 µΩ·cm) và chống điện di tốt hơn.</p>
+
+<h2 id="v-s7">7. Nút W</h2>
+<p>Lỗ tiếp xúc và via được lấp bằng W bằng CVD (WF₆ + H₂), rồi CMP lấy W khỏi bề mặt. W rất cứng nên vữa dùng chất oxy hóa để biến bề mặt W thành lớp oxide mềm, rồi hạt mài lấy lớp đó đi; chu trình oxy hóa và mài lặp lại liên tục. Trước CMP, W thừa được bỏ bằng khắc lùi plasma, nhưng khắc lùi để lại nút bị lõm và cặn.</p>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p>
+<p>Với Ga₂O₃, CMP trước hết là công nghệ chế tạo đế: mọi đế β-Ga₂O₃ thương mại đều được mài CMP để có bề mặt "sẵn sàng cho epitaxy". β-Ga₂O₃ có mặt cát khai (100) rất dễ tách, nên dễ nứt vỡ và để lại hư hỏng dưới bề mặt khi mài cơ học. Huang và cộng sự (2018) dùng vữa silica kiềm cho mặt (100) và cho thấy OH⁻ tạo một lớp biến tính chứa Ga(OH)₄⁻ hòa tan được, rồi lớp này bị mài đi. Nhóm Lavelle (Penn State) báo cáo quy trình CMP pH thấp cho đế (010) mọc bằng Czochralski, gần như loại bỏ hư hỏng dưới bề mặt với độ nhám Sq khoảng 0,1 nm. Hư hỏng dưới bề mặt còn sót lại có thể thành nguồn bẫy ở mặt tiếp giáp đế–lớp epi, ảnh hưởng tới dòng rò.</p></div>
+
+<h2 id="v-s8">8. Bài tập</h2>
+<ol>
+<li>Một quy trình mài oxide với áp suất 3 psi và vận tốc tương đối 1 m/s cho tốc độ 200 nm/phút. Theo Preston, tăng áp suất lên 4 psi và vận tốc lên 1,5 m/s thì tốc độ là bao nhiêu?</li>
+<li>Vì sao vữa mài oxide có pH cao, còn vữa mài kim loại thường có pH thấp và chất oxy hóa?</li>
+<li>So với damascene đơn, damascene kép bớt được những bước nào?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> \(RR\propto p\,\Delta v\): \(200\times(4/3)\times1{,}5=400\) nm/phút. Thực tế phương trình Preston chỉ đúng trong một khoảng; ở áp suất hay vận tốc cao, phản ứng hóa học hay việc cấp vữa trở thành giới hạn.</p>
+<p><strong>2.</strong> Ở pH cao, OH⁻ phá liên kết Si–O–Si, tạo lớp silanol mềm và làm SiO₂ hòa tan chậm, nên hạt silica lấy đi dễ. Với kim loại, chất oxy hóa tạo lớp oxide mỏng, mềm hơn kim loại; môi trường axit giúp hòa tan và giữ sản phẩm trong dung dịch. Kim loại trần mềm và dẻo sẽ bị cào xước thay vì bị lấy đi đều.</p>
+<p><strong>3.</strong> Damascene đơn cần: lắng đọng, khắc, lấp, CMP cho lớp via, rồi lặp lại cho lớp dây. Damascene kép khắc cả via và rãnh trong cùng một lớp điện môi, sau đó chỉ một lần lắng đọng lớp chắn và mầm, một lần mạ Cu và một lần CMP.</p>
+</details>
+
+<h2 id="v-s9">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. S. Hwang, bài giảng <em>CMP: Fundamentals and Applications</em>, Korea Aerospace University.</li>
+<li>F. W. Preston, "The theory and design of plate glass polishing machines," <em>Journal of the Society of Glass Technology</em> 11, 214 (1927).</li>
+<li>J. M. Steigerwald, S. P. Murarka, R. J. Gutmann, <em>Chemical Mechanical Planarization of Microelectronic Materials</em>, Wiley (1997).</li>
+<li>H. Xiao, <em>Introduction to Semiconductor Manufacturing Technology</em>, 2nd ed., SPIE Press (2012), chương 12.</li>
+<li>C. Huang et al., "Effect of OH⁻ on chemical mechanical polishing of β-Ga₂O₃ (100) substrate using an alkaline slurry," <em>RSC Advances</em> 8, 6544 (2018).</li>
+<li>R. M. Lavelle et al., "Chemical-mechanical polishing improvements and subsurface damage elimination for Cz grown (010) β-Ga₂O₃ substrates," Penn State (2023).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">Chemical mechanical polishing (CMP) combines a chemical reaction that softens the surface with mechanical abrasion by nanoparticles, and it is the only method that gives global planarization. This lesson describes the tool, the Preston equation, the slurry, the pad and pad conditioner, then three key applications: STI, W plugs and Cu damascene wiring.</p>
+
+<h2 id="e-s1">1. The CMP tool</h2>
+<figure><svg viewBox="0 0 640 260" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="60" y="180" width="420" height="22" rx="3" style="fill:var(--muted);opacity:.55"/><rect x="60" y="168" width="420" height="12" style="fill:var(--s2);opacity:.45"/><rect x="250" y="202" width="40" height="40" style="fill:var(--muted);opacity:.4"/><rect x="120" y="110" width="140" height="44" rx="4" style="fill:var(--s1);opacity:.8"/><rect x="130" y="154" width="120" height="10" style="fill:var(--accent-soft);stroke:var(--accent)"/><rect x="180" y="60" width="20" height="50" style="fill:var(--s1);opacity:.6"/><path d="M190,30 V56" class="arr" marker-end="url(#me)"/><text x="196" y="40" class="ns" text-anchor="start">downforce p</text><rect x="360" y="148" width="60" height="16" rx="3" style="fill:var(--ink);opacity:.6"/><rect x="384" y="100" width="12" height="48" style="fill:var(--muted)"/><path d="M300,60 Q330,60 330,140" style="stroke:var(--s3);stroke-width:3;fill:none"/><circle cx="330" cy="152" r="3" style="fill:var(--s3)"/><circle cx="334" cy="162" r="3" style="fill:var(--s3)"/><path d="M150,95 A60,10 0 0 1 230,95" class="arr" marker-end="url(#me)"/><path d="M90,225 A180,14 0 0 0 450,225" class="arr" marker-end="url(#me)"/><text x="500" y="176" class="ns" text-anchor="start">pad</text><text x="500" y="196" class="ns" text-anchor="start">platen</text><text x="110" y="130" class="ns" text-anchor="end">carrier</text><text x="110" y="164" class="ns" text-anchor="end">wafer face down</text><text x="296" y="52" class="ns" text-anchor="end">slurry</text><text x="430" y="96" class="ns" text-anchor="start">diamond pad conditioner</text><text x="270" y="254" class="tk" text-anchor="middle">platen and carrier both rotate, usually in the same direction</text></svg><figcaption>Figure 1. Schematic of a CMP tool: the wafer is held face down in the carrier and pressed onto a pad on the rotating platen; slurry is dispensed continuously onto the pad; a diamond disk sweeps the pad to restore its roughness.</figcaption></figure>
+<p>The wafer is held face down in a carrier and pressed onto a porous polymer pad on a rotating platen. Both the platen and the carrier rotate, usually in the same direction; the carrier may also sweep sideways. A water-based slurry with abrasive particles and chemical additives is dispensed continuously onto the pad. Production tools have several platens for different steps (bulk, barrier, buff) plus cleaning and drying stations, so the wafer goes in dry and comes out dry.</p>
+
+<h2 id="e-s2">2. Removal rate: the Preston equation</h2>
+$$RR=K_p\,p\,\Delta v$$
+<p>where \(p\) is the polishing pressure (downforce divided by contact area), \(\Delta v\) the relative velocity of wafer and pad, and \(K_p\) the Preston coefficient, which depends on material, slurry and pad and must be found experimentally. F. W. Preston proposed it in 1927 for polishing optical glass. It explains why CMP planarizes: on a surface with topography, the high points carry more local pressure than the low points, so they are polished faster until the surface is flat and the pressure uniform.</p>
+
+<h2 id="e-s3">3. Slurry</h2>
+<p>The slurry is a colloidal suspension of SiO₂ (silica) or Al₂O₃ (alumina) particles tens to hundreds of nanometres in size, with composition and size chosen for the material being polished. The chemistry softens the surface so mechanical abrasion works more easily:</p>
+<ul>
+<li>oxide polishing: silica at high pH (alkaline, KOH or NH₄OH); OH⁻ hydrolyses the SiO₂ surface into a soft, Si–OH-rich layer;</li>
+<li>metal polishing: alumina at low pH with an oxidizer (H₂O₂, Fe(NO₃)₃), forming a thin, soft metal oxide that the abrasive removes.</li>
+</ul>
+<p>On top of this come complexing agents, pH buffers, corrosion inhibitors and surfactants to keep the particles dispersed.</p>
+
+<h2 id="e-s4">4. Pad and pad conditioner</h2>
+<p>The pad (usually porous polyurethane) carries slurry to the wafer surface through its pores and grooves. During polishing the pad surface is pressed flat and its pores clog with spent slurry and debris (glazing), so the removal rate drifts down. The pad conditioner is a rotating disk with diamond grit that sweeps the pad to restore its roughness and remove old slurry. Modern disks have diamonds of uniform size and shape in a regular array, or CVD diamond coated on a patterned substrate, so the pad is always reconditioned evenly.</p>
+
+<h2 id="e-s5">5. Shallow trench isolation (STI)</h2>
+<p>Trenches are etched in Si through an Si₃N₄ mask (on a pad oxide), filled with CVD oxide, then the oxide is polished by CMP, stopping on the Si₃N₄. Nitride polishes much more slowly than oxide (ceria slurries give very high oxide/nitride selectivity), so it acts as a polish stop. The nitride is then stripped in hot H₃PO₄.</p>
+
+<h2 id="e-s6">6. Cu damascene wiring</h2>
+<figure><svg viewBox="0 0 640 200" class="fig-svg" role="img"><rect x="8" y="160" width="146" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M8,100 H36 V140 H66 V100 H96 V140 H126 V100 H154 V160 H8 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="81" y="30" class="ns" text-anchor="middle">1. Etch trenches</text><rect x="166" y="160" width="146" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M166,100 H194 V140 H224 V100 H254 V140 H284 V100 H312 V160 H166 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><path d="M166,100 H194 V140 H224 V100 H254 V140 H284 V100 H312" style="stroke:var(--ink);stroke-width:3;fill:none;opacity:.6"/><text x="239" y="30" class="ns" text-anchor="middle">2. Barrier + Cu seed</text><rect x="324" y="160" width="146" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M324,100 H352 V140 H382 V100 H412 V140 H442 V100 H470 V160 H324 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><path d="M324,100 H352 V140 H382 V100 H412 V140 H442 V100 H470" style="stroke:var(--ink);stroke-width:3;fill:none;opacity:.6"/><path d="M325,99 H351 V139 H383 V99 H411 V139 H443 V99 H469 V76 Q427,84 397,80 Q367,84 325,76 Z" style="fill:var(--s3);opacity:.8"/><text x="397" y="30" class="ns" text-anchor="middle">3. Cu electroplating</text><rect x="482" y="160" width="146" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M482,100 H510 V140 H540 V100 H570 V140 H600 V100 H628 V160 H482 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><rect x="510" y="100" width="30" height="40" style="fill:var(--s3);opacity:.8"/><path d="M510,100 V140 H540 V100" style="stroke:var(--ink);stroke-width:3;fill:none;opacity:.6"/><rect x="570" y="100" width="30" height="40" style="fill:var(--s3);opacity:.8"/><path d="M570,100 V140 H600 V100" style="stroke:var(--ink);stroke-width:3;fill:none;opacity:.6"/><text x="555" y="30" class="ns" text-anchor="middle">4. CMP: Cu left in trenches</text></svg><figcaption>Figure 2. Single damascene: etch trenches in the dielectric, deposit a barrier and Cu seed, electroplate excess Cu, then CMP removes the Cu and barrier outside the trenches.</figcaption></figure>
+<p>As the <a href="etch-chemistry.html">etch chemistry lesson</a> noted, Cu has no halide volatile at room temperature, so it cannot be plasma etched. The solution is to reverse the order: etch trenches in the dielectric first, fill with Cu, then remove the excess Cu by CMP. The name damascene comes from the old inlay technique of Damascus: cut grooves into steel, work precious metal into them, then polish off what lies on the surface.</p>
+<ul>
+<li>The barrier (Ta/TaN or TiN) stops Cu from diffusing into the dielectric and the Si, where Cu forms deep levels that cut carrier lifetime.</li>
+<li>A thin PVD Cu seed gives the electroplating an electrode.</li>
+<li><strong>Dual damascene</strong>: etch both the via holes and the line trenches in the same dielectric, then fill and polish once. This saves a deposition step and a CMP step compared with making vias and lines separately.</li>
+</ul>
+<p>IBM put Cu damascene wiring into production in 1997–1998, replacing Al for its lower resistivity (about 1.7 vs 2.7 µΩ·cm) and better electromigration resistance.</p>
+
+<h2 id="e-s7">7. W plugs</h2>
+<p>Contacts and vias are filled with W by CVD (WF₆ + H₂), then CMP removes the W from the surface. W is very hard, so the slurry uses an oxidizer to turn the W surface into a soft oxide that the abrasive removes; the oxidize-and-abrade cycle repeats continuously. Before CMP, excess W was removed by plasma etchback, but etchback left recessed plugs and residue.</p>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p>
+<p>For Ga₂O₃, CMP is first of all a substrate technology: every commercial β-Ga₂O₃ substrate is polished by CMP to an "epi-ready" surface. β-Ga₂O₃ has a very easy (100) cleavage plane, so it cracks easily and keeps subsurface damage under mechanical polishing. Huang et al. (2018) used an alkaline silica slurry on (100) faces and showed that OH⁻ forms a modified layer containing soluble Ga(OH)₄⁻, which is then polished away. The Lavelle group (Penn State) reported a low-pH CMP process for Czochralski-grown (010) substrates that nearly eliminates subsurface damage, with roughness Sq around 0.1 nm. Residual subsurface damage can become a source of traps at the substrate–epilayer interface, affecting leakage current.</p></div>
+
+<h2 id="e-s8">8. Exercises</h2>
+<ol>
+<li>An oxide process at 3 psi and 1 m/s relative velocity removes 200 nm/min. By Preston, what is the rate at 4 psi and 1.5 m/s?</li>
+<li>Why do oxide slurries have high pH, while metal slurries usually have low pH and an oxidizer?</li>
+<li>Compared with single damascene, which steps does dual damascene save?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> \(RR\propto p\,\Delta v\): \(200\times(4/3)\times1.5=400\) nm/min. In practice Preston holds only over a range; at high pressure or speed, the chemistry or slurry supply becomes limiting.</p>
+<p><strong>2.</strong> At high pH, OH⁻ breaks Si–O–Si bonds, forming a soft silanol layer and slowly dissolving SiO₂, so silica particles remove it easily. For metals, the oxidizer forms a thin oxide that is softer than the metal; the acidic medium helps dissolve and keep products in solution. Bare, soft, ductile metal would be scratched rather than removed evenly.</p>
+<p><strong>3.</strong> Single damascene needs deposition, etch, fill and CMP for the via level, then again for the line level. Dual damascene etches both vias and trenches in one dielectric, then needs only one barrier/seed deposition, one Cu plating and one CMP.</p>
+</details>
+
+<h2 id="e-s9">References</h2>
+<ol class="refs">
+<li>W. S. Hwang, lecture <em>CMP: Fundamentals and Applications</em>, Korea Aerospace University.</li>
+<li>F. W. Preston, "The theory and design of plate glass polishing machines," <em>Journal of the Society of Glass Technology</em> 11, 214 (1927).</li>
+<li>J. M. Steigerwald, S. P. Murarka, R. J. Gutmann, <em>Chemical Mechanical Planarization of Microelectronic Materials</em>, Wiley (1997).</li>
+<li>H. Xiao, <em>Introduction to Semiconductor Manufacturing Technology</em>, 2nd ed., SPIE Press (2012), chapter 12.</li>
+<li>C. Huang et al., "Effect of OH⁻ on chemical mechanical polishing of β-Ga₂O₃ (100) substrate using an alkaline slurry," <em>RSC Advances</em> 8, 6544 (2018).</li>
+<li>R. M. Lavelle et al., "Chemical-mechanical polishing improvements and subsurface damage elimination for Cz grown (010) β-Ga₂O₃ substrates," Penn State (2023).</li>
+</ol>
+</div>
+<nav class="pager"><a href="planarization.html">← <span class="l-vi">Làm phẳng: vì sao và bằng cách nào</span><span class="l-en">Planarization: why and how</span></a><a class="n" href="cmp-defects.html"><span class="l-vi">CMP: thông số quy trình và khuyết tật</span><span class="l-en">CMP: process parameters and defects</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên học phần của GS. Wan Sik Hwang, Korea Aerospace University. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt. Hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on the course by Prof. Wan Sik Hwang, Korea Aerospace University. Written by Thi-Thanh-Huong Vo. Figures were redrawn for this page.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

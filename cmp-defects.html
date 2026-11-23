@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="CMP: thông số quy trình và khuyết tật" data-title-en="CMP: process parameters and defects">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMP: process parameters and defects · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="CMP variables, dishing, erosion, dummy fill, endpoint detection, scratches and corrosion.">
+<meta property="og:title" content="CMP: process parameters and defects">
+<meta property="og:description" content="CMP variables, dishing, erosion, dummy fill, endpoint detection, scratches and corrosion.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="processing.html"><span class="l-vi">Công nghệ chế tạo bán dẫn tiên tiến</span><span class="l-en">Advanced Semiconductor Processing Technology</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 10 · Bài 3</span><span class="l-en">Part 10 · Lesson 3</span></p>
+  <h1><span class="l-vi">CMP: thông số quy trình và khuyết tật</span><span class="l-en">CMP: process parameters and defects</span></h1>
+  <p class="sub"><span class="l-vi">Biến số CMP, dishing, erosion, mẫu giả, phát hiện điểm kết thúc, vết xước và ăn mòn.</span><span class="l-en">CMP variables, dishing, erosion, dummy fill, endpoint detection, scratches and corrosion.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">CMP có rất nhiều biến số đầu vào và đầu ra, và các khuyết tật đặc trưng của nó (dishing, erosion, vết xước, ăn mòn) phụ thuộc mạnh vào mẫu thiết kế. Bài này đi qua các biến số, từng loại khuyết tật, cách thiết kế giúp CMP qua mẫu giả, và cách phát hiện điểm kết thúc.</p>
+
+<h2 id="v-s1">1. Biến số của CMP</h2>
+<div class="tablewrap"><table>
+<tr><th>Biến số đầu vào</th><th>Biến số đầu ra</th></tr>
+<tr><td><strong>Đệm</strong>: cấu trúc sợi, phục hồi, độ nén, mô-đun, tính phản ứng hóa học</td><td>Tốc độ lấy vật liệu</td></tr>
+<tr><td><strong>Vữa</strong>: pH, chất oxy hóa, chất đệm, nồng độ hạt</td><td>Độ không đồng đều trong wafer (WIWNU)</td></tr>
+<tr><td><strong>Mẫu IC</strong>: mật độ, bước lưới, diện tích, kích thước chi tiết</td><td>Chất lượng bề mặt: khuyết tật, ăn mòn, độ nhám</td></tr>
+<tr><td><strong>Quy trình</strong>: áp suất, vận tốc, nhiệt độ, lưu lượng vữa, thời gian</td><td>Độ không đồng đều trong die (WIDNU), độ phẳng chi tiết: bậc, dishing, erosion</td></tr>
+</table></div>
+<p>WIWNU thường tính bằng độ lệch chuẩn của lượng lấy đi trên một tập điểm đo, chia cho giá trị trung bình. Mép wafer là vùng khó nhất: áp suất và dòng vữa ở đó khác vùng giữa, nên tốc độ thường cao hoặc thấp bất thường trong vài milimet ngoài cùng.</p>
+
+<h2 id="v-s2">2. Độ chọn lọc và địa hình</h2>
+<p>Khi mài tới lớp dừng, độ chọn lọc giữa vật liệu cần mài và lớp dừng quyết định bề mặt cuối. Độ chọn lọc cao giữ lớp dừng gần như nguyên vẹn, nhưng vật liệu mềm hơn nằm giữa các chi tiết của lớp dừng lại tiếp tục bị lấy đi, tạo lõm. Độ chọn lọc thấp lấy đi cả hai, bề mặt phẳng hơn nhưng lớp dừng mỏng đi. Chọn độ chọn lọc là đánh đổi giữa hai kiểu sai lệch này.</p>
+
+<h2 id="v-s3">3. Dishing và erosion</h2>
+<figure><svg viewBox="0 0 640 210" class="fig-svg" role="img"><rect x="10" y="150" width="620" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M10,90 H60 V150 H10 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><path d="M60,90 Q130,112 200,90 V150 H60 Z" style="fill:var(--s3);opacity:.8"/><path d="M200,90 H340 V150 H200 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><path d="M340,90 C360,104 380,106 400,106 H540 C560,106 580,104 600,90 H630 V150 H340 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><rect x="356" y="101" width="14" height="49" style="fill:var(--s3);opacity:.8"/><rect x="386" y="106" width="14" height="44" style="fill:var(--s3);opacity:.8"/><rect x="416" y="106" width="14" height="44" style="fill:var(--s3);opacity:.8"/><rect x="446" y="106" width="14" height="44" style="fill:var(--s3);opacity:.8"/><rect x="476" y="106" width="14" height="44" style="fill:var(--s3);opacity:.8"/><rect x="506" y="106" width="14" height="44" style="fill:var(--s3);opacity:.8"/><rect x="536" y="106" width="14" height="44" style="fill:var(--s3);opacity:.8"/><rect x="566" y="101" width="14" height="49" style="fill:var(--s3);opacity:.8"/><line x1="10" y1="90" x2="630" y2="90" style="stroke:var(--muted);stroke-dasharray:5 4"/><text x="130" y="40" class="ns" text-anchor="middle">Dishing: vùng kim loại rộng bị lõm</text><text x="480" y="40" class="ns" text-anchor="middle">Erosion: dãy dày bị mài mỏng cả điện môi</text><text x="320" y="74" class="tk" text-anchor="middle">mặt phẳng lý tưởng</text><path d="M130,52 V98" style="stroke:var(--accent);stroke-width:1.2"/><path d="M480,52 V102" style="stroke:var(--accent);stroke-width:1.2"/><text x="320" y="196" class="tk" text-anchor="middle">kim loại (cam), điện môi (tím nhạt)</text></svg><figcaption>Hình 1. Dishing: kim loại trong vùng rộng (pad kim loại lớn, rãnh STI rộng) bị lõm giữa. Erosion: trong dãy chi tiết dày đặc, cả điện môi lẫn kim loại bị mài mỏng xuống dưới mặt phẳng lý tưởng.</figcaption></figure>
+<p><strong>Dishing</strong> xảy ra ở vùng mở rộng như pad kim loại lớn hay oxide STI trong rãnh rộng. Đệm có độ đàn hồi nên võng xuống vùng rộng, tiếp tục mài phần giữa sau khi hai mép đã tới lớp dừng; mặt cắt trông như cái đĩa. Dishing tăng theo bề rộng chi tiết và thời gian mài quá.</p>
+<p><strong>Erosion</strong> chủ yếu do suy giảm độ chọn lọc theo mật độ mẫu: trong dãy dây dày đặc, phần điện môi giữa các dây hẹp không đủ chống đỡ áp suất, nên cả dãy bị mài thấp xuống. Hệ quả là dây kim loại mỏng đi, điện trở tăng, dẫn tới tỏa nhiệt, tổn hao công suất và trễ tín hiệu. Mật độ càng cao thì độ chọn lọc thực tế càng thấp, nên nhà thiết kế chip và kỹ sư CMP phải cùng đặt giới hạn mật độ để nằm trong dung sai quy trình.</p>
+<p><strong>Erosion mép dãy (edge-over erosion)</strong> là một dạng erosion đặc biệt, nặng ở ranh giới giữa hai vật liệu tại hai đầu dãy, chịu ảnh hưởng của hệ số ma sát và cấu trúc hạt khác nhau giữa kim loại và điện môi.</p>
+
+<h2 id="v-s4">4. Kiểm soát mật độ mẫu</h2>
+<p>Các xưởng đúc (foundry) đặt luật mật độ (ví dụ mật độ kim loại trong mỗi cửa sổ phải nằm trong một khoảng) và chèn các chi tiết giả (dummy fill) vào vùng trống để mật độ đều hơn, giảm dishing và erosion. Đánh đổi: kim loại giả làm thay đổi điện dung ký sinh giữa các dây, và bước chèn, kiểm tra mật độ làm nặng thêm khâu thiết kế vật lý vốn đã tốn thời gian.</p>
+
+<h2 id="v-s5">5. Phát hiện điểm kết thúc</h2>
+<figure><svg viewBox="0 0 600 250" class="fig-svg" role="img"><line x1="60" y1="200" x2="570" y2="200" class="ax"/><line x1="60" y1="200" x2="60" y2="30" class="ax"/><path d="M60,140.0 L65,142.6 L70,144.0 L75,143.4 L80,141.1 L85,138.3 L90,136.4 L95,136.2 L100,137.8 L105,140.6 L110,143.0 L115,144.0 L120,143.0 L125,140.6 L130,137.8 L135,136.2 L140,136.4 L145,138.4 L150,141.1 L155,143.4 L160,144.0 L165,142.6 L170,140.0 L175,137.4 L180,136.0 L185,136.7 L190,138.9 L195,141.7 L200,143.7 L205,143.8 L210,142.1 L215,139.4 L220,137.0 L225,136.0 L230,137.0 L235,139.5 L240,142.2 L245,143.8 L250,143.6 L255,141.6 L260,138.8 L265,136.6 L270,136.0 L275,137.4 L280,140.1 L285,142.7 L290,144.0 L295,143.3 L300,141.1 L305,138.3 L310,136.3 L315,136.2 L320,137.9 L325,132.6 L330,127.1 L335,120.0 L340,111.0 L345,100.5 L350,89.8 L355,80.1 L360,73.3 L365,75.4 L370,78.1 L375,80.4 L380,81.4 L385,80.9 L390,79.5 L395,78.2 L400,77.8 L405,78.9 L410,81.2 L415,83.9 L420,86.0 L425,86.7 L430,86.0 L435,84.5 L440,83.3 L445,83.2 L450,84.6 L455,87.0 L460,89.7 L465,91.5 L470,91.9 L475,91.0 L480,89.5 L485,88.4 L490,88.6 L495,90.3 L500,92.9 L505,95.4 L510,97.0 L515,97.1 L520,96.0 L525,94.5 L530,93.6 L535,94.1 L540,96.0 L545,98.7 L550,101.1 L555,102.4 L560,102.2" class="s1" fill="none"/><line x1="340" y1="30" x2="340" y2="200" style="stroke:var(--s3);stroke-dasharray:5 4"/><text x="190" y="125" class="ns" text-anchor="middle">đang mài Cu</text><text x="350" y="48" class="ns" text-anchor="start">lộ lớp chắn/oxide:</text><text x="350" y="64" class="ns" text-anchor="start">ma sát đổi → điểm kết thúc</text><text x="315.0" y="236" class="lab" text-anchor="middle">Thời gian mài</text><text x="22" y="115.0" class="lab" text-anchor="middle" transform="rotate(-90 22 115.0)">Dòng động cơ (tùy ý)</text></svg><figcaption>Hình 2. Phát hiện điểm kết thúc bằng dòng động cơ (dạng định tính): khi lớp kim loại được mài hết và đệm chạm lớp bên dưới, lực ma sát thay đổi nên dòng điện động cơ quay thay đổi theo.</figcaption></figure>
+<p>Điểm kết thúc có thể phát hiện bằng:</p>
+<ul>
+<li><strong>Dòng động cơ (ma sát)</strong>: khi đệm chạm lớp dưới, hệ số ma sát thay đổi, mô-men xoắn của bàn quay hay đầu giữ thay đổi theo.</li>
+<li><strong>Quang học</strong>: chiếu laser qua cửa sổ trong suốt trên đệm và đo ánh sáng phản xạ. Với màng điện môi, cường độ dao động do giao thoa khi độ dày giảm, nên có thể đếm vân. Với kim loại, độ phản xạ thay đổi rõ khi Cu hết và lộ lớp chắn hay oxide.</li>
+</ul>
+
+<h2 id="v-s6">6. Khuyết tật: vết xước, hạt và ăn mòn</h2>
+<div class="tablewrap"><table>
+<tr><th>Loại xước</th><th>Bề rộng</th><th>Độ sâu</th><th>Nguồn chính</th></tr>
+<tr><td>Rung giật lớn (big chatter)</td><td>vài µm</td><td>300 – 500 nm</td><td>Hạt lớn, mảnh mài bị nén cứng</td></tr>
+<tr><td>Rung giật nhỏ (small chatter)</td><td>~0,2 µm</td><td>30 – 80 nm</td><td>Hạt lớn (cỡ µm)</td></tr>
+<tr><td>Vết dao cạo (razor)</td><td>~0,05 µm</td><td>30 – 60 nm</td><td>Hạt lớn và sắc</td></tr>
+<tr><td>Hố (pit)</td><td>~0,2 µm</td><td>30 – 60 nm</td><td>Hạt lớn, bị nén vào bề mặt</td></tr>
+</table></div>
+<p>Hầu hết vết xước bắt nguồn từ hạt quá cỡ: hạt kết tụ trong vữa, vữa khô bám trên thiết bị, mảnh vụn của đệm hay đĩa kim cương. Biện pháp: lọc vữa ngay trước điểm cấp, giữ vữa không khô, phục hồi đệm đều, và làm sạch sau CMP bằng chổi PVA với dung dịch hóa học để lấy hạt bám dính.</p>
+<p><strong>Ăn mòn</strong> chủ yếu là hiện tượng hóa học hay điện hóa, nặng hơn khi pH thấp và môi trường oxy hóa mạnh. Cu tiếp xúc với lớp chắn khác kim loại tạo pin điện hóa (ăn mòn galvanic). Cách giảm là bảo vệ bề mặt bằng chất ức chế oxy hóa, điển hình là benzotriazole (BTA) cho Cu, chất này tạo một lớp phức Cu–BTA mỏng trên bề mặt Cu.</p>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p>
+<p>Các khuyết tật CMP trên đế Ga₂O₃ hiện ra ngay ở lớp epi phía trên. Vết xước và hư hỏng dưới bề mặt có thể thành điểm bắt đầu của khuyết tật lan truyền vào lớp epi khi mọc bằng HVPE, MOCVD hay MBE. Nhóm Kasu (Saga University) dùng kính hiển vi phát xạ độ nhạy cao và topography tia X synchrotron để chỉ ra rằng các rãnh vi mô (microgroove) và khuyết tật đa tinh thể trong lớp epi HVPE (001) là "khuyết tật sát thủ" gây dòng rò ngược của đi-ốt Schottky (Kasu và cộng sự, 2024). Ngược lại, các lỗ rỗng chạy theo phương [010] không ảnh hưởng rõ tới dòng rò, nên không phải khuyết tật nào cũng quan trọng như nhau. Khi phân tích dòng rò bất thường trên một vài linh kiện, nên kiểm tra bề mặt đế bằng AFM hay ăn mòn chọn lọc trước khi kết luận về lớp epi.</p></div>
+
+<h2 id="v-s7">7. Bài tập</h2>
+<ol>
+<li>Một pad Cu rộng 100 µm và một dây Cu rộng 0,5 µm được mài cùng lúc. Chi tiết nào bị dishing nặng hơn và vì sao?</li>
+<li>Một vùng có mật độ Cu 80 %, vùng khác 20 %. Vùng nào bị erosion nặng hơn? Nêu một biện pháp thiết kế.</li>
+<li>Vì sao khi mài oxide trên nền Si₃N₄ bằng điểm kết thúc quang học, cường độ phản xạ dao động theo thời gian?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> Pad 100 µm. Đệm đàn hồi võng xuống vùng rộng và tiếp tục mài phần giữa; trên dây 0,5 µm, đệm được điện môi hai bên đỡ nên hầu như không chạm phần Cu thấp hơn.</p>
+<p><strong>2.</strong> Vùng 80 %. Phần điện môi chịu áp suất ít hơn nên độ chọn lọc thực tế giảm và cả vùng bị hạ thấp. Biện pháp: giới hạn mật độ tối đa (chia dây rộng thành nhiều dây có khe, gọi là slotting) và chèn kim loại giả vào vùng thưa để mật độ đều hơn giữa các vùng.</p>
+<p><strong>3.</strong> Ánh sáng phản xạ ở mặt trên oxide và ở mặt dưới giao thoa với nhau. Khi độ dày giảm, hiệu đường đi thay đổi nên cường độ lần lượt đạt cực đại và cực tiểu. Mỗi chu kỳ tương ứng với \(\lambda/(2n)\) độ dày, khoảng 230 nm với \(\lambda=670\) nm và \(n=1{,}46\).</p>
+</details>
+
+<h2 id="v-s8">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. S. Hwang, bài giảng <em>CMP: Process Parameters and Defect Control</em>, Korea Aerospace University.</li>
+<li>J. M. Steigerwald, S. P. Murarka, R. J. Gutmann, <em>Chemical Mechanical Planarization of Microelectronic Materials</em>, Wiley (1997).</li>
+<li>H. Xiao, <em>Introduction to Semiconductor Manufacturing Technology</em>, 2nd ed., SPIE Press (2012), chương 12.</li>
+<li>S. J. Pearton et al., "A review of Ga₂O₃ materials, processing, and devices," <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+<li>M. Kasu et al., "Microgrooves with low-index facets in halide vapor deposited (001) β-Ga₂O₃: origin of reverse leakage current in Schottky barrier diodes," <em>Applied Physics Express</em> 17, 071004 (2024).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">CMP has many input and output variables, and its characteristic defects (dishing, erosion, scratches, corrosion) depend strongly on the layout. This lesson covers the variables, each defect type, how design helps CMP through dummy fill, and how the endpoint is detected.</p>
+
+<h2 id="e-s1">1. CMP variables</h2>
+<div class="tablewrap"><table>
+<tr><th>Input variables</th><th>Output variables</th></tr>
+<tr><td><strong>Pad</strong>: fibre structure, conditioning, compressibility, modulus, chemical reactivity</td><td>Material removal rate</td></tr>
+<tr><td><strong>Slurry</strong>: pH, oxidizer, buffering agents, particle concentration</td><td>Within-wafer non-uniformity (WIWNU)</td></tr>
+<tr><td><strong>IC pattern</strong>: density, pitch, area, feature size</td><td>Surface quality: defects, corrosion, roughness</td></tr>
+<tr><td><strong>Process</strong>: pressure, velocity, temperature, slurry flow, time</td><td>Within-die non-uniformity (WIDNU), feature planarity: step height, dishing, erosion</td></tr>
+</table></div>
+<p>WIWNU is usually the standard deviation of removal over a set of measurement points divided by the mean. The wafer edge is the hardest region: pressure and slurry flow there differ from the centre, so the rate is often abnormally high or low in the outermost few millimetres.</p>
+
+<h2 id="e-s2">2. Selectivity and topography</h2>
+<p>When polishing down to a stop layer, the selectivity between the material being polished and the stop layer decides the final surface. High selectivity keeps the stop layer nearly intact, but the softer material between stop features keeps being removed, leaving recesses. Low selectivity removes both, giving a flatter surface but a thinner stop layer. Choosing the selectivity is a trade-off between these two kinds of error.</p>
+
+<h2 id="e-s3">3. Dishing and erosion</h2>
+<figure><svg viewBox="0 0 640 210" class="fig-svg" role="img"><rect x="10" y="150" width="620" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M10,90 H60 V150 H10 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><path d="M60,90 Q130,112 200,90 V150 H60 Z" style="fill:var(--s3);opacity:.8"/><path d="M200,90 H340 V150 H200 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><path d="M340,90 C360,104 380,106 400,106 H540 C560,106 580,104 600,90 H630 V150 H340 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><rect x="356" y="101" width="14" height="49" style="fill:var(--s3);opacity:.8"/><rect x="386" y="106" width="14" height="44" style="fill:var(--s3);opacity:.8"/><rect x="416" y="106" width="14" height="44" style="fill:var(--s3);opacity:.8"/><rect x="446" y="106" width="14" height="44" style="fill:var(--s3);opacity:.8"/><rect x="476" y="106" width="14" height="44" style="fill:var(--s3);opacity:.8"/><rect x="506" y="106" width="14" height="44" style="fill:var(--s3);opacity:.8"/><rect x="536" y="106" width="14" height="44" style="fill:var(--s3);opacity:.8"/><rect x="566" y="101" width="14" height="49" style="fill:var(--s3);opacity:.8"/><line x1="10" y1="90" x2="630" y2="90" style="stroke:var(--muted);stroke-dasharray:5 4"/><text x="130" y="40" class="ns" text-anchor="middle">Dishing: wide metal area dished</text><text x="480" y="40" class="ns" text-anchor="middle">Erosion: dense array thins the dielectric</text><text x="320" y="74" class="tk" text-anchor="middle">ideal plane</text><path d="M130,52 V98" style="stroke:var(--accent);stroke-width:1.2"/><path d="M480,52 V102" style="stroke:var(--accent);stroke-width:1.2"/><text x="320" y="196" class="tk" text-anchor="middle">metal (orange), dielectric (light purple)</text></svg><figcaption>Figure 1. Dishing: metal in a wide area (a large metal pad, a wide STI trench) is recessed in the middle. Erosion: in a dense feature array, both dielectric and metal are thinned below the ideal plane.</figcaption></figure>
+<p><strong>Dishing</strong> occurs in wide open areas such as large metal pads or STI oxide in wide trenches. The pad is compliant, so it bends into the wide area and keeps polishing the middle after the edges have reached the stop layer; the cross-section looks like a dish. Dishing grows with feature width and over-polish time.</p>
+<p><strong>Erosion</strong> is mainly caused by pattern-density-induced loss of selectivity: in a dense array of lines, the narrow dielectric between lines cannot support the pressure, so the whole array is polished down. The metal lines get thinner and their resistance rises, causing heating, power loss and signal delay. The higher the density, the lower the effective selectivity, so chip designers and CMP engineers must set density limits together to stay within process tolerances.</p>
+<p><strong>Edge-over erosion</strong> is a special kind of erosion, pronounced at the interface between two materials at the very ends of an array, and affected by the different friction coefficients and grain structures of metal and dielectric.</p>
+
+<h2 id="e-s4">4. Layout pattern density control</h2>
+<p>Foundries set density rules (for example, metal density in each window must stay within a range) and insert dummy features into empty areas to even out the density, reducing dishing and erosion. The trade-off: dummy metal changes the coupling capacitance between lines, and inserting and checking fill adds to an already time-consuming physical-design flow.</p>
+
+<h2 id="e-s5">5. Endpoint detection</h2>
+<figure><svg viewBox="0 0 600 250" class="fig-svg" role="img"><line x1="60" y1="200" x2="570" y2="200" class="ax"/><line x1="60" y1="200" x2="60" y2="30" class="ax"/><path d="M60,140.0 L65,142.6 L70,144.0 L75,143.4 L80,141.1 L85,138.3 L90,136.4 L95,136.2 L100,137.8 L105,140.6 L110,143.0 L115,144.0 L120,143.0 L125,140.6 L130,137.8 L135,136.2 L140,136.4 L145,138.4 L150,141.1 L155,143.4 L160,144.0 L165,142.6 L170,140.0 L175,137.4 L180,136.0 L185,136.7 L190,138.9 L195,141.7 L200,143.7 L205,143.8 L210,142.1 L215,139.4 L220,137.0 L225,136.0 L230,137.0 L235,139.5 L240,142.2 L245,143.8 L250,143.6 L255,141.6 L260,138.8 L265,136.6 L270,136.0 L275,137.4 L280,140.1 L285,142.7 L290,144.0 L295,143.3 L300,141.1 L305,138.3 L310,136.3 L315,136.2 L320,137.9 L325,132.6 L330,127.1 L335,120.0 L340,111.0 L345,100.5 L350,89.8 L355,80.1 L360,73.3 L365,75.4 L370,78.1 L375,80.4 L380,81.4 L385,80.9 L390,79.5 L395,78.2 L400,77.8 L405,78.9 L410,81.2 L415,83.9 L420,86.0 L425,86.7 L430,86.0 L435,84.5 L440,83.3 L445,83.2 L450,84.6 L455,87.0 L460,89.7 L465,91.5 L470,91.9 L475,91.0 L480,89.5 L485,88.4 L490,88.6 L495,90.3 L500,92.9 L505,95.4 L510,97.0 L515,97.1 L520,96.0 L525,94.5 L530,93.6 L535,94.1 L540,96.0 L545,98.7 L550,101.1 L555,102.4 L560,102.2" class="s1" fill="none"/><line x1="340" y1="30" x2="340" y2="200" style="stroke:var(--s3);stroke-dasharray:5 4"/><text x="190" y="125" class="ns" text-anchor="middle">polishing Cu</text><text x="350" y="48" class="ns" text-anchor="start">barrier/oxide exposed:</text><text x="350" y="64" class="ns" text-anchor="start">friction changes → endpoint</text><text x="315.0" y="236" class="lab" text-anchor="middle">Polish time</text><text x="22" y="115.0" class="lab" text-anchor="middle" transform="rotate(-90 22 115.0)">Motor current (a.u.)</text></svg><figcaption>Figure 2. Endpoint detection by motor current (qualitative): when the metal clears and the pad reaches the layer below, the friction changes and so does the drive motor current.</figcaption></figure>
+<p>The endpoint can be detected by:</p>
+<ul>
+<li><strong>Motor current (friction)</strong>: when the pad reaches the underlying layer, the friction coefficient changes and so does the torque on the platen or carrier.</li>
+<li><strong>Optics</strong>: a laser shines through a transparent window in the pad and the reflected light is measured. For dielectric films the intensity oscillates through interference as the thickness drops, so fringes can be counted. For metals, the reflectance changes sharply when the Cu clears and the barrier or oxide is exposed.</li>
+</ul>
+
+<h2 id="e-s6">6. Defects: scratches, particles and corrosion</h2>
+<div class="tablewrap"><table>
+<tr><th>Scratch type</th><th>Width</th><th>Depth</th><th>Main source</th></tr>
+<tr><td>Big chatter</td><td>several µm</td><td>300 – 500 nm</td><td>Large particles, glazed abrasive</td></tr>
+<tr><td>Small chatter</td><td>~0.2 µm</td><td>30 – 80 nm</td><td>Large particles (µm size)</td></tr>
+<tr><td>Razor</td><td>~0.05 µm</td><td>30 – 60 nm</td><td>Large, sharp particles</td></tr>
+<tr><td>Pit</td><td>~0.2 µm</td><td>30 – 60 nm</td><td>Large particles pressed into the surface</td></tr>
+</table></div>
+<p>Most scratches come from oversized particles: agglomerates in the slurry, dried slurry on the tool, debris from the pad or diamond disk. Remedies: filter the slurry right before dispensing, keep slurry from drying, condition the pad evenly, and clean after CMP with PVA brushes and chemistry to remove adhered particles.</p>
+<p><strong>Corrosion</strong> is largely a chemical or electrochemical phenomenon, made worse by low pH and strongly oxidizing conditions. Cu in contact with a dissimilar barrier metal forms an electrochemical cell (galvanic corrosion). It is reduced by protecting the surface with oxidation inhibitors, typically benzotriazole (BTA) for Cu, which forms a thin Cu–BTA complex layer on the Cu surface.</p>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p>
+<p>CMP defects on Ga₂O₃ substrates show up directly in the epilayer above. Scratches and subsurface damage can seed defects that propagate into the epilayer during HVPE, MOCVD or MBE growth. The Kasu group (Saga University) used highly sensitive emission microscopy and synchrotron X-ray topography to show that microgrooves and polycrystalline defects in HVPE (001) epilayers are "killer defects" causing reverse leakage in Schottky diodes (Kasu et al., 2024). By contrast, voids running along [010] had no clear effect on leakage, so not every defect matters equally. When a few devices show abnormal leakage, it is worth checking the substrate surface by AFM or selective etching before blaming the epilayer.</p></div>
+
+<h2 id="e-s7">7. Exercises</h2>
+<ol>
+<li>A 100 µm wide Cu pad and a 0.5 µm wide Cu line are polished together. Which dishes more and why?</li>
+<li>One region has 80 % Cu density, another 20 %. Which erodes more? Give one design remedy.</li>
+<li>When polishing oxide on an Si₃N₄ stop with optical endpoint, why does the reflected intensity oscillate with time?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> The 100 µm pad. The compliant pad bends into the wide area and keeps polishing the middle; over the 0.5 µm line the pad is held up by the dielectric on both sides and barely touches the lower Cu.</p>
+<p><strong>2.</strong> The 80 % region. Less dielectric carries the pressure, so effective selectivity drops and the whole region is polished down. Remedies: cap the maximum density (split wide lines into slotted lines, called slotting) and add dummy metal to sparse regions to even out density between regions.</p>
+<p><strong>3.</strong> Light reflected from the top of the oxide and from its bottom interferes. As the thickness drops, the path difference changes, so the intensity cycles through maxima and minima. Each cycle corresponds to \(\lambda/(2n)\) of thickness, about 230 nm for \(\lambda=670\) nm and \(n=1.46\).</p>
+</details>
+
+<h2 id="e-s8">References</h2>
+<ol class="refs">
+<li>W. S. Hwang, lecture <em>CMP: Process Parameters and Defect Control</em>, Korea Aerospace University.</li>
+<li>J. M. Steigerwald, S. P. Murarka, R. J. Gutmann, <em>Chemical Mechanical Planarization of Microelectronic Materials</em>, Wiley (1997).</li>
+<li>H. Xiao, <em>Introduction to Semiconductor Manufacturing Technology</em>, 2nd ed., SPIE Press (2012), chapter 12.</li>
+<li>S. J. Pearton et al., "A review of Ga₂O₃ materials, processing, and devices," <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+<li>M. Kasu et al., "Microgrooves with low-index facets in halide vapor deposited (001) β-Ga₂O₃: origin of reverse leakage current in Schottky barrier diodes," <em>Applied Physics Express</em> 17, 071004 (2024).</li>
+</ol>
+</div>
+<nav class="pager"><a href="cmp-fundamentals.html">← <span class="l-vi">CMP: nguyên lý và ứng dụng</span><span class="l-en">CMP: fundamentals and applications</span></a><a class="n" href="quiz.html"><span class="l-vi">Kiểm tra kiến thức</span><span class="l-en">Test your knowledge</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên học phần của GS. Wan Sik Hwang, Korea Aerospace University. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt. Hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on the course by Prof. Wan Sik Hwang, Korea Aerospace University. Written by Thi-Thanh-Huong Vo. Figures were redrawn for this page.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>
