@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Giản đồ năng lượng: khái niệm và quy tắc vẽ" data-title-en="Energy-band diagrams: concepts and drawing rules">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy-band diagrams: concepts and drawing rules · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="Ec, Ev, EF, EFi, vacuum level, electron affinity, work function and five rules for drawing diagrams.">
+<meta property="og:title" content="Energy-band diagrams: concepts and drawing rules">
+<meta property="og:description" content="Ec, Ev, EF, EFi, vacuum level, electron affinity, work function and five rules for drawing diagrams.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  .book{display:flex;gap:1rem;align-items:flex-start;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem;margin:1.5rem 0;text-align:left}.book b{font-family:"Source Serif 4",Georgia,serif}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="device-basics.html"><span class="l-vi">Nền tảng diode và transistor</span><span class="l-en">Diode and transistor fundamentals</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 1 · Bài 1</span><span class="l-en">Part 1 · Lesson 1</span></p>
+  <h1><span class="l-vi">Giản đồ năng lượng: khái niệm và quy tắc vẽ</span><span class="l-en">Energy-band diagrams: concepts and drawing rules</span></h1>
+  <p class="sub"><span class="l-vi">E<sub>c</sub>, E<sub>v</sub>, E<sub>F</sub>, E<sub>Fi</sub>, mức chân không, ái lực điện tử, công thoát và năm quy tắc để tự vẽ giản đồ.</span><span class="l-en">E<sub>c</sub>, E<sub>v</sub>, E<sub>F</sub>, E<sub>Fi</sub>, vacuum level, electron affinity, work function and five rules for drawing diagrams.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Giản đồ năng lượng (energy-band diagram) là ngôn ngữ chung của vật lý linh kiện: nhìn vào nó, ta biết hạt tải ở đâu, điện trường hướng nào, rào thế cao bao nhiêu. Bài này định nghĩa các mức năng lượng cần thiết và rút ra năm quy tắc để tự vẽ giản đồ cho bất kỳ cấu trúc nào ở các bài sau.</p>
+
+<h2 id="v-s1">1. Các mức năng lượng</h2>
+<figure><svg viewBox="0 0 640 260" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><path d="M20,70 H200" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M20,200 H200" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M20,135.0 H200" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4;fill:none"/><path d="M20,98 H200" style="stroke:var(--s3);stroke-width:1.6;stroke-dasharray:8 3;fill:none"/><text x="110" y="250" class="nt" text-anchor="middle">loại n</text><text x="203" y="74" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">c</tspan></text><path d="M230,70 H410" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M230,200 H410" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M230,135.0 H410" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4;fill:none"/><path d="M230,135.0 H410" style="stroke:var(--s3);stroke-width:1.6;stroke-dasharray:8 3;fill:none"/><text x="320" y="250" class="nt" text-anchor="middle">thuần</text><text x="413" y="74" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">c</tspan></text><path d="M440,70 H620" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M440,200 H620" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M440,135.0 H620" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4;fill:none"/><path d="M440,172 H620" style="stroke:var(--s3);stroke-width:1.6;stroke-dasharray:8 3;fill:none"/><text x="530" y="250" class="nt" text-anchor="middle">loại p</text><text x="623" y="74" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">c</tspan></text><text x="20" y="114" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">F</tspan></text><text x="22" y="149.0" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">Fi</tspan></text><text x="203" y="204" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">v</tspan></text><path d="M20,22 H200" style="stroke:var(--muted);stroke-width:1;fill:none"/><text x="24" y="16" class="tk" text-anchor="start">mức chân không E₀</text><path d="M150,22 V70" style="stroke:var(--accent);stroke-width:1.1" marker-start="url(#mv)" marker-end="url(#mv)"/><text x="155" y="50.0" class="ns" text-anchor="start">eχ</text><path d="M185,22 V98" style="stroke:var(--accent);stroke-width:1.1" marker-start="url(#mv)" marker-end="url(#mv)"/><text x="150" y="64.0" class="ns" text-anchor="end">eΦ<tspan dy="3" style="font-size:8px">s</tspan></text><path d="M395,70 V200" style="stroke:var(--accent);stroke-width:1.1" marker-start="url(#mv)" marker-end="url(#mv)"/><text x="372" y="139.0" class="ns" text-anchor="end">E<tspan dy="3" style="font-size:8px">g</tspan></text></svg><figcaption>Hình 1. Giản đồ năng lượng của bán dẫn loại n, thuần và loại p (vẽ lại). E<sub>c</sub>, E<sub>v</sub>: biên vùng dẫn và vùng hóa trị; E<sub>Fi</sub>: mức Fermi thuần; E<sub>F</sub>: mức Fermi. Với loại n có vẽ thêm mức chân không E₀, ái lực điện tử χ và công thoát Φ<sub>s</sub>.</figcaption></figure>
+<ul>
+<li><strong>E<sub>c</sub> và E<sub>v</sub></strong>: đáy vùng dẫn và đỉnh vùng hóa trị; khoảng cách là độ rộng vùng cấm \(E_g\).</li>
+<li><strong>E<sub>Fi</sub></strong>: mức Fermi của bán dẫn thuần, gần giữa vùng cấm (Neamen, Mục 4.1.4).</li>
+<li><strong>E<sub>F</sub></strong>: mức Fermi, cho biết xác suất chiếm chỗ; ở cân bằng nó cho nồng độ hạt tải (Neamen, Pt. 4.11 và 4.19):</li>
+</ul>
+$$n_0=N_c\exp\left[\frac{-(E_c-E_F)}{kT}\right],\qquad p_0=N_v\exp\left[\frac{-(E_F-E_v)}{kT}\right]$$
+<p>hoặc, so với mức thuần (Pt. 4.39–4.40):</p>
+$$n_0=n_i\exp\left(\frac{E_F-E_{Fi}}{kT}\right),\qquad p_0=n_i\exp\left(\frac{E_{Fi}-E_F}{kT}\right)$$
+<p>Loại n: \(E_F\) nằm trên \(E_{Fi}\), \(E_F-E_{Fi}=kT\ln(N_d/n_i)\) (Pt. 4.65). Loại p: \(E_F\) nằm dưới \(E_{Fi}\) một khoảng \(kT\ln(N_a/n_i)\).</p>
+<ul>
+<li><strong>Mức chân không E₀</strong>: năng lượng của điện tử vừa thoát ra khỏi vật liệu, đứng yên. <strong>Ái lực điện tử</strong> \(e\chi=E_0-E_c\) là tính chất của vật liệu, không phụ thuộc pha tạp. <strong>Công thoát</strong> \(e\Phi=E_0-E_F\) thì phụ thuộc pha tạp (Neamen, Mục 9.1.1 và 10.1.4).</li>
+</ul>
+
+<h2 id="v-s2">2. Năm quy tắc vẽ giản đồ</h2>
+<figure><svg viewBox="0 0 640 250" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><path d="M40.0,60.0 L220.0,60.0 L223.3,60.0 L226.7,60.2 L230.0,60.4 L233.3,60.7 L236.7,61.1 L240.0,61.6 L243.3,62.2 L246.7,62.8 L250.0,63.6 L253.3,64.4 L256.7,65.4 L260.0,66.4 L263.3,67.5 L266.7,68.7 L270.0,70.0 L273.3,71.4 L276.7,72.8 L280.0,74.4 L283.3,76.0 L286.7,77.8 L290.0,79.6 L293.3,81.5 L296.7,83.5 L300.0,85.6 L303.3,87.8 L306.7,90.0 L310.0,92.4 L313.3,94.8 L316.7,97.4 L320.0,100.0 L323.3,102.6 L326.7,105.2 L330.0,107.6 L333.3,110.0 L336.7,112.2 L340.0,114.4 L343.3,116.5 L346.7,118.5 L350.0,120.4 L353.3,122.2 L356.7,124.0 L360.0,125.6 L363.3,127.2 L366.7,128.6 L370.0,130.0 L373.3,131.3 L376.7,132.5 L380.0,133.6 L383.3,134.6 L386.7,135.6 L390.0,136.4 L393.3,137.2 L396.7,137.8 L400.0,138.4 L403.3,138.9 L406.7,139.3 L410.0,139.6 L413.3,139.8 L416.7,140.0 L420.0,140.0 L600.0,140.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M40.0,170.0 L220.0,170.0 L223.3,170.0 L226.7,170.2 L230.0,170.4 L233.3,170.7 L236.7,171.1 L240.0,171.6 L243.3,172.2 L246.7,172.8 L250.0,173.6 L253.3,174.4 L256.7,175.4 L260.0,176.4 L263.3,177.5 L266.7,178.7 L270.0,180.0 L273.3,181.4 L276.7,182.8 L280.0,184.4 L283.3,186.0 L286.7,187.8 L290.0,189.6 L293.3,191.5 L296.7,193.5 L300.0,195.6 L303.3,197.8 L306.7,200.0 L310.0,202.4 L313.3,204.8 L316.7,207.4 L320.0,210.0 L323.3,212.6 L326.7,215.2 L330.0,217.6 L333.3,220.0 L336.7,222.2 L340.0,224.4 L343.3,226.5 L346.7,228.5 L350.0,230.4 L353.3,232.2 L356.7,234.0 L360.0,235.6 L363.3,237.2 L366.7,238.6 L370.0,240.0 L373.3,241.3 L376.7,242.5 L380.0,243.6 L383.3,244.6 L386.7,245.6 L390.0,246.4 L393.3,247.2 L396.7,247.8 L400.0,248.4 L403.3,248.9 L406.7,249.3 L410.0,249.6 L413.3,249.8 L416.7,250.0 L420.0,250.0 L600.0,250.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M40.0,115.0 L220.0,115.0 L223.3,115.0 L226.7,115.2 L230.0,115.4 L233.3,115.7 L236.7,116.1 L240.0,116.6 L243.3,117.2 L246.7,117.8 L250.0,118.6 L253.3,119.4 L256.7,120.4 L260.0,121.4 L263.3,122.5 L266.7,123.7 L270.0,125.0 L273.3,126.4 L276.7,127.8 L280.0,129.4 L283.3,131.0 L286.7,132.8 L290.0,134.6 L293.3,136.5 L296.7,138.5 L300.0,140.6 L303.3,142.8 L306.7,145.0 L310.0,147.4 L313.3,149.8 L316.7,152.4 L320.0,155.0 L323.3,157.6 L326.7,160.2 L330.0,162.6 L333.3,165.0 L336.7,167.2 L340.0,169.4 L343.3,171.5 L346.7,173.5 L350.0,175.4 L353.3,177.2 L356.7,179.0 L360.0,180.6 L363.3,182.2 L366.7,183.6 L370.0,185.0 L373.3,186.3 L376.7,187.5 L380.0,188.6 L383.3,189.6 L386.7,190.6 L390.0,191.4 L393.3,192.2 L396.7,192.8 L400.0,193.4 L403.3,193.9 L406.7,194.3 L410.0,194.6 L413.3,194.8 L416.7,195.0 L420.0,195.0 L600.0,195.0" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4;fill:none"/><path d="M40,162 H600" style="stroke:var(--s3);stroke-width:1.6;stroke-dasharray:8 3;fill:none"/><text x="604" y="144" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">c</tspan></text><text x="604" y="166" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">F</tspan></text><text x="604" y="199" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">Fi</tspan></text><text x="36" y="64" class="tk" text-anchor="end">E<tspan dy="3" style="font-size:8px">c</tspan></text><text x="36" y="174" class="tk" text-anchor="end">E<tspan dy="3" style="font-size:8px">v</tspan></text><circle cx="285" cy="88" r="5" style="fill:var(--s1)"/><path d="M292,92 L330,122" style="stroke:var(--s1);stroke-width:1.2" marker-end="url(#mv)"/><text x="300" y="80" class="ns" text-anchor="start">electron "lăn xuống"</text><circle cx="355" cy="236" r="5" style="fill:var(--paper);stroke:var(--s3);stroke-width:1.6"/><path d="M348,232 L300,198" style="stroke:var(--s3);stroke-width:1.2" marker-end="url(#mv)"/><text x="368" y="240" class="ns" text-anchor="start">lỗ trống "nổi lên"</text><path d="M380,30 H260" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#mv)"/><text x="390" y="34" class="ns" text-anchor="start">điện trường E (hướng về phía E<tspan dy="3" style="font-size:8px">c</tspan><tspan dy="-3"> cao hơn)</tspan></text><text x="60" y="156" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">F</tspan><tspan dy="-3"> </tspan> nằm ngang: cân bằng nhiệt</text></svg><figcaption>Hình 2. Uốn vùng trong một vùng có điện trường (vẽ lại). E<sub>F</sub> nằm ngang vì hệ ở cân bằng; điện trường hướng theo chiều E<sub>c</sub> đi lên; điện tử "lăn xuống", lỗ trống "nổi lên".</figcaption></figure>
+<ol>
+<li><strong>Ở cân bằng nhiệt, E<sub>F</sub> nằm ngang</strong> qua toàn bộ hệ (không có dòng thì không có gradient của E<sub>F</sub>). Đây là quy tắc quan trọng nhất (Neamen, Mục 4.6.3 và 7.2.1).</li>
+<li><strong>Mức chân không liên tục</strong>; trong một vật liệu đồng nhất, E<sub>c</sub>, E<sub>v</sub>, E<sub>Fi</sub> song song với E₀ vì χ và E_g là hằng số của vật liệu.</li>
+<li><strong>Thế năng của điện tử là \(-e\phi\)</strong>: nơi điện thế \(\phi\) cao thì các vùng bị kéo xuống. Do đó điện áp dương đặt vào một phía làm vùng phía đó hạ xuống.</li>
+<li><strong>Độ dốc của vùng là điện trường</strong>: \(\mathrm{E}=\frac{1}{e}\frac{dE_c}{dx}\). Vùng nằm ngang là trung hòa (không có điện trường); vùng cong là vùng điện tích không gian. Độ cong (đạo hàm bậc hai) tỉ lệ với mật độ điện tích theo phương trình Poisson.</li>
+<li><strong>Khi có phân cực, E<sub>F</sub> tách thành hai mức chuẩn Fermi</strong> \(E_{Fn}\) cho điện tử và \(E_{Fp}\) cho lỗ trống (Neamen, Mục 6.4). Ở những vùng trung hòa xa tiếp giáp, chúng trùng với mức Fermi của vùng đó, và khoảng cách giữa hai đầu cực bằng \(eV\) của điện áp đặt vào.</li>
+</ol>
+<p>Quy trình chung để vẽ giản đồ một cấu trúc: (i) vẽ từng vật liệu riêng rẽ với chung mức chân không; (ii) cho tiếp xúc, dịch chúng theo chiều dọc để E<sub>F</sub> thẳng hàng; (iii) nối E₀ liên tục, rồi vẽ E<sub>c</sub>, E<sub>v</sub> song song với E₀ trong từng vật liệu; (iv) khi đặt điện áp, dịch E<sub>F</sub> của một phía đi \(eV\) (dương thì xuống) và vẽ lại phần uốn cong.</p>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p><p>Với β-Ga₂O₃ (E_g khoảng 4,8 eV), \(n_i\) ở 300 K chỉ cỡ 10⁻²² cm⁻³, nên E<sub>F</sub> của Ga₂O₃ pha tạp Si 10¹⁶–10¹⁷ cm⁻³ nằm sát E<sub>c</sub>, còn vùng hóa trị gần như trống lỗ trống. Ái lực điện tử của Ga₂O₃ được báo cáo trong khoảng 3,5–4,0 eV tùy phép đo; đây là con số cần cho giản đồ tiếp xúc Schottky và dị chất ở các bài sau.</p></div>
+
+<h2 id="v-s3">3. Bài tập</h2>
+<ol>
+<li>Si ở 300 K, \(n_i=1{,}5\times10^{10}\) cm⁻³, \(N_c=2{,}8\times10^{19}\) cm⁻³. Tính \(E_F-E_{Fi}\) và \(E_c-E_F\) khi \(N_d=10^{16}\) cm⁻³.</li>
+<li>Tính \(E_{Fi}-E_F\) cho Si loại p với \(N_a=10^{17}\) cm⁻³.</li>
+<li>Trên một giản đồ, E<sub>c</sub> đi xuống từ trái sang phải trong một đoạn. Điện trường hướng nào? Điện tử ở đó trôi về phía nào?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> \(E_F-E_{Fi}=0{,}0259\ln(10^{16}/1{,}5\times10^{10})=0{,}347\) eV; \(E_c-E_F=0{,}0259\ln(2{,}8\times10^{19}/10^{16})=0{,}206\) eV.</p>
+<p><strong>2.</strong> \(0{,}0259\ln(10^{17}/1{,}5\times10^{10})=0{,}407\) eV.</p>
+<p><strong>3.</strong> Điện trường hướng về phía E<sub>c</sub> cao hơn, tức sang trái. Điện tử chịu lực ngược chiều điện trường nên trôi sang phải, "lăn xuống" theo E<sub>c</sub>.</p>
+</details>
+
+<h2 id="v-s4">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012), ISBN 978-0-07-352958-5, Ch. 4 (Mục 4.1, 4.3, 4.6), Ch. 6 (Mục 6.4), Mục 9.1.1 và 10.1.4.</li>
+<li>S. M. Sze, K. K. Ng, <em>Physics of Semiconductor Devices</em>, 3rd ed., Wiley (2007), Ch. 1.</li>
+<li>S. J. Pearton et al., "A review of Ga₂O₃ materials, processing, and devices," <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">The energy-band diagram is the common language of device physics: from it you can read where the carriers are, which way the field points and how high a barrier is. This lesson defines the energy levels you need and distils five rules for drawing the diagram of any structure in the following lessons.</p>
+
+<h2 id="e-s1">1. The energy levels</h2>
+<figure><svg viewBox="0 0 640 260" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><path d="M20,70 H200" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M20,200 H200" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M20,135.0 H200" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4;fill:none"/><path d="M20,98 H200" style="stroke:var(--s3);stroke-width:1.6;stroke-dasharray:8 3;fill:none"/><text x="110" y="250" class="nt" text-anchor="middle">n-type</text><text x="203" y="74" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">c</tspan></text><path d="M230,70 H410" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M230,200 H410" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M230,135.0 H410" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4;fill:none"/><path d="M230,135.0 H410" style="stroke:var(--s3);stroke-width:1.6;stroke-dasharray:8 3;fill:none"/><text x="320" y="250" class="nt" text-anchor="middle">intrinsic</text><text x="413" y="74" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">c</tspan></text><path d="M440,70 H620" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M440,200 H620" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M440,135.0 H620" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4;fill:none"/><path d="M440,172 H620" style="stroke:var(--s3);stroke-width:1.6;stroke-dasharray:8 3;fill:none"/><text x="530" y="250" class="nt" text-anchor="middle">p-type</text><text x="623" y="74" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">c</tspan></text><text x="20" y="114" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">F</tspan></text><text x="22" y="149.0" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">Fi</tspan></text><text x="203" y="204" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">v</tspan></text><path d="M20,22 H200" style="stroke:var(--muted);stroke-width:1;fill:none"/><text x="24" y="16" class="tk" text-anchor="start">vacuum level E₀</text><path d="M150,22 V70" style="stroke:var(--accent);stroke-width:1.1" marker-start="url(#me)" marker-end="url(#me)"/><text x="155" y="50.0" class="ns" text-anchor="start">eχ</text><path d="M185,22 V98" style="stroke:var(--accent);stroke-width:1.1" marker-start="url(#me)" marker-end="url(#me)"/><text x="150" y="64.0" class="ns" text-anchor="end">eΦ<tspan dy="3" style="font-size:8px">s</tspan></text><path d="M395,70 V200" style="stroke:var(--accent);stroke-width:1.1" marker-start="url(#me)" marker-end="url(#me)"/><text x="372" y="139.0" class="ns" text-anchor="end">E<tspan dy="3" style="font-size:8px">g</tspan></text></svg><figcaption>Figure 1. Energy-band diagrams of n-type, intrinsic and p-type semiconductors (redrawn). E<sub>c</sub>, E<sub>v</sub>: conduction- and valence-band edges; E<sub>Fi</sub>: intrinsic Fermi level; E<sub>F</sub>: Fermi level. The n-type panel also shows the vacuum level E₀, the electron affinity χ and the work function Φ<sub>s</sub>.</figcaption></figure>
+<ul>
+<li><strong>E<sub>c</sub> and E<sub>v</sub></strong>: the bottom of the conduction band and the top of the valence band; their separation is the bandgap \(E_g\).</li>
+<li><strong>E<sub>Fi</sub></strong>: the Fermi level of the intrinsic semiconductor, near midgap (Neamen, Sec. 4.1.4).</li>
+<li><strong>E<sub>F</sub></strong>: the Fermi level, which sets occupation probability; at equilibrium it gives the carrier concentrations (Neamen, Eqs. 4.11 and 4.19):</li>
+</ul>
+$$n_0=N_c\exp\left[\frac{-(E_c-E_F)}{kT}\right],\qquad p_0=N_v\exp\left[\frac{-(E_F-E_v)}{kT}\right]$$
+<p>or, relative to the intrinsic level (Eqs. 4.39–4.40):</p>
+$$n_0=n_i\exp\left(\frac{E_F-E_{Fi}}{kT}\right),\qquad p_0=n_i\exp\left(\frac{E_{Fi}-E_F}{kT}\right)$$
+<p>n-type: \(E_F\) lies above \(E_{Fi}\), \(E_F-E_{Fi}=kT\ln(N_d/n_i)\) (Eq. 4.65). p-type: \(E_F\) lies below \(E_{Fi}\) by \(kT\ln(N_a/n_i)\).</p>
+<ul>
+<li><strong>Vacuum level E₀</strong>: the energy of an electron just outside the material, at rest. The <strong>electron affinity</strong> \(e\chi=E_0-E_c\) is a material property independent of doping. The <strong>work function</strong> \(e\Phi=E_0-E_F\) does depend on doping (Neamen, Secs. 9.1.1 and 10.1.4).</li>
+</ul>
+
+<h2 id="e-s2">2. Five rules for drawing diagrams</h2>
+<figure><svg viewBox="0 0 640 250" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><path d="M40.0,60.0 L220.0,60.0 L223.3,60.0 L226.7,60.2 L230.0,60.4 L233.3,60.7 L236.7,61.1 L240.0,61.6 L243.3,62.2 L246.7,62.8 L250.0,63.6 L253.3,64.4 L256.7,65.4 L260.0,66.4 L263.3,67.5 L266.7,68.7 L270.0,70.0 L273.3,71.4 L276.7,72.8 L280.0,74.4 L283.3,76.0 L286.7,77.8 L290.0,79.6 L293.3,81.5 L296.7,83.5 L300.0,85.6 L303.3,87.8 L306.7,90.0 L310.0,92.4 L313.3,94.8 L316.7,97.4 L320.0,100.0 L323.3,102.6 L326.7,105.2 L330.0,107.6 L333.3,110.0 L336.7,112.2 L340.0,114.4 L343.3,116.5 L346.7,118.5 L350.0,120.4 L353.3,122.2 L356.7,124.0 L360.0,125.6 L363.3,127.2 L366.7,128.6 L370.0,130.0 L373.3,131.3 L376.7,132.5 L380.0,133.6 L383.3,134.6 L386.7,135.6 L390.0,136.4 L393.3,137.2 L396.7,137.8 L400.0,138.4 L403.3,138.9 L406.7,139.3 L410.0,139.6 L413.3,139.8 L416.7,140.0 L420.0,140.0 L600.0,140.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M40.0,170.0 L220.0,170.0 L223.3,170.0 L226.7,170.2 L230.0,170.4 L233.3,170.7 L236.7,171.1 L240.0,171.6 L243.3,172.2 L246.7,172.8 L250.0,173.6 L253.3,174.4 L256.7,175.4 L260.0,176.4 L263.3,177.5 L266.7,178.7 L270.0,180.0 L273.3,181.4 L276.7,182.8 L280.0,184.4 L283.3,186.0 L286.7,187.8 L290.0,189.6 L293.3,191.5 L296.7,193.5 L300.0,195.6 L303.3,197.8 L306.7,200.0 L310.0,202.4 L313.3,204.8 L316.7,207.4 L320.0,210.0 L323.3,212.6 L326.7,215.2 L330.0,217.6 L333.3,220.0 L336.7,222.2 L340.0,224.4 L343.3,226.5 L346.7,228.5 L350.0,230.4 L353.3,232.2 L356.7,234.0 L360.0,235.6 L363.3,237.2 L366.7,238.6 L370.0,240.0 L373.3,241.3 L376.7,242.5 L380.0,243.6 L383.3,244.6 L386.7,245.6 L390.0,246.4 L393.3,247.2 L396.7,247.8 L400.0,248.4 L403.3,248.9 L406.7,249.3 L410.0,249.6 L413.3,249.8 L416.7,250.0 L420.0,250.0 L600.0,250.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M40.0,115.0 L220.0,115.0 L223.3,115.0 L226.7,115.2 L230.0,115.4 L233.3,115.7 L236.7,116.1 L240.0,116.6 L243.3,117.2 L246.7,117.8 L250.0,118.6 L253.3,119.4 L256.7,120.4 L260.0,121.4 L263.3,122.5 L266.7,123.7 L270.0,125.0 L273.3,126.4 L276.7,127.8 L280.0,129.4 L283.3,131.0 L286.7,132.8 L290.0,134.6 L293.3,136.5 L296.7,138.5 L300.0,140.6 L303.3,142.8 L306.7,145.0 L310.0,147.4 L313.3,149.8 L316.7,152.4 L320.0,155.0 L323.3,157.6 L326.7,160.2 L330.0,162.6 L333.3,165.0 L336.7,167.2 L340.0,169.4 L343.3,171.5 L346.7,173.5 L350.0,175.4 L353.3,177.2 L356.7,179.0 L360.0,180.6 L363.3,182.2 L366.7,183.6 L370.0,185.0 L373.3,186.3 L376.7,187.5 L380.0,188.6 L383.3,189.6 L386.7,190.6 L390.0,191.4 L393.3,192.2 L396.7,192.8 L400.0,193.4 L403.3,193.9 L406.7,194.3 L410.0,194.6 L413.3,194.8 L416.7,195.0 L420.0,195.0 L600.0,195.0" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4;fill:none"/><path d="M40,162 H600" style="stroke:var(--s3);stroke-width:1.6;stroke-dasharray:8 3;fill:none"/><text x="604" y="144" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">c</tspan></text><text x="604" y="166" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">F</tspan></text><text x="604" y="199" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">Fi</tspan></text><text x="36" y="64" class="tk" text-anchor="end">E<tspan dy="3" style="font-size:8px">c</tspan></text><text x="36" y="174" class="tk" text-anchor="end">E<tspan dy="3" style="font-size:8px">v</tspan></text><circle cx="285" cy="88" r="5" style="fill:var(--s1)"/><path d="M292,92 L330,122" style="stroke:var(--s1);stroke-width:1.2" marker-end="url(#me)"/><text x="300" y="80" class="ns" text-anchor="start">electrons "roll down"</text><circle cx="355" cy="236" r="5" style="fill:var(--paper);stroke:var(--s3);stroke-width:1.6"/><path d="M348,232 L300,198" style="stroke:var(--s3);stroke-width:1.2" marker-end="url(#me)"/><text x="368" y="240" class="ns" text-anchor="start">holes "float up"</text><path d="M380,30 H260" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#me)"/><text x="390" y="34" class="ns" text-anchor="start">field E points uphill in E<tspan dy="3" style="font-size:8px">c</tspan><tspan dy="-3"> </tspan></text><text x="60" y="156" class="tk" text-anchor="start">flat E<tspan dy="3" style="font-size:8px">F</tspan><tspan dy="-3"> </tspan>: thermal equilibrium</text></svg><figcaption>Figure 2. Band bending in a region with an electric field (redrawn). E<sub>F</sub> is flat because the system is in equilibrium; the field points uphill in E<sub>c</sub>; electrons "roll down", holes "float up".</figcaption></figure>
+<ol>
+<li><strong>At thermal equilibrium, E<sub>F</sub> is flat</strong> through the whole system (no current means no gradient in E<sub>F</sub>). This is the most important rule (Neamen, Secs. 4.6.3 and 7.2.1).</li>
+<li><strong>The vacuum level is continuous</strong>; within a uniform material E<sub>c</sub>, E<sub>v</sub> and E<sub>Fi</sub> run parallel to E₀ because χ and E_g are material constants.</li>
+<li><strong>Electron potential energy is \(-e\phi\)</strong>: where the potential \(\phi\) is high, the bands are pulled down. So a positive voltage on one side lowers the bands on that side.</li>
+<li><strong>The slope of the bands is the electric field</strong>: \(\mathrm{E}=\frac{1}{e}\frac{dE_c}{dx}\). Flat bands mean a neutral region (no field); curved bands mean a space-charge region. The curvature (second derivative) is proportional to charge density through Poisson's equation.</li>
+<li><strong>Under bias, E<sub>F</sub> splits into two quasi-Fermi levels</strong>, \(E_{Fn}\) for electrons and \(E_{Fp}\) for holes (Neamen, Sec. 6.4). In neutral regions far from a junction they coincide with that region's Fermi level, and the separation between the two contacts equals \(eV\) of the applied voltage.</li>
+</ol>
+<p>A general procedure for any structure: (i) draw each material separately with a common vacuum level; (ii) bring them into contact and shift them vertically until E<sub>F</sub> lines up; (iii) join E₀ continuously and draw E<sub>c</sub> and E<sub>v</sub> parallel to E₀ within each material; (iv) when a voltage is applied, shift one side's E<sub>F</sub> by \(eV\) (positive moves it down) and redraw the bent region.</p>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p><p>For β-Ga₂O₃ (E_g about 4.8 eV), \(n_i\) at 300 K is only around 10⁻²² cm⁻³, so in Ga₂O₃ Si-doped to 10¹⁶–10¹⁷ cm⁻³ the Fermi level sits close to E<sub>c</sub> and the valence band is practically empty of holes. Reported electron affinities for Ga₂O₃ range from about 3.5 to 4.0 eV depending on the measurement; this is the number you need for Schottky and heterojunction diagrams in later lessons.</p></div>
+
+<h2 id="e-s3">3. Exercises</h2>
+<ol>
+<li>Si at 300 K, \(n_i=1.5\times10^{10}\) cm⁻³, \(N_c=2.8\times10^{19}\) cm⁻³. Compute \(E_F-E_{Fi}\) and \(E_c-E_F\) for \(N_d=10^{16}\) cm⁻³.</li>
+<li>Compute \(E_{Fi}-E_F\) for p-type Si with \(N_a=10^{17}\) cm⁻³.</li>
+<li>On a diagram, E<sub>c</sub> slopes downward from left to right over some region. Which way does the field point? Which way do electrons there drift?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> \(E_F-E_{Fi}=0.0259\ln(10^{16}/1.5\times10^{10})=0.347\) eV; \(E_c-E_F=0.0259\ln(2.8\times10^{19}/10^{16})=0.206\) eV.</p>
+<p><strong>2.</strong> \(0.0259\ln(10^{17}/1.5\times10^{10})=0.407\) eV.</p>
+<p><strong>3.</strong> The field points toward higher E<sub>c</sub>, i.e. to the left. Electrons feel a force opposite to the field and drift to the right, "rolling down" E<sub>c</sub>.</p>
+</details>
+
+<h2 id="e-s4">References</h2>
+<ol class="refs">
+<li>D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012), ISBN 978-0-07-352958-5, Ch. 4 (Secs. 4.1, 4.3, 4.6), Ch. 6 (Sec. 6.4), Secs. 9.1.1 and 10.1.4.</li>
+<li>S. M. Sze, K. K. Ng, <em>Physics of Semiconductor Devices</em>, 3rd ed., Wiley (2007), Ch. 1.</li>
+<li>S. J. Pearton et al., "A review of Ga₂O₃ materials, processing, and devices," <em>Applied Physics Reviews</em> 5, 011301 (2018).</li>
+</ol>
+</div>
+<nav class="pager"><a href="device-basics.html">← <span class="l-vi">Mục lục chủ đề</span><span class="l-en">Topic contents</span></a><a class="n" href="nm-pn-bands.html"><span class="l-vi">Tiếp giáp pn: tĩnh điện và giản đồ năng lượng</span><span class="l-en">The pn junction: electrostatics and band diagrams</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên sách D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012). Số hiệu mục, phương trình và hình được ghi theo sách. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt; hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012). Section, equation and figure numbers follow the book. Written by Thi-Thanh-Huong Vo; figures were redrawn for this site.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

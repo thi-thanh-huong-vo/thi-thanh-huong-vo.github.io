@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Nền tảng diode và transistor" data-title-en="Diode and transistor fundamentals">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diode and transistor fundamentals · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="Band diagrams under every bias, pn and Schottky diodes, the MOS capacitor, the MOSFET (ID–VDS, ID–VGS) and the BJT: 9 lessons following Neamen.">
+<meta property="og:title" content="Diode and transistor fundamentals">
+<meta property="og:description" content="Band diagrams under every bias, pn and Schottky diodes, the MOS capacitor, the MOSFET (ID–VDS, ID–VGS) and the BJT: 9 lessons following Neamen.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  .book{display:flex;gap:1rem;align-items:flex-start;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem;margin:1.5rem 0;text-align:left}.book b{font-family:"Source Serif 4",Georgia,serif}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="semiconductors.html"><span class="l-vi">Chào mừng đến với thế giới bán dẫn</span><span class="l-en">Welcome to Semiconductors</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Chủ đề 4</span><span class="l-en">Topic 4</span></p>
+  <h1><span class="l-vi">Nền tảng diode và transistor</span><span class="l-en">Diode and transistor fundamentals</span></h1>
+  <p class="sub"><span class="l-vi">Giản đồ năng lượng ở mọi điều kiện phân cực, diode pn và Schottky, tụ MOS, MOSFET (I<sub>D</sub>–V<sub>DS</sub>, I<sub>D</sub>–V<sub>GS</sub>) và BJT: 9 bài theo sách Neamen.</span><span class="l-en">Band diagrams under every bias, pn and Schottky diodes, the MOS capacitor, the MOSFET (I<sub>D</sub>–V<sub>DS</sub>, I<sub>D</sub>–V<sub>GS</sub>) and the BJT: 9 lessons following Neamen.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Chủ đề này trình bày nền tảng của hai linh kiện quan trọng nhất, diode và transistor, theo cấu trúc của sách giáo khoa Neamen. Trọng tâm là cách vẽ giản đồ năng lượng ở từng điều kiện phân cực, vì đó là công cụ để hiểu mọi linh kiện khác, và cách đọc đặc tuyến I<sub>D</sub>–V<sub>DS</sub>, I<sub>D</sub>–V<sub>GS</sub> của MOSFET qua hình minh họa.</p>
+<div class="book"><div><b>Sách gốc</b><br>D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012), ISBN 978-0-07-352958-5. Các bài dùng Chương 4–12 của sách; số hiệu mục, phương trình (Pt.) và hình được ghi theo sách để người đọc tra cứu. Hình minh họa được vẽ lại, không sao chép từ sách.</div></div>
+<h2>Phần 1. Giản đồ năng lượng và diode</h2>
+<ol class="toc">
+  <li><a href="nm-band-rules.html">Giản đồ năng lượng: khái niệm và quy tắc vẽ</a><span>E<sub>c</sub>, E<sub>v</sub>, E<sub>F</sub>, E<sub>Fi</sub>, mức chân không, ái lực điện tử, công thoát và năm quy tắc để tự vẽ giản đồ.</span></li>
+  <li><a href="nm-pn-bands.html">Tiếp giáp pn: tĩnh điện và giản đồ năng lượng</a><span>Bốn trạng thái: trước tiếp xúc, cân bằng, thuận, ngược; thế tiếp xúc, vùng nghèo và điện trường.</span></li>
+  <li><a href="nm-pn-diode.html">Diode pn: đặc tuyến dòng–áp</a><span>Định luật tiếp giáp, phương trình diode lý tưởng, dòng sinh–tái hợp, mức tiêm cao và đánh thủng.</span></li>
+  <li><a href="nm-ms-junction.html">Tiếp xúc kim loại–bán dẫn: Schottky và ohmic</a><span>Giản đồ Schottky ở bốn trạng thái, phát xạ nhiệt điện tử, hạ rào, ghim mức Fermi và tiếp xúc ohmic.</span></li>
+</ol>
+<h2>Phần 2. Transistor</h2>
+<ol class="toc">
+  <li><a href="nm-mos-cap.html">Tụ MOS: giản đồ năng lượng theo điện áp cổng</a><span>Dải phẳng, tích tụ, nghèo, đảo; hiệu công thoát, điện áp dải phẳng, điện áp ngưỡng và C–V.</span></li>
+  <li><a href="nm-mosfet-basics.html">MOSFET: cấu trúc và nguyên lý</a><span>Các loại MOSFET, giản đồ năng lượng dọc kênh từ nguồn tới máng, độ dẫn kênh và hiệu ứng thân.</span></li>
+  <li><a href="nm-mosfet-idvd.html">MOSFET: đặc tuyến I<sub>D</sub>–V<sub>DS</sub></a><span>Hình dạng kênh khi V<sub>DS</sub> tăng, thắt kênh, dẫn xuất phương trình dòng, điều biến chiều dài kênh, bão hòa vận tốc.</span></li>
+  <li><a href="nm-mosfet-idvg.html">MOSFET: đặc tuyến I<sub>D</sub>–V<sub>GS</sub></a><span>Ba vùng trên thang tuyến tính và log, độ dốc dưới ngưỡng, trích V<sub>T</sub> (LE, căn, CC), độ hỗ dẫn và độ linh động.</span></li>
+  <li><a href="nm-bjt.html">Transistor lưỡng cực (BJT)</a><span>Bốn chế độ, giản đồ năng lượng npn, phân bố hạt tải thiểu số, hệ số khuếch đại và hiệu ứng Early.</span></li>
+</ol>
+<div class="box"><p class="t">Nên học theo thứ tự nào</p><p>Bài 1 là nền cho mọi bài sau. Muốn hiểu MOSFET nhanh, có thể đi 1 → 5 → 6 → 7 → 8; muốn hiểu diode Schottky Ga₂O₃, đi 1 → 2 → 4. Liên quan: chủ đề <a href="devices.html">Linh kiện bán dẫn</a> và các bài <a href="tcad.html">thực hành TCAD</a> mô phỏng chính các linh kiện này.</p></div>
+</div>
+<div class="l-en">
+<p class="lead">This topic presents the fundamentals of the two most important devices, the diode and the transistor, following the structure of Neamen&#39;s textbook. The focus is on drawing energy-band diagrams under every bias condition, the tool for understanding every other device, and on reading the MOSFET I<sub>D</sub>–V<sub>DS</sub> and I<sub>D</sub>–V<sub>GS</sub> characteristics through illustrations.</p>
+<div class="book"><div><b>Textbook</b><br>D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012), ISBN 978-0-07-352958-5. The lessons draw on Chapters 4–12; section, equation (Eq.) and figure numbers follow the book so readers can look them up. Figures are redrawn, not copied from the book.</div></div>
+<h2>Part 1. Band diagrams and diodes</h2>
+<ol class="toc">
+  <li><a href="nm-band-rules.html">Energy-band diagrams: concepts and drawing rules</a><span>E<sub>c</sub>, E<sub>v</sub>, E<sub>F</sub>, E<sub>Fi</sub>, vacuum level, electron affinity, work function and five rules for drawing diagrams.</span></li>
+  <li><a href="nm-pn-bands.html">The pn junction: electrostatics and band diagrams</a><span>Four states: before contact, equilibrium, forward, reverse; built-in potential, depletion width and field.</span></li>
+  <li><a href="nm-pn-diode.html">The pn diode: current–voltage characteristics</a><span>Law of the junction, the ideal diode equation, generation–recombination, high injection and breakdown.</span></li>
+  <li><a href="nm-ms-junction.html">Metal–semiconductor contacts: Schottky and ohmic</a><span>Schottky diagrams in four states, thermionic emission, barrier lowering, Fermi-level pinning and ohmic contacts.</span></li>
+</ol>
+<h2>Part 2. Transistors</h2>
+<ol class="toc">
+  <li><a href="nm-mos-cap.html">The MOS capacitor: band diagrams versus gate voltage</a><span>Flat band, accumulation, depletion, inversion; work-function difference, flat-band and threshold voltages, C–V.</span></li>
+  <li><a href="nm-mosfet-basics.html">The MOSFET: structure and operating principle</a><span>MOSFET types, the band diagram along the channel from source to drain, channel conductance and body effect.</span></li>
+  <li><a href="nm-mosfet-idvd.html">The MOSFET: I<sub>D</sub>–V<sub>DS</sub> characteristics</a><span>Channel shape as V<sub>DS</sub> rises, pinch-off, deriving the current equation, channel-length modulation, velocity saturation.</span></li>
+  <li><a href="nm-mosfet-idvg.html">The MOSFET: I<sub>D</sub>–V<sub>GS</sub> characteristics</a><span>Three regions on linear and log scales, subthreshold swing, V<sub>T</sub> extraction (LE, square root, CC), transconductance and mobility.</span></li>
+  <li><a href="nm-bjt.html">The bipolar junction transistor (BJT)</a><span>Four modes, npn band diagrams, minority-carrier distributions, current gain and the Early effect.</span></li>
+</ol>
+<div class="box"><p class="t">Suggested order</p><p>Lesson 1 underpins all the others. For the MOSFET, go 1 → 5 → 6 → 7 → 8; for Ga₂O₃ Schottky diodes, go 1 → 2 → 4. Related: the <a href="devices.html">Semiconductor Devices</a> topic and the <a href="tcad.html">TCAD labs</a>, which simulate these same devices.</p></div>
+</div>
+<footer><p><span class="l-vi">Biên soạn dựa trên sách D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012). Số hiệu mục, phương trình và hình được ghi theo sách. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt; hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012). Section, equation and figure numbers follow the book. Written by Thi-Thanh-Huong Vo; figures were redrawn for this site.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

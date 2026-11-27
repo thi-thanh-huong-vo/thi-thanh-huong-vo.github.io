@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="MOSFET: cấu trúc và nguyên lý" data-title-en="The MOSFET: structure and operating principle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The MOSFET: structure and operating principle · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="MOSFET types, the band diagram along the channel from source to drain, channel conductance and body effect.">
+<meta property="og:title" content="The MOSFET: structure and operating principle">
+<meta property="og:description" content="MOSFET types, the band diagram along the channel from source to drain, channel conductance and body effect.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  .book{display:flex;gap:1rem;align-items:flex-start;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem;margin:1.5rem 0;text-align:left}.book b{font-family:"Source Serif 4",Georgia,serif}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="device-basics.html"><span class="l-vi">Nền tảng diode và transistor</span><span class="l-en">Diode and transistor fundamentals</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 2 · Bài 2</span><span class="l-en">Part 2 · Lesson 2</span></p>
+  <h1><span class="l-vi">MOSFET: cấu trúc và nguyên lý</span><span class="l-en">The MOSFET: structure and operating principle</span></h1>
+  <p class="sub"><span class="l-vi">Các loại MOSFET, giản đồ năng lượng dọc kênh từ nguồn tới máng, độ dẫn kênh và hiệu ứng thân.</span><span class="l-en">MOSFET types, the band diagram along the channel from source to drain, channel conductance and body effect.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">MOSFET là tụ MOS có thêm hai vùng nguồn và máng. Bài này giới thiệu cấu trúc, các loại MOSFET, và quan trọng nhất là giản đồ năng lượng dọc theo kênh từ nguồn tới máng, giúp hiểu vì sao điện áp cổng bật và tắt được dòng (Neamen, Mục 10.3 và 11.1.1).</p>
+
+<h2 id="v-s1">1. Cấu trúc và các loại</h2>
+<p>MOSFET kênh n tăng cường gồm đế p, hai vùng n⁺ làm nguồn (S) và máng (D), và cổng (G) đặt trên lớp oxide phủ vùng giữa. Chiều dài kênh \(L\) là khoảng cách nguồn–máng, chiều rộng \(W\) vuông góc với dòng. Neamen phân loại (Mục 10.3.1, Hình 10.34–10.36):</p>
+<ul>
+<li><strong>Tăng cường (enhancement, thường tắt)</strong>: ở \(V_{GS}=0\) không có kênh; cần \(V_{GS} \gt V_T\) để tạo lớp đảo. Với kênh n, \(V_T \gt 0\).</li>
+<li><strong>Nghèo (depletion, thường mở)</strong>: kênh n đã có sẵn ở \(V_{GS}=0\) (do cấy hoặc do lớp kênh pha tạp); cần điện áp cổng âm để làm nghèo và tắt kênh. \(V_T \lt 0\).</li>
+<li>Kênh p là đối xứng: đế n, nguồn và máng p⁺, các điện áp và dòng đổi dấu.</li>
+</ul>
+
+<h2 id="v-s2">2. Giản đồ năng lượng dọc theo kênh</h2>
+<figure><svg viewBox="0 0 640 300" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><path d="M30.0,200.0 L150.0,200.0 L151.5,199.3 L153.0,197.1 L154.5,193.5 L156.0,188.5 L157.5,182.4 L159.0,175.3 L160.5,167.2 L162.0,158.5 L163.5,149.4 L165.0,140.0 L166.5,130.6 L168.0,121.5 L169.5,112.8 L171.0,104.7 L172.5,97.6 L174.0,91.5 L175.5,86.5 L177.0,82.9 L178.5,80.7 L180.0,80.0 L180.0,80.0 L193.0,80.0 L206.0,80.0 L219.0,80.0 L232.0,80.0 L245.0,80.0 L258.0,80.0 L271.0,80.0 L284.0,80.0 L297.0,80.0 L310.0,80.0 L323.0,80.0 L336.0,80.0 L349.0,80.0 L362.0,80.0 L375.0,80.0 L388.0,80.0 L401.0,80.0 L414.0,80.0 L427.0,80.0 L440.0,80.0 L440.0,80.0 L441.5,80.7 L443.0,82.9 L444.5,86.5 L446.0,91.5 L447.5,97.6 L449.0,104.7 L450.5,112.8 L452.0,121.5 L453.5,130.6 L455.0,140.0 L456.5,149.4 L458.0,158.5 L459.5,167.2 L461.0,175.3 L462.5,182.4 L464.0,188.5 L465.5,193.5 L467.0,197.1 L468.5,199.3 L470.0,200.0 L610.0,200.0" style="stroke:var(--muted);stroke-width:2;fill:none"/><path d="M30.0,200.0 L150.0,200.0 L151.5,199.8 L153.0,199.3 L154.5,198.4 L156.0,197.1 L157.5,195.6 L159.0,193.8 L160.5,191.8 L162.0,189.6 L163.5,187.3 L165.0,185.0 L166.5,182.7 L168.0,180.4 L169.5,178.2 L171.0,176.2 L172.5,174.4 L174.0,172.9 L175.5,171.6 L177.0,170.7 L178.5,170.2 L180.0,170.0 L180.0,170.0 L193.0,170.0 L206.0,170.0 L219.0,170.0 L232.0,170.0 L245.0,170.0 L258.0,170.0 L271.0,170.0 L284.0,170.0 L297.0,170.0 L310.0,170.0 L323.0,170.0 L336.0,170.0 L349.0,170.0 L362.0,170.0 L375.0,170.0 L388.0,170.0 L401.0,170.0 L414.0,170.0 L427.0,170.0 L440.0,170.0 L440.0,170.0 L441.5,170.2 L443.0,170.7 L444.5,171.6 L446.0,172.9 L447.5,174.4 L449.0,176.2 L450.5,178.2 L452.0,180.4 L453.5,182.7 L455.0,185.0 L456.5,187.3 L458.0,189.6 L459.5,191.8 L461.0,193.8 L462.5,195.6 L464.0,197.1 L465.5,198.4 L467.0,199.3 L468.5,199.8 L470.0,200.0 L610.0,200.0" style="stroke:var(--s2);stroke-width:2;stroke-dasharray:7 4;fill:none"/><path d="M30.0,200.0 L150.0,200.0 L151.5,199.8 L153.0,199.4 L154.5,198.6 L156.0,197.6 L157.5,196.3 L159.0,194.8 L160.5,193.2 L162.0,191.4 L163.5,189.5 L165.0,187.5 L166.5,185.5 L168.0,183.6 L169.5,181.8 L171.0,180.2 L172.5,178.7 L174.0,177.4 L175.5,176.4 L177.0,175.6 L178.5,175.2 L180.0,175.0 L180.0,175.0 L193.0,175.0 L206.0,175.0 L219.0,175.0 L232.0,175.1 L245.0,175.2 L258.0,175.3 L271.0,175.5 L284.0,175.7 L297.0,176.0 L310.0,176.3 L323.0,176.7 L336.0,177.3 L349.0,177.9 L362.0,178.6 L375.0,179.4 L388.0,180.4 L401.0,181.4 L414.0,182.7 L427.0,184.0 L440.0,185.5 L440.0,185.5 L441.5,186.0 L443.0,187.6 L444.5,190.1 L446.0,193.6 L447.5,197.9 L449.0,202.9 L450.5,208.6 L452.0,214.7 L453.5,221.1 L455.0,227.8 L456.5,234.4 L458.0,240.8 L459.5,246.9 L461.0,252.6 L462.5,257.6 L464.0,261.9 L465.5,265.4 L467.0,267.9 L468.5,269.5 L470.0,270.0 L610.0,270.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><text x="90" y="226" class="ns" text-anchor="middle">nguồn n⁺</text><text x="310" y="232" class="ns" text-anchor="middle">kênh (thân p)</text><text x="540" y="290" class="ns" text-anchor="middle">máng n⁺</text><text x="200" y="72" class="tk" text-anchor="start">V<tspan dy="3" style="font-size:8px">GS</tspan><tspan dy="-3"> </tspan> = 0: rào cao, không dòng</text><text x="200" y="160" class="tk" text-anchor="start">V<tspan dy="3" style="font-size:8px">GS</tspan><tspan dy="-3"> </tspan> > V<tspan dy="3" style="font-size:8px">T</tspan><tspan dy="-3"> </tspan>, V<tspan dy="3" style="font-size:8px">DS</tspan><tspan dy="-3"> </tspan> = 0: rào hạ thấp</text><text x="200" y="252" class="tk" text-anchor="start">liền: V<tspan dy="3" style="font-size:8px">GS</tspan><tspan dy="-3"> </tspan> > V<tspan dy="3" style="font-size:8px">T</tspan><tspan dy="-3"> </tspan>, V<tspan dy="3" style="font-size:8px">DS</tspan><tspan dy="-3"> </tspan> > 0:</text><text x="200" y="267" class="tk" text-anchor="start">electron trôi về máng</text><circle cx="120" cy="194" r="4" style="fill:var(--s1)"/><circle cx="100" cy="194" r="4" style="fill:var(--s1)"/><circle cx="300" cy="170" r="4" style="fill:var(--s1)"/><path d="M308,170 H360" style="stroke:var(--s1)" marker-end="url(#mv)"/><path d="M585,200 V270" style="stroke:var(--accent);stroke-width:1.1" marker-start="url(#mv)" marker-end="url(#mv)"/><text x="579" y="239.0" class="ns" text-anchor="end">eV<tspan dy="3" style="font-size:8px">DS</tspan></text><text x="20" y="190" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">c</tspan></text></svg><figcaption>Hình 1. Đáy vùng dẫn E<sub>c</sub> dọc theo bề mặt, từ nguồn qua kênh tới máng của MOSFET kênh n (vẽ lại theo ý tưởng Hình 11.3 trong Neamen). Điện áp cổng điều khiển độ cao của rào giữa nguồn và kênh; điện áp máng kéo vùng phía máng xuống.</figcaption></figure>
+<p>Đây là cách nhìn mạnh nhất để hiểu MOSFET:</p>
+<ul>
+<li><strong>\(V_{GS}=0\)</strong>: vùng kênh loại p có E<sub>c</sub> cao hơn hẳn nguồn n⁺, tạo một rào như của tiếp giáp n⁺p. Điện tử trong nguồn không vượt qua được: transistor tắt, chỉ còn dòng rò.</li>
+<li><strong>\(V_{GS}\) tăng</strong>: cổng kéo vùng ở bề mặt kênh xuống (như tụ MOS chuyển từ nghèo sang đảo), rào nguồn–kênh thấp dần. Khi \(V_{GS} \lt V_T\), số điện tử vượt rào tăng theo hàm mũ của độ hạ rào: đây là dòng dưới ngưỡng (Neamen, Mục 11.1.1).</li>
+<li><strong>\(V_{GS} \gt V_T\)</strong>: rào gần như biến mất, bề mặt kênh có lớp đảo điện tử nối liền nguồn và máng.</li>
+<li><strong>Thêm \(V_{DS} \gt 0\)</strong>: E<sub>F</sub> phía máng hạ xuống \(eV_{DS}\), vùng phía máng bị kéo xuống, tạo độ dốc dọc kênh: điện tử trôi từ nguồn về máng. Đó là dòng \(I_D\).</li>
+</ul>
+<p>Hình ảnh này cũng giải thích các hiệu ứng kênh ngắn: khi \(L\) rất nhỏ, chính \(V_{DS}\) cũng kéo được rào nguồn–kênh xuống (DIBL), làm \(V_T\) giảm theo \(V_{DS}\) (Neamen, Mục 11.3.1).</p>
+
+<h2 id="v-s3">3. Kênh như một điện trở điều khiển bằng điện áp</h2>
+<p>Ở \(V_{DS}\) nhỏ, lớp đảo là một điện trở. Mật độ điện tích đảo trên đơn vị diện tích xấp xỉ \(|Q'_n|=C_{ox}(V_{GS}-V_T)\), nên độ dẫn kênh (Neamen, Pt. 10.42):</p>
+$$g_d=\frac{W}{L}\mu_n|Q'_n|=\frac{W}{L}\mu_nC_{ox}(V_{GS}-V_T)$$
+<p>Tăng \(V_{GS}\) thêm 1 V thì điện tích kênh tăng \(C_{ox}\times1\) V: cổng đóng vai một bản tụ, kênh là bản kia. Đó là lý do oxide càng mỏng (C<sub>ox</sub> càng lớn) thì transistor càng mạnh. Bài sau dùng ý này để rút ra đặc tuyến \(I_D\)–\(V_{DS}\) đầy đủ.</p>
+
+<h2 id="v-s4">4. Hiệu ứng thân (body effect)</h2>
+<p>Khi nguồn được phân cực dương so với đế (\(V_{SB} \gt 0\)), vùng nghèo dưới kênh rộng thêm, điện tích nghèo tăng, nên cần \(V_{GS}\) lớn hơn để đảo (Neamen, Pt. 10.83):</p>
+$$\Delta V_T=\gamma\left[\sqrt{2\phi_{fp}+V_{SB}}-\sqrt{2\phi_{fp}}\right],\qquad \gamma=\frac{\sqrt{2e\epsilon_sN_a}}{C_{ox}}$$
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p><p>Vì không có Ga₂O₃ loại p để làm thân và không đảo được bề mặt, phần lớn MOSFET Ga₂O₃ là transistor <strong>nghèo</strong> (thường mở): kênh là lớp n-Ga₂O₃ pha tạp Si nằm trên đế bán cách điện, và cổng làm nghèo kênh để tắt (\(V_T \lt 0\)). Giản đồ dọc kênh vì thế khác Hình 1: ở \(V_{GS}=0\) đã không có rào; điện áp cổng âm tạo rào bằng cách làm nghèo toàn bộ bề dày kênh. Làm transistor thường tắt trên Ga₂O₃ đòi hỏi các cấu trúc khác (kênh rất mỏng, vây FinFET, hoặc cổng có tiếp giáp p-NiO).</p></div>
+
+<h2 id="v-s5">5. Bài tập</h2>
+<ol>
+<li>Vẽ phác E<sub>c</sub> dọc kênh của MOSFET kênh n ở \(V_{GS}=V_T/2\), \(V_{DS}=1\) V. Dòng chủ yếu là dòng gì?</li>
+<li>Với \(N_a=10^{17}\) cm⁻³, \(t_{ox}=10\) nm, tính \(\gamma\) và \(\Delta V_T\) khi \(V_{SB}=2\) V (\(\phi_{fp}=0{,}407\) V).</li>
+<li>Vì sao một MOSFET Ga₂O₃ pha tạp kênh 10¹⁷ cm⁻³ dày 200 nm thường có \(V_T\) âm?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> Rào nguồn–kênh còn cao (chưa đảo), phía máng bị kéo xuống \(eV_{DS}\). Dòng là dòng khuếch tán của điện tử vượt rào, tức dòng dưới ngưỡng, tăng theo hàm mũ của \(V_{GS}\).</p>
+<p><strong>2.</strong> $$\gamma=\frac{\sqrt{2\times1{,}6\times10^{-19}\times1{,}035\times10^{-12}\times10^{17}}}{3{,}45\times10^{-7}}\approx0{,}53\ \text{V}^{1/2}$$ \(\Delta V_T=0{,}53(\sqrt{2{,}814}-\sqrt{0{,}814})\approx0{,}41\) V.</p>
+<p><strong>3.</strong> Ở \(V_{GS}=0\), kênh n đã có điện tử dẫn, không cần tạo lớp đảo. Để tắt phải làm nghèo cả 200 nm kênh, cần điện áp cổng âm lớn (cỡ vài đến hàng chục vôn tùy \(C_{ox}\)); \(V_T\) là điện áp làm nghèo hết kênh.</p>
+</details>
+
+<h2 id="v-s6">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012), ISBN 978-0-07-352958-5, Mục 10.3 (Pt. 10.41–10.42, 10.78–10.83, Hình 10.34–10.37), Mục 11.1.1 (Hình 11.3) và 11.3.1.</li>
+<li>M. Higashiwaki et al., <em>Applied Physics Letters</em> 100, 013504 (2012).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">A MOSFET is a MOS capacitor with source and drain regions added. This lesson introduces the structure, the MOSFET types and, most importantly, the band diagram along the channel from source to drain, which shows why the gate voltage switches the current on and off (Neamen, Secs. 10.3 and 11.1.1).</p>
+
+<h2 id="e-s1">1. Structure and types</h2>
+<p>An n-channel enhancement MOSFET has a p-type substrate, two n⁺ regions as source (S) and drain (D), and a gate (G) on an oxide covering the region between them. The channel length \(L\) is the source–drain spacing; the width \(W\) is perpendicular to the current. Neamen classifies them (Sec. 10.3.1, Figs. 10.34–10.36):</p>
+<ul>
+<li><strong>Enhancement (normally off)</strong>: no channel at \(V_{GS}=0\); \(V_{GS} \gt V_T\) is needed to form an inversion layer. For n-channel, \(V_T \gt 0\).</li>
+<li><strong>Depletion (normally on)</strong>: an n channel already exists at \(V_{GS}=0\) (by implantation or a doped channel layer); a negative gate voltage depletes and turns it off. \(V_T \lt 0\).</li>
+<li>p-channel devices are mirrored: n substrate, p⁺ source and drain, voltages and currents reversed.</li>
+</ul>
+
+<h2 id="e-s2">2. The band diagram along the channel</h2>
+<figure><svg viewBox="0 0 640 300" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><path d="M30.0,200.0 L150.0,200.0 L151.5,199.3 L153.0,197.1 L154.5,193.5 L156.0,188.5 L157.5,182.4 L159.0,175.3 L160.5,167.2 L162.0,158.5 L163.5,149.4 L165.0,140.0 L166.5,130.6 L168.0,121.5 L169.5,112.8 L171.0,104.7 L172.5,97.6 L174.0,91.5 L175.5,86.5 L177.0,82.9 L178.5,80.7 L180.0,80.0 L180.0,80.0 L193.0,80.0 L206.0,80.0 L219.0,80.0 L232.0,80.0 L245.0,80.0 L258.0,80.0 L271.0,80.0 L284.0,80.0 L297.0,80.0 L310.0,80.0 L323.0,80.0 L336.0,80.0 L349.0,80.0 L362.0,80.0 L375.0,80.0 L388.0,80.0 L401.0,80.0 L414.0,80.0 L427.0,80.0 L440.0,80.0 L440.0,80.0 L441.5,80.7 L443.0,82.9 L444.5,86.5 L446.0,91.5 L447.5,97.6 L449.0,104.7 L450.5,112.8 L452.0,121.5 L453.5,130.6 L455.0,140.0 L456.5,149.4 L458.0,158.5 L459.5,167.2 L461.0,175.3 L462.5,182.4 L464.0,188.5 L465.5,193.5 L467.0,197.1 L468.5,199.3 L470.0,200.0 L610.0,200.0" style="stroke:var(--muted);stroke-width:2;fill:none"/><path d="M30.0,200.0 L150.0,200.0 L151.5,199.8 L153.0,199.3 L154.5,198.4 L156.0,197.1 L157.5,195.6 L159.0,193.8 L160.5,191.8 L162.0,189.6 L163.5,187.3 L165.0,185.0 L166.5,182.7 L168.0,180.4 L169.5,178.2 L171.0,176.2 L172.5,174.4 L174.0,172.9 L175.5,171.6 L177.0,170.7 L178.5,170.2 L180.0,170.0 L180.0,170.0 L193.0,170.0 L206.0,170.0 L219.0,170.0 L232.0,170.0 L245.0,170.0 L258.0,170.0 L271.0,170.0 L284.0,170.0 L297.0,170.0 L310.0,170.0 L323.0,170.0 L336.0,170.0 L349.0,170.0 L362.0,170.0 L375.0,170.0 L388.0,170.0 L401.0,170.0 L414.0,170.0 L427.0,170.0 L440.0,170.0 L440.0,170.0 L441.5,170.2 L443.0,170.7 L444.5,171.6 L446.0,172.9 L447.5,174.4 L449.0,176.2 L450.5,178.2 L452.0,180.4 L453.5,182.7 L455.0,185.0 L456.5,187.3 L458.0,189.6 L459.5,191.8 L461.0,193.8 L462.5,195.6 L464.0,197.1 L465.5,198.4 L467.0,199.3 L468.5,199.8 L470.0,200.0 L610.0,200.0" style="stroke:var(--s2);stroke-width:2;stroke-dasharray:7 4;fill:none"/><path d="M30.0,200.0 L150.0,200.0 L151.5,199.8 L153.0,199.4 L154.5,198.6 L156.0,197.6 L157.5,196.3 L159.0,194.8 L160.5,193.2 L162.0,191.4 L163.5,189.5 L165.0,187.5 L166.5,185.5 L168.0,183.6 L169.5,181.8 L171.0,180.2 L172.5,178.7 L174.0,177.4 L175.5,176.4 L177.0,175.6 L178.5,175.2 L180.0,175.0 L180.0,175.0 L193.0,175.0 L206.0,175.0 L219.0,175.0 L232.0,175.1 L245.0,175.2 L258.0,175.3 L271.0,175.5 L284.0,175.7 L297.0,176.0 L310.0,176.3 L323.0,176.7 L336.0,177.3 L349.0,177.9 L362.0,178.6 L375.0,179.4 L388.0,180.4 L401.0,181.4 L414.0,182.7 L427.0,184.0 L440.0,185.5 L440.0,185.5 L441.5,186.0 L443.0,187.6 L444.5,190.1 L446.0,193.6 L447.5,197.9 L449.0,202.9 L450.5,208.6 L452.0,214.7 L453.5,221.1 L455.0,227.8 L456.5,234.4 L458.0,240.8 L459.5,246.9 L461.0,252.6 L462.5,257.6 L464.0,261.9 L465.5,265.4 L467.0,267.9 L468.5,269.5 L470.0,270.0 L610.0,270.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><text x="90" y="226" class="ns" text-anchor="middle">n⁺ source</text><text x="310" y="232" class="ns" text-anchor="middle">channel (p body)</text><text x="540" y="290" class="ns" text-anchor="middle">n⁺ drain</text><text x="200" y="72" class="tk" text-anchor="start">V<tspan dy="3" style="font-size:8px">GS</tspan><tspan dy="-3"> </tspan> = 0: high barrier, no current</text><text x="200" y="160" class="tk" text-anchor="start">V<tspan dy="3" style="font-size:8px">GS</tspan><tspan dy="-3"> </tspan> > V<tspan dy="3" style="font-size:8px">T</tspan><tspan dy="-3"> </tspan>, V<tspan dy="3" style="font-size:8px">DS</tspan><tspan dy="-3"> </tspan> = 0: barrier lowered</text><text x="200" y="252" class="tk" text-anchor="start">solid: V<tspan dy="3" style="font-size:8px">GS</tspan><tspan dy="-3"> </tspan> > V<tspan dy="3" style="font-size:8px">T</tspan><tspan dy="-3"> </tspan>, V<tspan dy="3" style="font-size:8px">DS</tspan><tspan dy="-3"> </tspan> > 0:</text><text x="200" y="267" class="tk" text-anchor="start">electrons drift to the drain</text><circle cx="120" cy="194" r="4" style="fill:var(--s1)"/><circle cx="100" cy="194" r="4" style="fill:var(--s1)"/><circle cx="300" cy="170" r="4" style="fill:var(--s1)"/><path d="M308,170 H360" style="stroke:var(--s1)" marker-end="url(#me)"/><path d="M585,200 V270" style="stroke:var(--accent);stroke-width:1.1" marker-start="url(#me)" marker-end="url(#me)"/><text x="579" y="239.0" class="ns" text-anchor="end">eV<tspan dy="3" style="font-size:8px">DS</tspan></text><text x="20" y="190" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">c</tspan></text></svg><figcaption>Figure 1. Conduction-band edge E<sub>c</sub> along the surface, from source through channel to drain of an n-channel MOSFET (redrawn after the idea of Fig. 11.3 in Neamen). The gate voltage controls the height of the source–channel barrier; the drain voltage pulls the drain side down.</figcaption></figure>
+<p>This is the most powerful way to understand the MOSFET:</p>
+<ul>
+<li><strong>\(V_{GS}=0\)</strong>: the p-type channel region has E<sub>c</sub> well above the n⁺ source, forming a barrier like that of an n⁺p junction. Electrons in the source cannot cross: the transistor is off, with only leakage.</li>
+<li><strong>Raising \(V_{GS}\)</strong>: the gate pulls the bands at the channel surface down (as the MOS capacitor goes from depletion to inversion), and the source–channel barrier drops. While \(V_{GS} \lt V_T\), the number of electrons crossing grows exponentially with the barrier lowering: this is subthreshold current (Neamen, Sec. 11.1.1).</li>
+<li><strong>\(V_{GS} \gt V_T\)</strong>: the barrier has nearly vanished, and the channel surface has an electron inversion layer connecting source and drain.</li>
+<li><strong>Adding \(V_{DS} \gt 0\)</strong>: the drain E<sub>F</sub> drops by \(eV_{DS}\), the drain side is pulled down, creating a slope along the channel: electrons drift from source to drain. That is \(I_D\).</li>
+</ul>
+<p>This picture also explains short-channel effects: when \(L\) is very small, \(V_{DS}\) itself can pull the source–channel barrier down (DIBL), lowering \(V_T\) with \(V_{DS}\) (Neamen, Sec. 11.3.1).</p>
+
+<h2 id="e-s3">3. The channel as a voltage-controlled resistor</h2>
+<p>At small \(V_{DS}\) the inversion layer is a resistor. The inversion charge per unit area is approximately \(|Q'_n|=C_{ox}(V_{GS}-V_T)\), so the channel conductance is (Neamen, Eq. 10.42):</p>
+$$g_d=\frac{W}{L}\mu_n|Q'_n|=\frac{W}{L}\mu_nC_{ox}(V_{GS}-V_T)$$
+<p>Raising \(V_{GS}\) by 1 V adds \(C_{ox}\times1\) V of channel charge: the gate is one capacitor plate and the channel the other. That is why a thinner oxide (larger C<sub>ox</sub>) makes a stronger transistor. The next lesson uses this idea to derive the full \(I_D\)–\(V_{DS}\) characteristic.</p>
+
+<h2 id="e-s4">4. Body effect</h2>
+<p>When the source is biased positive relative to the substrate (\(V_{SB} \gt 0\)), the depletion region under the channel widens, the depletion charge grows, and a larger \(V_{GS}\) is needed to invert (Neamen, Eq. 10.83):</p>
+$$\Delta V_T=\gamma\left[\sqrt{2\phi_{fp}+V_{SB}}-\sqrt{2\phi_{fp}}\right],\qquad \gamma=\frac{\sqrt{2e\epsilon_sN_a}}{C_{ox}}$$
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p><p>With no p-type Ga₂O₃ for a body and no surface inversion, most Ga₂O₃ MOSFETs are <strong>depletion</strong>-mode (normally on): the channel is a Si-doped n-Ga₂O₃ layer on a semi-insulating substrate, and the gate depletes it to turn off (\(V_T \lt 0\)). The along-channel diagram therefore differs from Fig. 1: at \(V_{GS}=0\) there is no barrier; a negative gate voltage creates one by depleting the full channel thickness. Normally-off Ga₂O₃ transistors need other structures (very thin channels, FinFET fins, or gates with a p-NiO junction).</p></div>
+
+<h2 id="e-s5">5. Exercises</h2>
+<ol>
+<li>Sketch E<sub>c</sub> along the channel of an n-channel MOSFET at \(V_{GS}=V_T/2\), \(V_{DS}=1\) V. What kind of current dominates?</li>
+<li>For \(N_a=10^{17}\) cm⁻³, \(t_{ox}=10\) nm, compute \(\gamma\) and \(\Delta V_T\) at \(V_{SB}=2\) V (\(\phi_{fp}=0.407\) V).</li>
+<li>Why does a Ga₂O₃ MOSFET with a 200 nm channel doped 10¹⁷ cm⁻³ usually have a negative \(V_T\)?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> The source–channel barrier is still high (not inverted), and the drain side is pulled down by \(eV_{DS}\). The current is diffusion of electrons over the barrier, i.e. subthreshold current, rising exponentially with \(V_{GS}\).</p>
+<p><strong>2.</strong> $$\gamma=\frac{\sqrt{2\times1.6\times10^{-19}\times1.035\times10^{-12}\times10^{17}}}{3.45\times10^{-7}}\approx0.53\ \text{V}^{1/2}$$ \(\Delta V_T=0.53(\sqrt{2.814}-\sqrt{0.814})\approx0.41\) V.</p>
+<p><strong>3.</strong> At \(V_{GS}=0\) the n channel already has conduction electrons; no inversion layer is needed. Turning off requires depleting the whole 200 nm channel, which takes a large negative gate voltage (a few to tens of volts depending on \(C_{ox}\)); \(V_T\) is the voltage that fully depletes the channel.</p>
+</details>
+
+<h2 id="e-s6">References</h2>
+<ol class="refs">
+<li>D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012), ISBN 978-0-07-352958-5, Sec. 10.3 (Eqs. 10.41–10.42, 10.78–10.83, Figs. 10.34–10.37), Sec. 11.1.1 (Fig. 11.3) and 11.3.1.</li>
+<li>M. Higashiwaki et al., <em>Applied Physics Letters</em> 100, 013504 (2012).</li>
+</ol>
+</div>
+<nav class="pager"><a href="nm-mos-cap.html">← <span class="l-vi">Tụ MOS: giản đồ năng lượng theo điện áp cổng</span><span class="l-en">The MOS capacitor: band diagrams versus gate voltage</span></a><a class="n" href="nm-mosfet-idvd.html"><span class="l-vi">MOSFET: đặc tuyến I<sub>D</sub>–V<sub>DS</sub></span><span class="l-en">The MOSFET: I<sub>D</sub>–V<sub>DS</sub> characteristics</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên sách D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012). Số hiệu mục, phương trình và hình được ghi theo sách. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt; hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012). Section, equation and figure numbers follow the book. Written by Thi-Thanh-Huong Vo; figures were redrawn for this site.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>
