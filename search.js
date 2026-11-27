@@ -2,14 +2,14 @@
   var boxes=document.querySelectorAll('.ls-search'); if(!boxes.length) return;
   var IDX=null, loading=false, waiters=[];
   function load(cb){ if(IDX){cb();return;} waiters.push(cb); if(loading) return; loading=true;
-    var s=document.createElement('script'); s.src='search-index.js?v=1';
+    var s=document.createElement('script'); s.src='search-index.js?v=2';
     s.onload=function(){ IDX=window.LS_INDEX||[]; IDX.forEach(prep); waiters.forEach(function(f){f();}); };
     document.head.appendChild(s); }
   function norm(t){ return (t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/₂/g,'2').replace(/₃/g,'3').replace(/[–—\-]/g,' ').replace(/\s+/g,' '); }
   function prep(p){ p.n=[0,1].map(function(k){ return { t:norm(p.t[k]), d:norm(p.d[k]),
       s:p.s[k].map(function(sec){ return {id:sec[0], h:sec[1], x:sec[2], nh:norm(sec[1]), nx:norm(sec[2])}; }) }; }); }
   function lang(){ return document.documentElement.lang==='en'?1:0; }
-  var NAMES={proc:['Chế tạo bán dẫn','Processing'],dev:['Linh kiện','Devices'],nano:['Vật liệu nano','Nanomaterials'],cad:['AutoCAD','AutoCAD'],tcad:['TCAD','TCAD'],ard:['Arduino','Arduino']};
+  var NAMES={proc:['Chế tạo bán dẫn','Processing'],dev:['Linh kiện','Devices'],nano:['Vật liệu nano','Nanomaterials'],cad:['AutoCAD','AutoCAD'],tcad:['TCAD','TCAD'],ard:['Arduino','Arduino'],story:['Câu chuyện','Stories']};
   function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function snippet(x,nx,term){ var i=nx.indexOf(term); if(i<0) return esc(x.slice(0,140))+(x.length>140?'…':'');
     var a=Math.max(0,i-60), b=Math.min(x.length,i+term.length+90);

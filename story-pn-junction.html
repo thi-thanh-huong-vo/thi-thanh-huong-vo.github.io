@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Thanh silicon bị nứt và tiếp giáp p–n" data-title-en="The cracked silicon rod and the p–n junction">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cracked silicon rod and the p–n junction · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="A &quot;broken&quot; silicon sample that gave current under light, and how the names p and n were born.">
+<meta property="og:title" content="The cracked silicon rod and the p–n junction">
+<meta property="og:description" content="A &quot;broken&quot; silicon sample that gave current under light, and how the names p and n were born.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  .fact{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.6rem 0;margin:1.2rem 0 1.6rem;font-size:.88rem;color:var(--muted)}
+  .fact span:first-child{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:var(--accent)}
+  .storylist{list-style:none;margin:1.5rem 0;padding:0;border-top:1px solid var(--ink)}
+  .storylist li{display:grid;grid-template-columns:5.2rem 1fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--rule);text-align:left}
+  .storylist .yr{font-family:"Source Serif 4",Georgia,serif;font-size:1.35rem;color:var(--accent);line-height:1.2}
+  .storylist a{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+  .storylist a:hover{color:var(--accent);text-decoration:underline}
+  .storylist .who{display:block;font-size:.85rem;color:var(--muted);margin:.15rem 0 .3rem}
+  .storylist .ds{display:block;color:var(--muted);font-size:.94rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="stories.html"><span class="l-vi">Câu chuyện khoa học</span><span class="l-en">Stories from science</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Câu chuyện 4 · 1940</span><span class="l-en">Story 4 · 1940</span></p>
+  <h1><span class="l-vi">Thanh silicon bị nứt và tiếp giáp p–n</span><span class="l-en">The cracked silicon rod and the p–n junction</span></h1>
+  <p class="sub"><span class="l-vi">Một mẫu silicon "hỏng" cho dòng điện khi chiếu sáng, và tên gọi p, n ra đời.</span><span class="l-en">A "broken" silicon sample that gave current under light, and how the names p and n were born.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Tiếp giáp p–n, nền móng của đi-ốt, transistor lưỡng cực, pin mặt trời và LED, được tìm ra vì một thanh silicon bị nứt. Người phát hiện không phải nhà lý thuyết nổi tiếng mà là một kỹ sư điện hóa kiên trì làm sạch silicon cho máy dò radar.</p>
+<div class="fact"><span>1940</span><span>Bell Telephone Laboratories, Holmdel</span><span>Russell Ohl</span></div>
+
+<h2 id="v-s1">Bối cảnh</h2>
+<p>Giữa những năm 1930, Russell Ohl ở Bell Labs nghiên cứu dùng bộ chỉnh lưu silicon làm đầu dò sóng vi ba cho radar, thay cho đèn chân không. Ông thấy silicon càng sạch thì đầu dò càng tốt, nên cùng các đồng nghiệp luyện kim (như Jack Scaff) nấu chảy và kết tinh lại silicon để tinh chế.</p>
+
+<h2 id="v-s2">Khoảnh khắc</h2>
+<figure><svg viewBox="0 0 640 220" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="140" y="90" width="360" height="60" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/><path d="M318,90 L326,104 L316,120 L324,136 L318,150" style="stroke:var(--s3);stroke-width:1.6;fill:none"/><text x="230" y="126" class="nt" text-anchor="middle">p</text><text x="410" y="126" class="nt" text-anchor="middle">n</text><text x="322" y="166" class="ns" text-anchor="middle">vết nứt = ranh giới tạp chất</text><path d="M230,20 L260,80" style="stroke:var(--s2);stroke-width:1.3" marker-end="url(#mv)"/><path d="M270,20 L300,80" style="stroke:var(--s2);stroke-width:1.3" marker-end="url(#mv)"/><path d="M310,20 L340,80" style="stroke:var(--s2);stroke-width:1.3" marker-end="url(#mv)"/><path d="M350,20 L380,80" style="stroke:var(--s2);stroke-width:1.3" marker-end="url(#mv)"/><text x="250" y="16" class="ns" text-anchor="end">ánh sáng</text><path d="M140,120 H90 V200 H550 V120 H500" style="stroke:var(--accent);fill:none;stroke-width:.8"/><circle cx="320" cy="200" r="16" style="fill:var(--paper);stroke:var(--accent);stroke-width:1.2"/><text x="320" y="205" class="nt" text-anchor="middle">A</text><text x="545" y="188" class="ns" text-anchor="end">23/2/1940: kim ampe kế nhảy</text></svg><figcaption>Hình 1. Thanh silicon của Ohl (vẽ lại theo mô tả): vết nứt là ranh giới giữa vùng chứa tạp chất khác nhau. Chiếu sáng làm xuất hiện dòng điện đo được qua mạch ngoài.</figcaption></figure>
+<p>Ngày 23 tháng 2 năm 1940, Ohl đo một thanh silicon nhỏ có vết nứt chạy ngang giữa. Khi đưa ra ánh sáng mạnh, dòng điện chạy qua thanh tăng vọt. Ông ghi sơ đồ mạch đo vào sổ thí nghiệm. Ngày 6 tháng 3, giám đốc nghiên cứu Mervin Kelly gọi Walter Brattain và Joseph Becker lên văn phòng để xem. Brattain sau này kể ông còn tưởng mình bị đùa, cho tới khi Ohl đưa cho ông một mẩu cắt từ cùng khối để tự đo.</p>
+<p>Lời giải thích đến từ phía luyện kim: khi silicon đông đặc, các tạp chất (như bo và phospho) phân bố khác nhau theo chiều kết tinh, và vết nứt đánh dấu ranh giới giữa một vùng dư electron và một vùng thiếu electron. Họ gọi hai vùng là loại n (negative) và loại p (positive), và ranh giới là "tiếp giáp p–n". Ánh sáng chiếu vào tiếp giáp tạo ra dòng điện: đó là hiệu ứng quang điện trong pin mặt trời ngày nay.</p>
+
+<h2 id="v-s3">Sau đó</h2>
+<p>Phát hiện được giữ bí mật trong chiến tranh vì liên quan tới radar. Ohl được cấp bằng sáng chế US 2,402,662 "Light sensitive device", thường được coi là bằng sáng chế pin mặt trời silicon hiện đại. Năm 1948, ý tưởng transistor tiếp giáp của William Shockley xuất phát trực tiếp từ tiếp giáp p–n của Ohl, và năm 1954 Bell Labs trình diễn pin mặt trời silicon thực dụng đầu tiên.</p>
+
+<div class="box"><p class="t">Điều đáng nhớ</p><p>Một mẫu "hỏng" (bị nứt) lại chứa phát hiện quan trọng nhất. Và những tên gọi ta dùng hằng ngày, p và n, ra đời từ quan sát thực nghiệm trước khi có lý thuyết hoàn chỉnh về lỗ trống và electron.</p></div>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p><p>Điều Ohl có được một cách tình cờ, tức vùng loại p, lại là thứ Ga₂O₃ khó có nhất: hiện chưa có Ga₂O₃ loại p hiệu quả (xem <a href="story-blue-led.html">câu chuyện LED xanh</a>). Vì vậy các tiếp giáp p–n trên Ga₂O₃ thường là tiếp giáp dị chất với một oxide loại p khác như NiO.</p></div>
+
+<h2 id="v-s4">Nguồn</h2>
+<ol class="refs">
+<li>M. Riordan, L. Hoddeson, "The origins of the pn junction," <em>IEEE Spectrum</em> 34(6), 46 (1997); và <em>Crystal Fire</em>, W. W. Norton (1997).</li>
+<li>Computer History Museum, "1940: Discovery of the p-n junction," <em>The Silicon Engine</em>.</li>
+<li>PBS, <em>Transistorized!</em>, "Russell Ohl accidentally discovers the silicon p-n junction".</li>
+<li>APS News, "April 25, 1954: Bell Labs demonstrates the first practical silicon solar cell" (2009).</li>
+<li>R. S. Ohl, US Patent 2,402,662, "Light sensitive device" (1946).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">The p–n junction, the basis of the diode, the bipolar transistor, the solar cell and the LED, was found because a silicon rod had a crack. The discoverer was not a famous theorist but a persistent electrochemist purifying silicon for radar detectors.</p>
+<div class="fact"><span>1940</span><span>Bell Telephone Laboratories, Holmdel</span><span>Russell Ohl</span></div>
+
+<h2 id="e-s1">Background</h2>
+<p>In the mid-1930s Russell Ohl at Bell Labs was studying silicon rectifiers as microwave detectors for radar, in place of vacuum tubes. He found that the purer the silicon, the better the detector, so with metallurgist colleagues (such as Jack Scaff) he melted and recrystallized silicon to purify it.</p>
+
+<h2 id="e-s2">The moment</h2>
+<figure><svg viewBox="0 0 640 220" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="140" y="90" width="360" height="60" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/><path d="M318,90 L326,104 L316,120 L324,136 L318,150" style="stroke:var(--s3);stroke-width:1.6;fill:none"/><text x="230" y="126" class="nt" text-anchor="middle">p</text><text x="410" y="126" class="nt" text-anchor="middle">n</text><text x="322" y="166" class="ns" text-anchor="middle">crack = impurity boundary</text><path d="M230,20 L260,80" style="stroke:var(--s2);stroke-width:1.3" marker-end="url(#me)"/><path d="M270,20 L300,80" style="stroke:var(--s2);stroke-width:1.3" marker-end="url(#me)"/><path d="M310,20 L340,80" style="stroke:var(--s2);stroke-width:1.3" marker-end="url(#me)"/><path d="M350,20 L380,80" style="stroke:var(--s2);stroke-width:1.3" marker-end="url(#me)"/><text x="250" y="16" class="ns" text-anchor="end">light</text><path d="M140,120 H90 V200 H550 V120 H500" style="stroke:var(--accent);fill:none;stroke-width:.8"/><circle cx="320" cy="200" r="16" style="fill:var(--paper);stroke:var(--accent);stroke-width:1.2"/><text x="320" y="205" class="nt" text-anchor="middle">A</text><text x="545" y="188" class="ns" text-anchor="end">23 Feb 1940: the ammeter jumps</text></svg><figcaption>Figure 1. Ohl's silicon rod, redrawn from descriptions: the crack is the boundary between regions with different impurities. Illumination produces a current measurable in the external circuit.</figcaption></figure>
+<p>On 23 February 1940 Ohl measured a small silicon rod with a crack across its middle. Exposed to bright light, the current through it jumped. He sketched the measuring circuit in his notebook. On 6 March, research director Mervin Kelly called Walter Brattain and Joseph Becker to his office to see it. Brattain later recalled thinking his leg was being pulled, until Ohl gave him a piece cut from the same chunk to measure himself.</p>
+<p>The explanation came from metallurgy: as silicon solidifies, impurities (such as boron and phosphorus) distribute differently along the growth direction, and the crack marked the boundary between a region with excess electrons and a region lacking them. They called the regions n-type (negative) and p-type (positive), and the boundary the "p–n junction". Light striking the junction drove a current: the photovoltaic effect behind today's solar cells.</p>
+
+<h2 id="e-s3">Afterwards</h2>
+<p>The discovery was kept secret during the war because of its link to radar. Ohl received US Patent 2,402,662, "Light sensitive device", usually regarded as the patent for the modern silicon solar cell. In 1948 William Shockley's junction-transistor idea came straight from Ohl's p–n junction, and in 1954 Bell Labs demonstrated the first practical silicon solar cell.</p>
+
+<div class="box"><p class="t">Worth remembering</p><p>A "broken" (cracked) sample held the most important discovery. And names we use every day, p and n, came from experimental observation before there was a complete theory of holes and electrons.</p></div>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p><p>What Ohl got by chance, a p-type region, is what Ga₂O₃ finds hardest: there is still no effective p-type Ga₂O₃ (see the <a href="story-blue-led.html">blue LED story</a>). So p–n junctions on Ga₂O₃ are usually heterojunctions with another p-type oxide such as NiO.</p></div>
+
+<h2 id="e-s4">Sources</h2>
+<ol class="refs">
+<li>M. Riordan, L. Hoddeson, "The origins of the pn junction," <em>IEEE Spectrum</em> 34(6), 46 (1997); and <em>Crystal Fire</em>, W. W. Norton (1997).</li>
+<li>Computer History Museum, "1940: Discovery of the p-n junction," <em>The Silicon Engine</em>.</li>
+<li>PBS, <em>Transistorized!</em>, "Russell Ohl accidentally discovers the silicon p-n junction".</li>
+<li>APS News, "April 25, 1954: Bell Labs demonstrates the first practical silicon solar cell" (2009).</li>
+<li>R. S. Ohl, US Patent 2,402,662, "Light sensitive device" (1946).</li>
+</ol>
+</div>
+<nav class="pager"><a href="story-czochralski.html">← <span class="l-vi">Czochralski và ngòi bút nhúng nhầm</span><span class="l-en">Czochralski and the pen in the wrong pot</span></a><a class="n" href="story-transistor.html"><span class="l-vi">Tháng kỳ diệu và transistor đầu tiên</span><span class="l-en">The miracle month and the first transistor</span> →</a></nav>
+<footer><p><span class="l-vi">Do Thi-Thanh-Huong Vo sưu tầm và viết lại từ các nguồn ghi ở cuối mỗi bài. Hình minh họa được vẽ lại cho trang này. Những chi tiết mang tính giai thoại được ghi rõ là "theo câu chuyện được kể lại".</span><span class="l-en">Collected and retold by Thi-Thanh-Huong Vo from the sources listed at the end of each story. Figures were redrawn for this site. Anecdotal details are marked as "as the story goes".</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

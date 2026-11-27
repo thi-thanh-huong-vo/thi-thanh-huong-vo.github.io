@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="LED xanh lam: đi ngược số đông" data-title-en="The blue LED: against the majority">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The blue LED: against the majority · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="A low-temperature buffer, an electron beam and the hydrogen that had to go: the road to p-type GaN.">
+<meta property="og:title" content="The blue LED: against the majority">
+<meta property="og:description" content="A low-temperature buffer, an electron beam and the hydrogen that had to go: the road to p-type GaN.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  .fact{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.6rem 0;margin:1.2rem 0 1.6rem;font-size:.88rem;color:var(--muted)}
+  .fact span:first-child{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:var(--accent)}
+  .storylist{list-style:none;margin:1.5rem 0;padding:0;border-top:1px solid var(--ink)}
+  .storylist li{display:grid;grid-template-columns:5.2rem 1fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--rule);text-align:left}
+  .storylist .yr{font-family:"Source Serif 4",Georgia,serif;font-size:1.35rem;color:var(--accent);line-height:1.2}
+  .storylist a{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+  .storylist a:hover{color:var(--accent);text-decoration:underline}
+  .storylist .who{display:block;font-size:.85rem;color:var(--muted);margin:.15rem 0 .3rem}
+  .storylist .ds{display:block;color:var(--muted);font-size:.94rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="stories.html"><span class="l-vi">Câu chuyện khoa học</span><span class="l-en">Stories from science</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Câu chuyện 6 · 1989</span><span class="l-en">Story 6 · 1989</span></p>
+  <h1><span class="l-vi">LED xanh lam: đi ngược số đông</span><span class="l-en">The blue LED: against the majority</span></h1>
+  <p class="sub"><span class="l-vi">Lớp đệm nhiệt độ thấp, chùm electron và hydro bị tách ra: con đường tới GaN loại p.</span><span class="l-en">A low-temperature buffer, an electron beam and the hydrogen that had to go: the road to p-type GaN.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Đèn LED đỏ và xanh lá có từ những năm 1960, nhưng thiếu màu xanh lam thì không có ánh sáng trắng. Ba mươi năm, phần lớn giới nghiên cứu bỏ GaN để theo ZnSe. Một nhóm ở đại học Nagoya và một kỹ sư ở công ty nhỏ tại Tokushima thì không bỏ.</p>
+<div class="fact"><span>1986–1993</span><span>Đại học Nagoya và Nichia Chemicals, Nhật Bản</span><span>Isamu Akasaki, Hiroshi Amano, Shuji Nakamura</span></div>
+
+<h2 id="v-s1">Hai trở ngại</h2>
+<p>GaN có vùng cấm phù hợp cho ánh sáng xanh lam, nhưng có hai trở ngại. Thứ nhất, không có đế GaN, nên phải mọc trên sapphire lệch mạng lớn, cho màng nứt và đầy khuyết tật. Thứ hai, không làm được GaN loại p. Năm 1973, Maruska, Stevenson và Pankove đã có LED tím từ GaN pha Mg, nhưng chỉ ở cấu trúc kim loại–điện môi–bán dẫn. Năm 1989, đa số nhà nghiên cứu chọn ZnSe, vật liệu có chất lượng tinh thể tốt hơn hẳn.</p>
+
+<h2 id="v-s2">Lớp đệm và chùm electron</h2>
+<p>Akasaki và nghiên cứu sinh Amano giải quyết trở ngại thứ nhất năm 1986 bằng một lớp đệm AlN mỏng mọc ở nhiệt độ thấp, cho màng GaN phẳng chất lượng cao trên sapphire. Trở ngại thứ hai khó hơn. Từ 1985 tới 1988 Amano thử pha Zn nhưng không thành. Khi thực tập ở NTT, ông để ý rằng phát quang xanh của GaN pha Zn tăng lên không đảo ngược khi chiếu chùm electron năng lượng thấp (LEEBI). Năm 1989 ông chuyển sang Mg, và mẫu GaN:Mg vốn có điện trở rất cao bỗng dẫn điện loại p rõ ràng sau khi chiếu electron. Họ làm được đi-ốt p–n GaN phát UV/xanh đầu tiên. Amano kể rằng khi trình bày kết quả ở hội nghị JSAP, trong phòng chỉ có bốn người, kể cả GS. Akasaki và chủ tọa.</p>
+<figure><svg viewBox="0 0 640 230" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="60" y="180" width="260" height="30" style="fill:var(--rule);stroke:var(--muted)"/><text x="330" y="199.0" class="ns" text-anchor="start">đế sapphire</text><rect x="60" y="168" width="260" height="12" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="330" y="178.0" class="ns" text-anchor="start">lớp đệm nhiệt độ thấp (1986)</text><rect x="60" y="132" width="260" height="36" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="330" y="154.0" class="ns" text-anchor="start">n-GaN</text><rect x="60" y="120" width="260" height="12" style="fill:var(--s2);opacity:.5;stroke:var(--s2)"/><text x="330" y="130.0" class="ns" text-anchor="start">InGaN</text><rect x="60" y="90" width="260" height="30" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="330" y="109.0" class="ns" text-anchor="start">p-GaN:Mg</text><circle cx="90" cy="104" r="4" style="fill:var(--s3)"/><circle cx="99" cy="98" r="2.5" style="fill:var(--muted)"/><circle cx="140" cy="104" r="4" style="fill:var(--s3)"/><circle cx="149" cy="98" r="2.5" style="fill:var(--muted)"/><circle cx="190" cy="104" r="4" style="fill:var(--s3)"/><circle cx="199" cy="98" r="2.5" style="fill:var(--muted)"/><circle cx="240" cy="104" r="4" style="fill:var(--s3)"/><circle cx="249" cy="98" r="2.5" style="fill:var(--muted)"/><circle cx="290" cy="104" r="4" style="fill:var(--s3)"/><circle cx="299" cy="98" r="2.5" style="fill:var(--muted)"/><path d="M110,86 V40" style="stroke:var(--s2);stroke-width:1.2" marker-end="url(#mv)"/><path d="M210,86 V40" style="stroke:var(--s2);stroke-width:1.2" marker-end="url(#mv)"/><text x="160" y="30" class="ns" text-anchor="middle">ánh sáng xanh lam</text><text x="520" y="60" class="ns" text-anchor="middle">Mg (cam) bị H (xám) khóa lại;</text><text x="520" y="76" class="ns" text-anchor="middle">chiếu electron (1989) hoặc</text><text x="520" y="92" class="ns" text-anchor="middle">ủ nhiệt (1992) tách H ra</text></svg><figcaption>Hình 1. Cấu trúc LED xanh (đơn giản hóa): lớp đệm nhiệt độ thấp trên sapphire, n-GaN, lớp phát quang InGaN và p-GaN:Mg. Trong GaN:Mg mọc bằng MOCVD, hydro liên kết với Mg làm Mg mất tác dụng acceptor; chiếu electron hoặc ủ nhiệt tách hydro ra. Hình vẽ lại.</figcaption></figure>
+
+<h2 id="v-s3">Người thợ tự làm máy</h2>
+<p>Shuji Nakamura làm việc ở Nichia Chemicals, một công ty nhỏ với ngân sách nghiên cứu eo hẹp. Ông tự cải tạo máy MOCVD, thêm một dòng khí thứ hai ép khí phản ứng xuống sát đế (MOCVD hai dòng, 1991). Năm 1992, ông phát hiện ủ nhiệt GaN:Mg trong khí nitơ cũng cho loại p, đơn giản và rẻ hơn chiếu electron, và giải thích được nguyên nhân: hydro từ NH₃ tạo phức Mg–H làm thụ động hóa acceptor; chiếu electron hay ủ nhiệt đều tách hydro ra. Cùng với lớp phát quang InGaN, Nichia ra mắt LED xanh lam sáng năm 1993.</p>
+
+<h2 id="v-s4">Sau đó</h2>
+<p>Năm 2014, Akasaki, Amano và Nakamura nhận giải Nobel Vật lý "cho phát minh đi-ốt phát quang xanh lam hiệu suất cao, cho phép tạo nguồn sáng trắng sáng và tiết kiệm năng lượng".</p>
+
+<div class="box"><p class="t">Điều đáng nhớ</p><p>Đi ngược số đông có thể đúng, nếu có lý do vật lý vững chắc và đủ kiên trì. Và đôi khi chìa khóa không phải là một chất pha tạp mới mà là hiểu cái gì đang "khóa" chất pha tạp cũ, ở đây là hydro.</p></div>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p><p>Ga₂O₃ đang ở vị trí giống GaN trước năm 1989: chưa có loại p dùng được. Nhưng lý do sâu hơn: Varley và cộng sự (2012) tính toán rằng lỗ trống trong vùng hóa trị của các oxide vùng cấm rộng như Ga₂O₃ có xu hướng tự bẫy thành polaron nhỏ định xứ trên một nguyên tử oxy, và điều này ngăn cản độ dẫn loại p. Vì vậy chưa ai tìm được một "phép LEEBI" cho Ga₂O₃, và linh kiện lưỡng cực thường dùng tiếp giáp dị chất với NiO.</p></div>
+
+<h2 id="v-s5">Nguồn</h2>
+<ol class="refs">
+<li>Royal Swedish Academy of Sciences, <em>Scientific Background on the Nobel Prize in Physics 2014: Efficient blue light-emitting diodes</em> (2014).</li>
+<li>H. Amano, tự truyện Nobel và bài giảng Nobel (slides), 2014; S. Nakamura, bài giảng Nobel (slides), 2014.</li>
+<li>H. Amano, M. Kito, K. Hiramatsu, I. Akasaki, <em>Jpn. J. Appl. Phys.</em> 28, L2112 (1989); S. Nakamura et al., <em>Jpn. J. Appl. Phys.</em> 31, L139 (1992).</li>
+<li>H. P. Maruska, D. A. Stevenson, J. I. Pankove, <em>Appl. Phys. Lett.</em> 22, 303 (1973).</li>
+<li>J. B. Varley, A. Janotti, C. Franchini, C. G. Van de Walle, "Role of self-trapping in luminescence and p-type conductivity of wide-band-gap oxides," <em>Physical Review B</em> 85, 081109(R) (2012).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">Red and green LEDs existed from the 1960s, but without blue there was no white light. For thirty years most researchers gave up on GaN for ZnSe. A group at Nagoya University and an engineer at a small company in Tokushima did not.</p>
+<div class="fact"><span>1986–1993</span><span>Nagoya University and Nichia Chemicals, Japan</span><span>Isamu Akasaki, Hiroshi Amano, Shuji Nakamura</span></div>
+
+<h2 id="e-s1">Two obstacles</h2>
+<p>GaN has the right bandgap for blue light, but faced two obstacles. First, there were no GaN substrates, so it had to be grown on badly mismatched sapphire, giving cracked, defective films. Second, p-type GaN could not be made. In 1973 Maruska, Stevenson and Pankove had a violet LED from Mg-doped GaN, but only in a metal–insulator–semiconductor structure. By 1989 most researchers had chosen ZnSe, whose crystal quality was far better.</p>
+
+<h2 id="e-s2">A buffer layer and an electron beam</h2>
+<p>Akasaki and his student Amano solved the first obstacle in 1986 with a thin AlN buffer grown at low temperature, giving smooth, high-quality GaN on sapphire. The second was harder. From 1985 to 1988 Amano tried Zn doping without success. During an internship at NTT he noticed that the blue luminescence of Zn-doped GaN increased irreversibly under low-energy electron-beam irradiation (LEEBI). In 1989 he switched to Mg, and highly resistive GaN:Mg suddenly showed clear p-type conduction after irradiation. They made the first GaN p–n junction UV/blue LED. Amano recalls that when he presented the result at the JSAP meeting, only four people were in the room, including Prof. Akasaki and the chair.</p>
+<figure><svg viewBox="0 0 640 230" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="60" y="180" width="260" height="30" style="fill:var(--rule);stroke:var(--muted)"/><text x="330" y="199.0" class="ns" text-anchor="start">sapphire substrate</text><rect x="60" y="168" width="260" height="12" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="330" y="178.0" class="ns" text-anchor="start">low-temperature buffer (1986)</text><rect x="60" y="132" width="260" height="36" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="330" y="154.0" class="ns" text-anchor="start">n-GaN</text><rect x="60" y="120" width="260" height="12" style="fill:var(--s2);opacity:.5;stroke:var(--s2)"/><text x="330" y="130.0" class="ns" text-anchor="start">InGaN</text><rect x="60" y="90" width="260" height="30" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="330" y="109.0" class="ns" text-anchor="start">p-GaN:Mg</text><circle cx="90" cy="104" r="4" style="fill:var(--s3)"/><circle cx="99" cy="98" r="2.5" style="fill:var(--muted)"/><circle cx="140" cy="104" r="4" style="fill:var(--s3)"/><circle cx="149" cy="98" r="2.5" style="fill:var(--muted)"/><circle cx="190" cy="104" r="4" style="fill:var(--s3)"/><circle cx="199" cy="98" r="2.5" style="fill:var(--muted)"/><circle cx="240" cy="104" r="4" style="fill:var(--s3)"/><circle cx="249" cy="98" r="2.5" style="fill:var(--muted)"/><circle cx="290" cy="104" r="4" style="fill:var(--s3)"/><circle cx="299" cy="98" r="2.5" style="fill:var(--muted)"/><path d="M110,86 V40" style="stroke:var(--s2);stroke-width:1.2" marker-end="url(#me)"/><path d="M210,86 V40" style="stroke:var(--s2);stroke-width:1.2" marker-end="url(#me)"/><text x="160" y="30" class="ns" text-anchor="middle">blue light</text><text x="520" y="60" class="ns" text-anchor="middle">Mg (orange) locked by H (grey);</text><text x="520" y="76" class="ns" text-anchor="middle">electron irradiation (1989) or</text><text x="520" y="92" class="ns" text-anchor="middle">annealing (1992) frees the H</text></svg><figcaption>Figure 1. A blue LED structure (simplified): low-temperature buffer on sapphire, n-GaN, an InGaN light-emitting layer and p-GaN:Mg. In MOCVD-grown GaN:Mg, hydrogen binds to Mg and disables it as an acceptor; electron irradiation or annealing frees the hydrogen. Redrawn.</figcaption></figure>
+
+<h2 id="e-s3">The engineer who built his own tool</h2>
+<p>Shuji Nakamura worked at Nichia Chemicals, a small company with a tight research budget. He rebuilt his own MOCVD reactor, adding a second gas flow to press the reactants down onto the substrate (two-flow MOCVD, 1991). In 1992 he found that annealing GaN:Mg in nitrogen also gave p-type material, simpler and cheaper than electron irradiation, and explained why: hydrogen from NH₃ forms Mg–H complexes that passivate the acceptors; electron irradiation and annealing both drive the hydrogen out. Together with an InGaN light-emitting layer, Nichia launched a bright blue LED in 1993.</p>
+
+<h2 id="e-s4">Afterwards</h2>
+<p>In 2014 Akasaki, Amano and Nakamura received the Nobel Prize in Physics "for the invention of efficient blue light-emitting diodes which has enabled bright and energy-saving white light sources".</p>
+
+<div class="box"><p class="t">Worth remembering</p><p>Going against the majority can be right, if there is a sound physical reason and enough persistence. And sometimes the key is not a new dopant but understanding what is "locking" the old one, here hydrogen.</p></div>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p><p>Ga₂O₃ is where GaN was before 1989: no usable p-type material. But the reason runs deeper: Varley et al. (2012) calculated that holes in the valence band of wide-gap oxides such as Ga₂O₃ tend to self-trap as small polarons localized on a single oxygen atom, which prevents p-type conductivity. So nobody has found a "LEEBI trick" for Ga₂O₃, and bipolar devices usually use heterojunctions with NiO.</p></div>
+
+<h2 id="e-s5">Sources</h2>
+<ol class="refs">
+<li>Royal Swedish Academy of Sciences, <em>Scientific Background on the Nobel Prize in Physics 2014: Efficient blue light-emitting diodes</em> (2014).</li>
+<li>H. Amano, Nobel biography and Nobel lecture slides, 2014; S. Nakamura, Nobel lecture slides, 2014.</li>
+<li>H. Amano, M. Kito, K. Hiramatsu, I. Akasaki, <em>Jpn. J. Appl. Phys.</em> 28, L2112 (1989); S. Nakamura et al., <em>Jpn. J. Appl. Phys.</em> 31, L139 (1992).</li>
+<li>H. P. Maruska, D. A. Stevenson, J. I. Pankove, <em>Appl. Phys. Lett.</em> 22, 303 (1973).</li>
+<li>J. B. Varley, A. Janotti, C. Franchini, C. G. Van de Walle, "Role of self-trapping in luminescence and p-type conductivity of wide-band-gap oxides," <em>Physical Review B</em> 85, 081109(R) (2012).</li>
+</ol>
+</div>
+<nav class="pager"><a href="story-transistor.html">← <span class="l-vi">Tháng kỳ diệu và transistor đầu tiên</span><span class="l-en">The miracle month and the first transistor</span></a><a class="n" href="story-ga2o3.html"><span class="l-vi">Ga₂O₃: một oxide cũ, một câu hỏi mới</span><span class="l-en">Ga₂O₃: an old oxide, a new question</span> →</a></nav>
+<footer><p><span class="l-vi">Do Thi-Thanh-Huong Vo sưu tầm và viết lại từ các nguồn ghi ở cuối mỗi bài. Hình minh họa được vẽ lại cho trang này. Những chi tiết mang tính giai thoại được ghi rõ là "theo câu chuyện được kể lại".</span><span class="l-en">Collected and retold by Thi-Thanh-Huong Vo from the sources listed at the end of each story. Figures were redrawn for this site. Anecdotal details are marked as "as the story goes".</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

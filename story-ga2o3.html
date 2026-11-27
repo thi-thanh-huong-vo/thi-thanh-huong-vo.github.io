@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Ga₂O₃: một oxide cũ, một câu hỏi mới" data-title-en="Ga₂O₃: an old oxide, a new question">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ga₂O₃: an old oxide, a new question · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="From the polymorphs of 1952 to the first single-crystal MESFET in 2012.">
+<meta property="og:title" content="Ga₂O₃: an old oxide, a new question">
+<meta property="og:description" content="From the polymorphs of 1952 to the first single-crystal MESFET in 2012.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  .fact{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.6rem 0;margin:1.2rem 0 1.6rem;font-size:.88rem;color:var(--muted)}
+  .fact span:first-child{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:var(--accent)}
+  .storylist{list-style:none;margin:1.5rem 0;padding:0;border-top:1px solid var(--ink)}
+  .storylist li{display:grid;grid-template-columns:5.2rem 1fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--rule);text-align:left}
+  .storylist .yr{font-family:"Source Serif 4",Georgia,serif;font-size:1.35rem;color:var(--accent);line-height:1.2}
+  .storylist a{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+  .storylist a:hover{color:var(--accent);text-decoration:underline}
+  .storylist .who{display:block;font-size:.85rem;color:var(--muted);margin:.15rem 0 .3rem}
+  .storylist .ds{display:block;color:var(--muted);font-size:.94rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="stories.html"><span class="l-vi">Câu chuyện khoa học</span><span class="l-en">Stories from science</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Câu chuyện 7 · 2012</span><span class="l-en">Story 7 · 2012</span></p>
+  <h1><span class="l-vi">Ga₂O₃: một oxide cũ, một câu hỏi mới</span><span class="l-en">Ga₂O₃: an old oxide, a new question</span></h1>
+  <p class="sub"><span class="l-vi">Từ các pha đa hình năm 1952 tới MESFET đơn tinh thể đầu tiên năm 2012.</span><span class="l-en">From the polymorphs of 1952 to the first single-crystal MESFET in 2012.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Ga₂O₃ không phải vật liệu mới. Các pha của nó được xác định từ năm 1952, và nó được dùng làm oxide dẫn điện trong suốt hay cảm biến khí trong nhiều thập kỷ. Nhưng với giới linh kiện công suất, nó gần như vô hình cho tới tháng 1 năm 2012.</p>
+<div class="fact"><span>1952 → 2012</span><span>Pennsylvania State University; NICT và Tamura, Nhật Bản</span><span>R. Roy, V. G. Hill, E. F. Osborn; M. Higashiwaki và cộng sự</span></div>
+
+<h2 id="v-s1">Một oxide có nhiều mặt</h2>
+<p>Năm 1952, khi nghiên cứu cân bằng pha trong hệ Al₂O₃–Ga₂O₃–H₂O, Rustum Roy, V. G. Hill và E. F. Osborn ở Penn State xác định các pha đa hình của Ga₂O₃, với các ký hiệu α, β, γ, δ, ε vẫn dùng tới hôm nay. Pha β đơn tà (monoclinic) là pha bền nhất. Trong nửa thế kỷ sau đó, Ga₂O₃ được nghiên cứu như một oxide dẫn điện trong suốt, vật liệu phát quang và cảm biến khí, nhưng ít ai coi nó là ứng viên cho linh kiện công suất.</p>
+
+<figure><svg viewBox="0 0 640 200" class="fig-svg" role="img"><line x1="30" y1="110" x2="610" y2="110" style="stroke:var(--accent);stroke-width:1.4"/><circle cx="50" cy="110" r="6" style="fill:var(--paper);stroke:var(--accent);stroke-width:1.6"/><text x="50" y="90" class="nt" text-anchor="middle">1875</text><text x="50" y="136" class="ns" text-anchor="middle">tìm ra Ga</text><circle cx="170" cy="110" r="6" style="fill:var(--paper);stroke:var(--accent);stroke-width:1.6"/><text x="170" y="90" class="nt" text-anchor="middle">1952</text><text x="170" y="136" class="ns" text-anchor="middle">Roy, Hill, Osborn:</text><text x="170" y="151" class="ns" text-anchor="middle">các pha của Ga₂O₃</text><circle cx="300" cy="110" r="6" style="fill:var(--paper);stroke:var(--accent);stroke-width:1.6"/><text x="300" y="90" class="nt" text-anchor="middle">1960–2000s</text><text x="300" y="136" class="ns" text-anchor="middle">TCO, cảm biến khí</text><circle cx="430" cy="110" r="6" style="fill:var(--paper);stroke:var(--accent);stroke-width:1.6"/><text x="430" y="90" class="nt" text-anchor="middle">2012</text><text x="430" y="136" class="ns" text-anchor="middle">MESFET Ga₂O₃</text><text x="430" y="151" class="ns" text-anchor="middle">đơn tinh thể đầu tiên</text><circle cx="560" cy="110" r="6" style="fill:var(--paper);stroke:var(--accent);stroke-width:1.6"/><text x="560" y="90" class="nt" text-anchor="middle">nay</text><text x="560" y="136" class="ns" text-anchor="middle">đế 4–6 inch,</text><text x="560" y="151" class="ns" text-anchor="middle">SBD, MOSFET kV</text><path d="M430,104 V116" style="stroke:var(--s3);stroke-width:3"/></svg><figcaption>Hình 1. Dòng thời gian của Ga₂O₃, từ ngày tìm ra gallium tới các linh kiện công suất hôm nay. Hình vẽ lại.</figcaption></figure>
+
+<h2 id="v-s2">Tháng 1 năm 2012</h2>
+<p>Nhóm của Masataka Higashiwaki ở Viện Thông tin và Truyền thông Quốc gia Nhật Bản (NICT), cùng Tamura Corporation và Koha, công bố trên <em>Applied Physics Letters</em> transistor hiệu ứng trường đơn tinh thể Ga₂O₃ đầu tiên. Đó là một MESFET hình tròn, chiều dài cổng 4 µm, khoảng cách nguồn–máng 20 µm, với kênh Ga₂O₃ pha Sn mọc bằng MBE trên đế β-Ga₂O₃ (010) bán cách điện. Dù cấu trúc rất đơn giản, không có tấm trường, linh kiện chịu được điện áp đánh thủng trên 250 V, dòng rò rất thấp và tỉ số bật/tắt khoảng bốn bậc.</p>
+<p>Điểm then chốt mà nhóm nhấn mạnh là đế: đơn tinh thể Ga₂O₃ mọc được từ pha nóng chảy, giống silicon và sapphire, nên có thể sản xuất đế lớn với chi phí thấp, khác hẳn SiC và GaN. Nhóm viết rằng dù tiềm năng lớn, nghiên cứu linh kiện Ga₂O₃ đã bị "bỏ lại phía sau".</p>
+
+<h2 id="v-s3">Sau đó</h2>
+<p>Bài báo năm 2012 khởi đầu một làn sóng nghiên cứu toàn cầu. Trong hơn một thập kỷ, đế β-Ga₂O₃ được nâng lên đường kính lớn hơn, epitaxy chuyển sang HVPE và MOCVD với độ dày hàng chục micromet, và các đi-ốt Schottky cùng MOSFET đạt điện áp đánh thủng cỡ kilovolt. Higashiwaki sau này nhận xét rằng Ga₂O₃ có lịch sử nghiên cứu hơn 70 năm nhưng từng bị phần lớn giới bán dẫn bỏ qua.</p>
+
+<div class="box"><p class="t">Điều đáng nhớ</p><p>Một vật liệu "cũ" có thể trở thành mới khi ai đó nhìn nó bằng một câu hỏi khác. Và một thí nghiệm đầu tiên không cần hoàn hảo, nó chỉ cần đủ thuyết phục để người khác muốn làm tiếp.</p></div>
+
+<div class="box ga"><p class="t">Kết nối với các bài học</p><p>Mỗi bước trong câu chuyện này có bài học tương ứng trên trang: mọc đơn tinh thể (<a href="story-czochralski.html">Czochralski</a>), CMP đế (<a href="cmp-fundamentals.html">CMP</a>), khắc mesa và hư hỏng plasma (<a href="etch-profile-integration.html">tích hợp mẫu</a>), tiếp xúc Schottky (<a href="dev-schottky.html">tiếp xúc kim loại–bán dẫn</a>) và mô phỏng đánh thủng (<a href="tcad-breakdown-cv.html">TCAD</a>).</p></div>
+
+<h2 id="v-s4">Nguồn</h2>
+<ol class="refs">
+<li>R. Roy, V. G. Hill, E. F. Osborn, "Polymorphism of Ga₂O₃ and the system Ga₂O₃–H₂O," <em>Journal of the American Chemical Society</em> 74, 719 (1952).</li>
+<li>M. Higashiwaki, K. Sasaki, A. Kuramata, T. Masui, S. Yamakoshi, "Gallium oxide (Ga₂O₃) metal-semiconductor field-effect transistors on single-crystal β-Ga₂O₃ (010) substrates," <em>Applied Physics Letters</em> 100, 013504 (2012).</li>
+<li>NICT, thông cáo báo chí "First demonstration of new semiconductor gallium oxide (Ga₂O₃) transistors" (13/1/2012); Semiconductor Today (16/1/2012).</li>
+<li>M. Higashiwaki, "β-Ga₂O₃ material properties, growth technologies, and devices: a review," <em>AAPPS Bulletin</em> 32, 3 (2022).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">Ga₂O₃ is not a new material. Its phases were identified in 1952, and it served for decades as a transparent conducting oxide and a gas sensor. But to the power-device community it was almost invisible until January 2012.</p>
+<div class="fact"><span>1952 → 2012</span><span>Pennsylvania State University; NICT and Tamura, Japan</span><span>R. Roy, V. G. Hill, E. F. Osborn; M. Higashiwaki et al.</span></div>
+
+<h2 id="e-s1">An oxide with many faces</h2>
+<p>In 1952, studying phase equilibria in the Al₂O₃–Ga₂O₃–H₂O system, Rustum Roy, V. G. Hill and E. F. Osborn at Penn State identified the polymorphs of Ga₂O₃, with the labels α, β, γ, δ, ε still used today. The monoclinic β phase is the most stable. Over the next half-century Ga₂O₃ was studied as a transparent conducting oxide, a phosphor and a gas sensor, but few saw it as a candidate for power devices.</p>
+
+<figure><svg viewBox="0 0 640 200" class="fig-svg" role="img"><line x1="30" y1="110" x2="610" y2="110" style="stroke:var(--accent);stroke-width:1.4"/><circle cx="50" cy="110" r="6" style="fill:var(--paper);stroke:var(--accent);stroke-width:1.6"/><text x="50" y="90" class="nt" text-anchor="middle">1875</text><text x="50" y="136" class="ns" text-anchor="middle">Ga discovered</text><circle cx="170" cy="110" r="6" style="fill:var(--paper);stroke:var(--accent);stroke-width:1.6"/><text x="170" y="90" class="nt" text-anchor="middle">1952</text><text x="170" y="136" class="ns" text-anchor="middle">Roy, Hill, Osborn:</text><text x="170" y="151" class="ns" text-anchor="middle">Ga₂O₃ polymorphs</text><circle cx="300" cy="110" r="6" style="fill:var(--paper);stroke:var(--accent);stroke-width:1.6"/><text x="300" y="90" class="nt" text-anchor="middle">1960–2000s</text><text x="300" y="136" class="ns" text-anchor="middle">TCOs, gas sensors</text><circle cx="430" cy="110" r="6" style="fill:var(--paper);stroke:var(--accent);stroke-width:1.6"/><text x="430" y="90" class="nt" text-anchor="middle">2012</text><text x="430" y="136" class="ns" text-anchor="middle">first single-crystal</text><text x="430" y="151" class="ns" text-anchor="middle">Ga₂O₃ MESFET</text><circle cx="560" cy="110" r="6" style="fill:var(--paper);stroke:var(--accent);stroke-width:1.6"/><text x="560" y="90" class="nt" text-anchor="middle">now</text><text x="560" y="136" class="ns" text-anchor="middle">4–6 inch wafers,</text><text x="560" y="151" class="ns" text-anchor="middle">kV SBDs, MOSFETs</text><path d="M430,104 V116" style="stroke:var(--s3);stroke-width:3"/></svg><figcaption>Figure 1. A timeline of Ga₂O₃, from the discovery of gallium to today's power devices. Redrawn.</figcaption></figure>
+
+<h2 id="e-s2">January 2012</h2>
+<p>Masataka Higashiwaki's group at Japan's National Institute of Information and Communications Technology (NICT), with Tamura Corporation and Koha, reported in <em>Applied Physics Letters</em> the first single-crystal Ga₂O₃ field-effect transistor. It was a circular MESFET with a 4 µm gate and 20 µm source–drain spacing, with an Sn-doped Ga₂O₃ channel grown by MBE on a semi-insulating β-Ga₂O₃ (010) substrate. Despite its very simple structure, with no field plate, it withstood an off-state breakdown voltage above 250 V, with very low leakage and an on/off ratio of about four orders of magnitude.</p>
+<p>The key point the group stressed was the substrate: Ga₂O₃ single crystals can be grown from the melt, like silicon and sapphire, so large substrates can be made at low cost, unlike SiC and GaN. They wrote that despite its high potential, R&D on Ga₂O₃ devices had "lagged".</p>
+
+<h2 id="e-s3">Afterwards</h2>
+<p>The 2012 paper started a worldwide wave of research. Within a decade, β-Ga₂O₃ substrates grew in diameter, epitaxy moved to HVPE and MOCVD with layers tens of micrometres thick, and Schottky diodes and MOSFETs reached kilovolt breakdown. Higashiwaki later noted that Ga₂O₃ has a research history of over 70 years but had been largely ignored by most of the semiconductor community.</p>
+
+<div class="box"><p class="t">Worth remembering</p><p>An "old" material can become new when someone looks at it with a different question. And a first experiment does not need to be perfect; it only needs to be convincing enough that others want to continue.</p></div>
+
+<div class="box ga"><p class="t">Links to the lessons</p><p>Each step of this story has a matching lesson on this site: single-crystal growth (<a href="story-czochralski.html">Czochralski</a>), substrate CMP (<a href="cmp-fundamentals.html">CMP</a>), mesa etching and plasma damage (<a href="etch-profile-integration.html">pattern integration</a>), Schottky contacts (<a href="dev-schottky.html">metal–semiconductor contacts</a>) and breakdown simulation (<a href="tcad-breakdown-cv.html">TCAD</a>).</p></div>
+
+<h2 id="e-s4">Sources</h2>
+<ol class="refs">
+<li>R. Roy, V. G. Hill, E. F. Osborn, "Polymorphism of Ga₂O₃ and the system Ga₂O₃–H₂O," <em>Journal of the American Chemical Society</em> 74, 719 (1952).</li>
+<li>M. Higashiwaki, K. Sasaki, A. Kuramata, T. Masui, S. Yamakoshi, "Gallium oxide (Ga₂O₃) metal-semiconductor field-effect transistors on single-crystal β-Ga₂O₃ (010) substrates," <em>Applied Physics Letters</em> 100, 013504 (2012).</li>
+<li>NICT press release "First demonstration of new semiconductor gallium oxide (Ga₂O₃) transistors" (13 Jan 2012); Semiconductor Today (16 Jan 2012).</li>
+<li>M. Higashiwaki, "β-Ga₂O₃ material properties, growth technologies, and devices: a review," <em>AAPPS Bulletin</em> 32, 3 (2022).</li>
+</ol>
+</div>
+<nav class="pager"><a href="story-blue-led.html">← <span class="l-vi">LED xanh lam: đi ngược số đông</span><span class="l-en">The blue LED: against the majority</span></a><a class="n" href="stories.html"><span class="l-vi">Tất cả câu chuyện</span><span class="l-en">All stories</span> →</a></nav>
+<footer><p><span class="l-vi">Do Thi-Thanh-Huong Vo sưu tầm và viết lại từ các nguồn ghi ở cuối mỗi bài. Hình minh họa được vẽ lại cho trang này. Những chi tiết mang tính giai thoại được ghi rõ là "theo câu chuyện được kể lại".</span><span class="l-en">Collected and retold by Thi-Thanh-Huong Vo from the sources listed at the end of each story. Figures were redrawn for this site. Anecdotal details are marked as "as the story goes".</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

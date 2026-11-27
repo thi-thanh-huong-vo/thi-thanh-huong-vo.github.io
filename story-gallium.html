@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Gallium: nguyên tố được dự đoán trước" data-title-en="Gallium: the element that was predicted">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallium: the element that was predicted · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="Mendeleev&#x27;s gap, Lecoq de Boisbaudran&#x27;s fifteen years of spectroscopy, and the argument over density.">
+<meta property="og:title" content="Gallium: the element that was predicted">
+<meta property="og:description" content="Mendeleev&#x27;s gap, Lecoq de Boisbaudran&#x27;s fifteen years of spectroscopy, and the argument over density.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  .fact{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.6rem 0;margin:1.2rem 0 1.6rem;font-size:.88rem;color:var(--muted)}
+  .fact span:first-child{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:var(--accent)}
+  .storylist{list-style:none;margin:1.5rem 0;padding:0;border-top:1px solid var(--ink)}
+  .storylist li{display:grid;grid-template-columns:5.2rem 1fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--rule);text-align:left}
+  .storylist .yr{font-family:"Source Serif 4",Georgia,serif;font-size:1.35rem;color:var(--accent);line-height:1.2}
+  .storylist a{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+  .storylist a:hover{color:var(--accent);text-decoration:underline}
+  .storylist .who{display:block;font-size:.85rem;color:var(--muted);margin:.15rem 0 .3rem}
+  .storylist .ds{display:block;color:var(--muted);font-size:.94rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="stories.html"><span class="l-vi">Câu chuyện khoa học</span><span class="l-en">Stories from science</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Câu chuyện 2 · 1875</span><span class="l-en">Story 2 · 1875</span></p>
+  <h1><span class="l-vi">Gallium: nguyên tố được dự đoán trước</span><span class="l-en">Gallium: the element that was predicted</span></h1>
+  <p class="sub"><span class="l-vi">Ô trống của Mendeleev, mười lăm năm quang phổ của Lecoq de Boisbaudran, và cuộc tranh cãi về khối lượng riêng.</span><span class="l-en">Mendeleev's gap, Lecoq de Boisbaudran's fifteen years of spectroscopy, and the argument over density.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Gallium là nguyên tố đầu tiên được tìm thấy sau khi Mendeleev công bố bảng tuần hoàn, và là phép thử lớn đầu tiên của bảng ấy. Câu chuyện có đủ cả: một dự đoán táo bạo, mười lăm năm kiên nhẫn với kính quang phổ, một cuộc tranh cãi về khối lượng riêng, và một cái tên bị nghi là chơi chữ.</p>
+<div class="fact"><span>1871–1875</span><span>Saint Petersburg và Paris</span><span>Dmitri Mendeleev, Paul-Émile Lecoq de Boisbaudran</span></div>
+
+<h2 id="v-s1">Một ô trống trong bảng</h2>
+<p>Khi sắp xếp các nguyên tố theo khối lượng nguyên tử và tính chất, Mendeleev cố ý để trống những ô mà ông tin là có nguyên tố chưa được tìm thấy. Ô bên dưới nhôm, ông gọi là <em>eka-aluminium</em> ("eka" trong tiếng Phạn nghĩa là "một", tức "kế tiếp nhôm"). Ông dự đoán khối lượng nguyên tử khoảng 68 và khối lượng riêng khoảng 5,9 g/cm³, cùng với công thức oxide dạng M₂O₃.</p>
+
+<h2 id="v-s2">Mười lăm năm với kính quang phổ</h2>
+<p>Lecoq de Boisbaudran, con một gia đình làm rượu ở Cognac, đã nghiên cứu quang phổ các nguyên tố khoảng mười lăm năm. Năm 1874 ông xuất bản cuốn sách đầu tiên bằng tiếng Pháp về quang phổ hóa học, <em>Spectres lumineux</em>, với phổ của 35 nguyên tố. Ông nghĩ rằng nguyên tố còn thiếu giữa nhôm và indi có thể nằm trong quặng kẽm. Tháng 8 năm 1875, khi phân tích quặng sphalerit (zinc blende) từ mỏ Pierrefitte ở dãy Pyrénées, ông thấy một vạch tím lạ trong phổ phát xạ tia lửa điện. Cuối năm đó ông tách được kim loại bằng điện phân dung dịch hydroxide trong KOH, và sau này phải dùng hơn 4 tấn quặng để thu được 75 gam gallium.</p>
+
+<figure><svg viewBox="0 0 640 240" class="fig-svg" role="img"><rect x="120" y="20" width="70" height="46" style="stroke:var(--muted);fill:var(--paper);stroke-width:1"/><text x="155" y="44" class="nt" text-anchor="middle">B</text><text x="155" y="59" class="tk" text-anchor="middle">10.8</text><rect x="120" y="72" width="70" height="46" style="stroke:var(--muted);fill:var(--paper);stroke-width:1"/><text x="155" y="96" class="nt" text-anchor="middle">Al</text><text x="155" y="111" class="tk" text-anchor="middle">27</text><rect x="120" y="124" width="70" height="46" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/><text x="155" y="148" class="nt" text-anchor="middle">?</text><text x="155" y="163" class="tk" text-anchor="middle">≈68</text><rect x="120" y="176" width="70" height="46" style="stroke:var(--muted);fill:var(--paper);stroke-width:1"/><text x="155" y="200" class="nt" text-anchor="middle">In</text><text x="155" y="215" class="tk" text-anchor="middle">113</text><rect x="40" y="124" width="70" height="46" style="stroke:var(--muted);fill:var(--paper);stroke-width:1"/><text x="75" y="148" class="nt" text-anchor="middle">Zn</text><text x="75" y="163" class="tk" text-anchor="middle">65</text><rect x="200" y="124" width="70" height="46" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/><text x="235" y="148" class="nt" text-anchor="middle">?</text><text x="235" y="163" class="tk" text-anchor="middle">≈72</text><rect x="200" y="72" width="70" height="46" style="stroke:var(--muted);fill:var(--paper);stroke-width:1"/><text x="235" y="96" class="nt" text-anchor="middle">Si</text><text x="235" y="111" class="tk" text-anchor="middle">28</text><text x="155" y="236" class="ns" text-anchor="middle">ô trống trong bảng 1871 của Mendeleev</text><path d="M280,148 H330" style="stroke:var(--accent);stroke-width:1.2" marker-end="url(#mv)"/><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><text x="345" y="70" class="ns" text-anchor="start"></text><text x="510" y="70" class="ns" text-anchor="middle">dự đoán</text><text x="590" y="70" class="ns" text-anchor="middle">đo được</text><line x1="345" y1="80" x2="630" y2="80" style="stroke:var(--rule)"/><text x="345" y="100" class="ns" text-anchor="start">khối lượng nguyên tử</text><text x="510" y="100" class="nt" text-anchor="middle">≈ 68</text><text x="590" y="100" class="nt" text-anchor="middle">69.7</text><line x1="345" y1="110" x2="630" y2="110" style="stroke:var(--rule)"/><text x="345" y="130" class="ns" text-anchor="start">khối lượng riêng (g/cm³)</text><text x="510" y="130" class="nt" text-anchor="middle">5.9</text><text x="590" y="130" class="nt" text-anchor="middle">5.9</text><line x1="345" y1="140" x2="630" y2="140" style="stroke:var(--rule)"/><text x="345" y="160" class="ns" text-anchor="start">oxide</text><text x="510" y="160" class="nt" text-anchor="middle">M₂O₃</text><text x="590" y="160" class="nt" text-anchor="middle">Ga₂O₃</text><line x1="345" y1="170" x2="630" y2="170" style="stroke:var(--rule)"/></svg><figcaption>Hình 1. Ô trống dưới nhôm trong bảng của Mendeleev, và so sánh dự đoán với kết quả đo (giá trị làm tròn). Hình vẽ lại.</figcaption></figure>
+
+<h2 id="v-s3">Cuộc tranh cãi về khối lượng riêng</h2>
+<p>Giá trị khối lượng riêng ban đầu Boisbaudran công bố thấp hơn nhiều so với dự đoán (các tài liệu thường ghi khoảng 4,7 g/cm³). Mendeleev, chưa từng thấy mẫu kim loại, viết thư cho rằng giá trị đúng phải gần 5,9 và mẫu chưa đủ sạch. Boisbaudran tinh chế lại và đo được khoảng 5,9 g/cm³. Khối lượng nguyên tử đo được là 69,7, gần với con số 68 của dự đoán. Hai người còn tranh luận trên tạp chí về công lao: Boisbaudran khẳng định ông tìm ra gallium bằng phương pháp của riêng mình chứ không nhờ bảng tuần hoàn. Dù vậy, chính sự trùng khớp ấy là bằng chứng mạnh nhất cho hệ thống của Mendeleev. Scandium (1879) và germanium (1886) sau đó khớp với hai ô trống khác.</p>
+
+<h2 id="v-s4">Một cái tên hai nghĩa</h2>
+<p>Boisbaudran đặt tên theo <em>Gallia</em>, tên Latin của nước Pháp. Nhưng "Lecoq" đọc như "le coq", con gà trống, mà gà trống trong tiếng Latin là <em>gallus</em>, nên nhiều người nghi ông lén đặt tên theo chính mình.</p>
+
+<div class="box"><p class="t">Điều đáng nhớ</p><p>Một lý thuyết tốt không chỉ giải thích những gì đã biết mà còn dám dự đoán những con số có thể kiểm chứng. Và một phép đo đầu tiên có thể sai vì mẫu bẩn: độ sạch của mẫu là điều kiện của mọi phép đo vật liệu.</p></div>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p><p>Khi đốt trong không khí, gallium tạo oxide trắng Ga₂O₃, đúng dạng M₂O₃ mà Mendeleev dự đoán cho eka-aluminium. Hơn 130 năm sau, chính oxide ấy trở thành một trong những bán dẫn vùng cấm siêu rộng được quan tâm nhất (xem <a href="story-ga2o3.html">câu chuyện Ga₂O₃</a>).</p></div>
+
+<h2 id="v-s5">Nguồn</h2>
+<ol class="refs">
+<li>Linda Hall Library, "Scientist of the Day: Paul Émile Lecoq de Boisbaudran" (2018).</li>
+<li><em>Encyclopædia Britannica</em>, "Gallium"; Encyclopedia.com, "Gallium" và "Boisbaudran, Paul Émile Lecoq de".</li>
+<li>Royal Society of Chemistry, <em>Periodic Table: Gallium</em>.</li>
+<li>S. Kean, "Gallium: it proved that Dmitri Mendeleev wasn't a crackpot," <em>Slate</em> (2010).</li>
+<li>P.-É. Lecoq de Boisbaudran, <em>Comptes Rendus de l'Académie des Sciences</em> 81, 493 (1875).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">Gallium was the first element found after Mendeleev published his periodic table, and the table's first big test. The story has it all: a bold prediction, fifteen years of patience with a spectroscope, an argument over density, and a name suspected of being a pun.</p>
+<div class="fact"><span>1871–1875</span><span>Saint Petersburg and Paris</span><span>Dmitri Mendeleev, Paul-Émile Lecoq de Boisbaudran</span></div>
+
+<h2 id="e-s1">A gap in the table</h2>
+<p>When he ordered the elements by atomic weight and properties, Mendeleev deliberately left gaps where he believed undiscovered elements belonged. The one below aluminium he called <em>eka-aluminium</em> ("eka" is Sanskrit for "one", i.e. "next after aluminium"). He predicted an atomic weight of about 68, a density of about 5.9 g/cm³ and an oxide of the form M₂O₃.</p>
+
+<h2 id="e-s2">Fifteen years with a spectroscope</h2>
+<p>Lecoq de Boisbaudran, from a Cognac wine-making family, had studied the spectra of the elements for about fifteen years. In 1874 he published the first French book on chemical spectroscopy, <em>Spectres lumineux</em>, covering 35 elements. He suspected the missing element between aluminium and indium might hide in zinc ores. In August 1875, analysing zinc blende from the Pierrefitte mine in the Pyrenees, he saw a strange violet line in the spark spectrum. By the end of that year he had isolated the metal by electrolysing its hydroxide in KOH, and he later needed more than 4 tonnes of ore to obtain 75 grams of gallium.</p>
+
+<figure><svg viewBox="0 0 640 240" class="fig-svg" role="img"><rect x="120" y="20" width="70" height="46" style="stroke:var(--muted);fill:var(--paper);stroke-width:1"/><text x="155" y="44" class="nt" text-anchor="middle">B</text><text x="155" y="59" class="tk" text-anchor="middle">10.8</text><rect x="120" y="72" width="70" height="46" style="stroke:var(--muted);fill:var(--paper);stroke-width:1"/><text x="155" y="96" class="nt" text-anchor="middle">Al</text><text x="155" y="111" class="tk" text-anchor="middle">27</text><rect x="120" y="124" width="70" height="46" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/><text x="155" y="148" class="nt" text-anchor="middle">?</text><text x="155" y="163" class="tk" text-anchor="middle">≈68</text><rect x="120" y="176" width="70" height="46" style="stroke:var(--muted);fill:var(--paper);stroke-width:1"/><text x="155" y="200" class="nt" text-anchor="middle">In</text><text x="155" y="215" class="tk" text-anchor="middle">113</text><rect x="40" y="124" width="70" height="46" style="stroke:var(--muted);fill:var(--paper);stroke-width:1"/><text x="75" y="148" class="nt" text-anchor="middle">Zn</text><text x="75" y="163" class="tk" text-anchor="middle">65</text><rect x="200" y="124" width="70" height="46" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/><text x="235" y="148" class="nt" text-anchor="middle">?</text><text x="235" y="163" class="tk" text-anchor="middle">≈72</text><rect x="200" y="72" width="70" height="46" style="stroke:var(--muted);fill:var(--paper);stroke-width:1"/><text x="235" y="96" class="nt" text-anchor="middle">Si</text><text x="235" y="111" class="tk" text-anchor="middle">28</text><text x="155" y="236" class="ns" text-anchor="middle">gaps in Mendeleev's 1871 table</text><path d="M280,148 H330" style="stroke:var(--accent);stroke-width:1.2" marker-end="url(#me)"/><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><text x="345" y="70" class="ns" text-anchor="start"></text><text x="510" y="70" class="ns" text-anchor="middle">predicted</text><text x="590" y="70" class="ns" text-anchor="middle">measured</text><line x1="345" y1="80" x2="630" y2="80" style="stroke:var(--rule)"/><text x="345" y="100" class="ns" text-anchor="start">atomic weight</text><text x="510" y="100" class="nt" text-anchor="middle">≈ 68</text><text x="590" y="100" class="nt" text-anchor="middle">69.7</text><line x1="345" y1="110" x2="630" y2="110" style="stroke:var(--rule)"/><text x="345" y="130" class="ns" text-anchor="start">density (g/cm³)</text><text x="510" y="130" class="nt" text-anchor="middle">5.9</text><text x="590" y="130" class="nt" text-anchor="middle">5.9</text><line x1="345" y1="140" x2="630" y2="140" style="stroke:var(--rule)"/><text x="345" y="160" class="ns" text-anchor="start">oxide</text><text x="510" y="160" class="nt" text-anchor="middle">M₂O₃</text><text x="590" y="160" class="nt" text-anchor="middle">Ga₂O₃</text><line x1="345" y1="170" x2="630" y2="170" style="stroke:var(--rule)"/></svg><figcaption>Figure 1. The gap below aluminium in Mendeleev's table, and prediction versus measurement (rounded values). Redrawn.</figcaption></figure>
+
+<h2 id="e-s3">The argument over density</h2>
+<p>The density Boisbaudran first reported was well below the prediction (usually given as about 4.7 g/cm³). Mendeleev, who had never seen the metal, wrote that the true value should be near 5.9 and that the sample was not pure enough. Boisbaudran purified it again and measured about 5.9 g/cm³. The measured atomic weight was 69.7, close to the predicted 68. The two also argued in print over credit: Boisbaudran insisted he had found gallium by his own method, not by the periodic table. Even so, the match was the strongest evidence for Mendeleev's system. Scandium (1879) and germanium (1886) later filled two other gaps.</p>
+
+<h2 id="e-s4">A name with two meanings</h2>
+<p>Boisbaudran named it after <em>Gallia</em>, the Latin name for France. But "Lecoq" sounds like "le coq", the rooster, and the Latin for rooster is <em>gallus</em>, so many suspected he had quietly named it after himself.</p>
+
+<div class="box"><p class="t">Worth remembering</p><p>A good theory does not only explain what is known; it dares to predict numbers that can be checked. And a first measurement can be wrong because the sample is dirty: sample purity underlies every materials measurement.</p></div>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p><p>Burned in air, gallium forms the white oxide Ga₂O₃, exactly the M₂O₃ form Mendeleev predicted for eka-aluminium. More than 130 years later, that oxide became one of the most watched ultra-wide-bandgap semiconductors (see the <a href="story-ga2o3.html">Ga₂O₃ story</a>).</p></div>
+
+<h2 id="e-s5">Sources</h2>
+<ol class="refs">
+<li>Linda Hall Library, "Scientist of the Day: Paul Émile Lecoq de Boisbaudran" (2018).</li>
+<li><em>Encyclopædia Britannica</em>, "Gallium"; Encyclopedia.com, "Gallium" and "Boisbaudran, Paul Émile Lecoq de".</li>
+<li>Royal Society of Chemistry, <em>Periodic Table: Gallium</em>.</li>
+<li>S. Kean, "Gallium: it proved that Dmitri Mendeleev wasn't a crackpot," <em>Slate</em> (2010).</li>
+<li>P.-É. Lecoq de Boisbaudran, <em>Comptes Rendus de l'Académie des Sciences</em> 81, 493 (1875).</li>
+</ol>
+</div>
+<nav class="pager"><a href="story-braun.html">← <span class="l-vi">Ferdinand Braun và bộ chỉnh lưu đầu tiên</span><span class="l-en">Ferdinand Braun and the first rectifier</span></a><a class="n" href="story-czochralski.html"><span class="l-vi">Czochralski và ngòi bút nhúng nhầm</span><span class="l-en">Czochralski and the pen in the wrong pot</span> →</a></nav>
+<footer><p><span class="l-vi">Do Thi-Thanh-Huong Vo sưu tầm và viết lại từ các nguồn ghi ở cuối mỗi bài. Hình minh họa được vẽ lại cho trang này. Những chi tiết mang tính giai thoại được ghi rõ là "theo câu chuyện được kể lại".</span><span class="l-en">Collected and retold by Thi-Thanh-Huong Vo from the sources listed at the end of each story. Figures were redrawn for this site. Anecdotal details are marked as "as the story goes".</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>
