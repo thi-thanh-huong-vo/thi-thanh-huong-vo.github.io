@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Điện áp đánh thủng của diode: vật lý và phương pháp mô phỏng" data-title-en="Diode breakdown voltage: physics and simulation methods">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diode breakdown voltage: physics and simulation methods · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="Impact ionization, ionization integrals, planar NPT/PT BV, ABA, IIC, self-consistent methods and avalanche driving force.">
+<meta property="og:title" content="Diode breakdown voltage: physics and simulation methods">
+<meta property="og:description" content="Impact ionization, ionization integrals, planar NPT/PT BV, ABA, IIC, self-consistent methods and avalanche driving force.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  p code,li code,td code{overflow-wrap:anywhere}
+</style>
+<style>
+  pre{background:var(--box);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;overflow-x:auto;font-size:.84rem;line-height:1.5;margin:1rem 0;text-align:left}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88em}
+  pre code{font-size:1em;white-space:pre}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}
+  details.ans summary{cursor:pointer;font-weight:600}
+  details.ans[open] summary{margin-bottom:.6rem}
+  .anote{font-size:.9rem;color:var(--muted)}
+  h3{font-family:"Source Serif 4",Georgia,serif;font-size:1.08rem;margin:1.4rem 0 .5rem}
+</style></head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="tcad.html"><span class="l-vi">TCAD với Sentaurus</span><span class="l-en">TCAD with Sentaurus</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 3 · Bài 4</span><span class="l-en">Part 3 · Lesson 4</span></p>
+  <h1><span class="l-vi">Điện áp đánh thủng của diode: vật lý và phương pháp mô phỏng</span><span class="l-en">Diode breakdown voltage: physics and simulation methods</span></h1>
+  <p class="sub"><span class="l-vi">Ion hóa va chạm, tích phân ion hóa, BV phẳng NPT/PT, ABA, IIC, các phương pháp tự hợp và động lực avalanche.</span><span class="l-en">Impact ionization, ionization integrals, planar NPT/PT BV, ABA, IIC, self-consistent methods and avalanche driving force.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Điện áp đánh thủng (BV) là thông số quan trọng nhất của một diode công suất, và cũng là bài toán mô phỏng khó nhất: trước đánh thủng dòng gần như không đổi, sau đánh thủng chỉ một chút điện áp đã làm dòng tăng nhiều bậc. Bài này đi từ vật lý ion hóa va chạm tới các phương pháp mô phỏng BV trong Sentaurus Device, giải thích từng khối lệnh và khi nào nên dùng phương pháp nào.</p>
+
+<h2 id="v-s1">1. Ion hóa va chạm và hệ số ion hóa</h2>
+<p>Trong điện trường mạnh, một electron (hay lỗ trống) thu đủ năng lượng giữa hai lần va chạm để bẻ một liên kết, tạo thêm một cặp electron–lỗ trống. Cặp mới cũng được gia tốc và tiếp tục ion hóa: đó là thác lũ (avalanche). Mức độ được mô tả bằng <strong>hệ số ion hóa</strong> \(\alpha_n\), \(\alpha_p\): số cặp được tạo trên một đơn vị quãng đường (cm⁻¹). Thực nghiệm cho thấy chúng tăng rất nhanh theo điện trường, theo dạng Chynoweth:</p>
+$$\alpha(E)=a\,\exp\left(-\frac{b}{E}\right)$$
+<figure><svg viewBox="0 0 600 280" class="fig-svg" role="img"><line x1="70" y1="230" x2="570" y2="230" class="ax"/><line x1="70" y1="230" x2="70" y2="30" class="ax"/><line x1="70.0" y1="230" x2="70.0" y2="235" class="ax"/><text x="70.0" y="250" class="tk" text-anchor="middle">200</text><line x1="236.7" y1="230" x2="236.7" y2="235" class="ax"/><text x="236.7" y="250" class="tk" text-anchor="middle">400</text><line x1="403.3" y1="230" x2="403.3" y2="235" class="ax"/><text x="403.3" y="250" class="tk" text-anchor="middle">600</text><line x1="570.0" y1="230" x2="570.0" y2="235" class="ax"/><text x="570.0" y="250" class="tk" text-anchor="middle">800</text><line x1="65" y1="230.0" x2="70" y2="230.0" class="ax"/><line x1="70" y1="230.0" x2="570" y2="230.0" class="grid"/><text x="61" y="234.0" class="tk" text-anchor="end">1</text><line x1="65" y1="163.3" x2="70" y2="163.3" class="ax"/><line x1="70" y1="163.3" x2="570" y2="163.3" class="grid"/><text x="61" y="167.3" class="tk" text-anchor="end">10²</text><line x1="65" y1="96.7" x2="70" y2="96.7" class="ax"/><line x1="70" y1="96.7" x2="570" y2="96.7" class="grid"/><text x="61" y="100.7" class="tk" text-anchor="end">10⁴</text><line x1="65" y1="30.0" x2="70" y2="30.0" class="ax"/><line x1="70" y1="30.0" x2="570" y2="30.0" class="grid"/><text x="61" y="34.0" class="tk" text-anchor="end">10⁶</text><text x="320.0" y="274" class="lab" text-anchor="middle">Điện trường E (kV/cm)</text><text x="14" y="130.0" class="lab" text-anchor="middle" transform="rotate(-90 14 130.0)">α (cm⁻¹), thang log</text><path d="M70.0,124.2 L74.2,122.0 L78.3,120.0 L82.5,118.0 L86.7,116.1 L90.8,114.3 L95.0,112.6 L99.2,110.9 L103.3,109.4 L107.5,107.8 L111.7,106.4 L115.8,105.0 L120.0,103.6 L124.2,102.3 L128.3,101.1 L132.5,99.9 L136.7,98.7 L140.8,97.6 L145.0,96.6 L149.2,95.5 L153.3,94.5 L157.5,93.5 L161.7,92.6 L165.8,91.7 L170.0,90.8 L174.2,89.9 L178.3,89.1 L182.5,88.3 L186.7,87.5 L190.8,86.8 L195.0,86.0 L199.2,85.3 L203.3,84.6 L207.5,83.9 L211.7,83.3 L215.8,82.6 L220.0,82.0 L224.2,81.4 L228.3,80.8 L232.5,80.2 L236.7,79.7 L240.8,79.1 L245.0,78.6 L249.2,78.0 L253.3,77.5 L257.5,77.0 L261.7,76.5 L265.8,76.1 L270.0,75.6 L274.2,75.1 L278.3,74.7 L282.5,74.3 L286.7,73.8 L290.8,73.4 L295.0,73.0 L299.2,72.6 L303.3,72.2 L307.5,71.8 L311.7,71.5 L315.8,71.1 L320.0,70.7 L324.2,70.4 L328.3,70.0 L332.5,69.7 L336.7,69.4 L340.8,69.0 L345.0,68.7 L349.2,68.4 L353.3,68.1 L357.5,67.8 L361.7,67.5 L365.8,67.2 L370.0,66.9 L374.2,66.6 L378.3,66.4 L382.5,66.1 L386.7,65.8 L390.8,65.6 L395.0,65.3 L399.2,65.1 L403.3,64.8 L407.5,64.6 L411.7,64.3 L415.8,64.1 L420.0,63.8 L424.2,63.6 L428.3,63.4 L432.5,63.2 L436.7,62.9 L440.8,62.7 L445.0,62.5 L449.2,62.3 L453.3,62.1 L457.5,61.9 L461.7,61.7 L465.8,61.5 L470.0,61.3 L474.2,61.1 L478.3,60.9 L482.5,60.7 L486.7,60.6 L490.8,60.4 L495.0,60.2 L499.2,60.0 L503.3,59.9 L507.5,59.7 L511.7,59.5 L515.8,59.3 L520.0,59.2 L524.2,59.0 L528.3,58.9 L532.5,58.7 L536.7,58.5 L540.8,58.4 L545.0,58.2 L549.2,58.1 L553.3,57.9 L557.5,57.8 L561.7,57.7 L565.8,57.5 L570.0,57.4" class="s1" fill="none"/><path d="M70.0,170.7 L74.2,167.1 L78.3,163.7 L82.5,160.4 L86.7,157.3 L90.8,154.4 L95.0,151.5 L99.2,148.8 L103.3,146.2 L107.5,143.7 L111.7,141.3 L115.8,138.9 L120.0,136.7 L124.2,134.6 L128.3,132.5 L132.5,130.5 L136.7,128.6 L140.8,126.8 L145.0,125.0 L149.2,123.3 L153.3,121.6 L157.5,120.0 L161.7,118.4 L165.8,116.9 L170.0,115.5 L174.2,114.0 L178.3,112.7 L182.5,111.3 L186.7,110.0 L190.8,108.8 L195.0,107.6 L199.2,106.4 L203.3,105.2 L207.5,104.1 L211.7,103.0 L215.8,102.0 L220.0,100.9 L224.2,99.9 L228.3,98.9 L232.5,98.0 L236.7,97.0 L240.8,96.3 L245.0,95.6 L249.2,94.8 L253.3,94.1 L257.5,93.4 L261.7,92.8 L265.8,92.1 L270.0,91.5 L274.2,90.9 L278.3,90.2 L282.5,89.6 L286.7,89.1 L290.8,88.5 L295.0,87.9 L299.2,87.4 L303.3,86.8 L307.5,86.3 L311.7,85.8 L315.8,85.3 L320.0,84.8 L324.2,84.3 L328.3,83.8 L332.5,83.4 L336.7,82.9 L340.8,82.5 L345.0,82.0 L349.2,81.6 L353.3,81.2 L357.5,80.7 L361.7,80.3 L365.8,79.9 L370.0,79.5 L374.2,79.2 L378.3,78.8 L382.5,78.4 L386.7,78.0 L390.8,77.7 L395.0,77.3 L399.2,77.0 L403.3,76.6 L407.5,76.3 L411.7,76.0 L415.8,75.6 L420.0,75.3 L424.2,75.0 L428.3,74.7 L432.5,74.4 L436.7,74.1 L440.8,73.8 L445.0,73.5 L449.2,73.2 L453.3,72.9 L457.5,72.6 L461.7,72.4 L465.8,72.1 L470.0,71.8 L474.2,71.6 L478.3,71.3 L482.5,71.0 L486.7,70.8 L490.8,70.5 L495.0,70.3 L499.2,70.1 L503.3,69.8 L507.5,69.6 L511.7,69.3 L515.8,69.1 L520.0,68.9 L524.2,68.7 L528.3,68.5 L532.5,68.2 L536.7,68.0 L540.8,67.8 L545.0,67.6 L549.2,67.4 L553.3,67.2 L557.5,67.0 L561.7,66.8 L565.8,66.6 L570.0,66.4" class="s2" fill="none"/><line x1="360" y1="170" x2="384" y2="170" class="s1"/><text x="390" y="174" class="tk">điện tử α<tspan dy="3" style="font-size:8px">n</tspan></text><line x1="360" y1="188" x2="384" y2="188" class="s2"/><text x="390" y="192" class="tk">lỗ trống α<tspan dy="3" style="font-size:8px">p</tspan></text></svg><figcaption>Hình 1. Hệ số ion hóa của Si theo điện trường, tính từ các hằng số của Van Overstraeten và De Man (1970): electron \(a=7{,}03\times10^5\) cm⁻¹, \(b=1{,}231\times10^6\) V/cm; lỗ trống \(a=1{,}582\times10^6\) cm⁻¹, \(b=2{,}036\times10^6\) V/cm (dưới 400 kV/cm). Tăng điện trường gấp đôi làm α tăng nhiều bậc.</figcaption></figure>
+<p>Tốc độ sinh hạt tải do avalanche tỉ lệ với dòng: \(G=(\alpha_n|J_n|+\alpha_p|J_p|)/q\). Khi không có dòng thì không có sinh hạt, dù điện trường lớn; đây là lý do ABA (mục 5) chỉ tính được tích phân ion hóa chứ không tính được dòng.</p>
+
+<h2 id="v-s2">2. Tích phân ion hóa và điều kiện đánh thủng</h2>
+<p>Xét một electron đi vào vùng nghèo ở một mép và đi dọc đường sức tới mép kia. Số cặp nó sinh ra (tính cả các thế hệ sau) được đặc trưng bằng tích phân ion hóa (Sze &amp; Ng, Ch. 2):</p>
+$$I_n=\int_0^W\alpha_n\exp\left[-\int_0^x(\alpha_n-\alpha_p)\,dx'\right]dx$$
+<p>Hệ số nhân \(M_n=1/(1-I_n)\) tiến tới vô cùng khi \(I_n\to1\): đó là điều kiện đánh thủng thác lũ. Tích phân của lỗ trống \(I_p\) được viết tương tự, đi theo chiều ngược lại; hai tích phân khác nhau trước đánh thủng nhưng cùng đạt 1 tại đúng điện áp đánh thủng.</p>
+<figure><svg viewBox="0 0 600 280" class="fig-svg" role="img"><line x1="70" y1="230" x2="570" y2="230" class="ax"/><line x1="70" y1="230" x2="70" y2="30" class="ax"/><line x1="70.0" y1="230" x2="70.0" y2="235" class="ax"/><text x="70.0" y="250" class="tk" text-anchor="middle">0</text><line x1="231.3" y1="230" x2="231.3" y2="235" class="ax"/><text x="231.3" y="250" class="tk" text-anchor="middle">20</text><line x1="392.6" y1="230" x2="392.6" y2="235" class="ax"/><text x="392.6" y="250" class="tk" text-anchor="middle">40</text><line x1="553.9" y1="230" x2="553.9" y2="235" class="ax"/><text x="553.9" y="250" class="tk" text-anchor="middle">60</text><line x1="65" y1="230.0" x2="70" y2="230.0" class="ax"/><line x1="70" y1="230.0" x2="570" y2="230.0" class="grid"/><text x="61" y="234.0" class="tk" text-anchor="end">0</text><line x1="65" y1="180.0" x2="70" y2="180.0" class="ax"/><line x1="70" y1="180.0" x2="570" y2="180.0" class="grid"/><text x="61" y="184.0" class="tk" text-anchor="end">0.5</text><line x1="65" y1="130.0" x2="70" y2="130.0" class="ax"/><line x1="70" y1="130.0" x2="570" y2="130.0" class="grid"/><text x="61" y="134.0" class="tk" text-anchor="end">1</text><line x1="65" y1="80.0" x2="70" y2="80.0" class="ax"/><line x1="70" y1="80.0" x2="570" y2="80.0" class="grid"/><text x="61" y="84.0" class="tk" text-anchor="end">1.5</text><line x1="65" y1="30.0" x2="70" y2="30.0" class="ax"/><line x1="70" y1="30.0" x2="570" y2="30.0" class="grid"/><text x="61" y="34.0" class="tk" text-anchor="end">2</text><text x="320.0" y="274" class="lab" text-anchor="middle">Điện áp ngược V<tspan dy="3" style="font-size:8px">R</tspan><tspan dy="-3"> </tspan> (V)</text><text x="14" y="130.0" class="lab" text-anchor="middle" transform="rotate(-90 14 130.0)">Tích phân ion hóa</text><path d="M70.0,230.0 L74.0,230.0 L78.1,230.0 L82.1,230.0 L86.1,230.0 L90.2,230.0 L94.2,230.0 L98.2,230.0 L102.3,230.0 L106.3,230.0 L110.3,229.9 L114.4,229.9 L118.4,229.9 L122.4,229.8 L126.5,229.7 L130.5,229.6 L134.5,229.5 L138.5,229.4 L142.6,229.2 L146.6,229.1 L150.6,228.9 L154.7,228.6 L158.7,228.3 L162.7,228.0 L166.8,227.7 L170.8,227.3 L174.8,226.9 L178.9,226.5 L182.9,226.0 L186.9,225.5 L191.0,224.9 L195.0,224.3 L199.0,223.7 L203.1,223.0 L207.1,222.3 L211.1,221.5 L215.2,220.7 L219.2,219.9 L223.2,219.1 L227.3,218.1 L231.3,217.2 L235.3,216.2 L239.4,215.2 L243.4,214.2 L247.4,213.1 L251.5,212.0 L255.5,210.9 L259.5,209.7 L263.5,208.5 L267.6,207.3 L271.6,206.0 L275.6,204.8 L279.7,203.5 L283.7,202.1 L287.7,200.8 L291.8,199.4 L295.8,198.1 L299.8,196.7 L303.9,195.2 L307.9,193.8 L311.9,192.4 L316.0,190.9 L320.0,189.5 L324.0,188.0 L328.1,186.5 L332.1,185.0 L336.1,183.5 L340.2,182.0 L344.2,180.5 L348.2,179.0 L352.3,177.5 L356.3,175.9 L360.3,174.4 L364.4,172.9 L368.4,171.4 L372.4,169.9 L376.5,168.4 L380.5,166.8 L384.5,165.3 L388.5,163.8 L392.6,162.3 L396.6,160.9 L400.6,159.4 L404.7,157.9 L408.7,156.4 L412.7,155.0 L416.8,153.5 L420.8,152.1 L424.8,150.6 L428.9,149.2 L432.9,147.8 L436.9,146.4 L441.0,145.0 L445.0,143.6 L449.0,142.2 L453.1,140.9 L457.1,139.5 L461.1,138.2 L465.2,136.9 L469.2,135.6 L473.2,134.3 L477.3,133.0 L481.3,131.7 L485.3,130.4 L489.4,129.2 L493.4,127.9 L497.4,126.7 L501.5,125.5 L505.5,124.3 L509.5,123.2 L513.5,122.0 L517.6,120.9 L521.6,119.8 L525.6,118.7 L529.7,117.6 L533.7,116.5 L537.7,115.5 L541.8,114.4 L545.8,113.4 L549.8,112.4 L553.9,111.4 L557.9,110.5 L561.9,109.5 L566.0,108.6 L570.0,107.6" class="s1" fill="none"/><path d="M70.0,230.0 L74.0,230.0 L78.1,230.0 L82.1,230.0 L86.1,230.0 L90.2,230.0 L94.2,230.0 L98.2,230.0 L102.3,230.0 L106.3,230.0 L110.3,230.0 L114.4,230.0 L118.4,230.0 L122.4,230.0 L126.5,230.0 L130.5,230.0 L134.5,230.0 L138.5,230.0 L142.6,230.0 L146.6,230.0 L150.6,230.0 L154.7,230.0 L158.7,230.0 L162.7,230.0 L166.8,229.9 L170.8,229.9 L174.8,229.9 L178.9,229.9 L182.9,229.9 L186.9,229.8 L191.0,229.8 L195.0,229.7 L199.0,229.7 L203.1,229.7 L207.1,229.6 L211.1,229.5 L215.2,229.5 L219.2,229.4 L223.2,229.3 L227.3,229.2 L231.3,229.1 L235.3,228.9 L239.4,228.8 L243.4,228.7 L247.4,228.5 L251.5,228.3 L255.5,228.2 L259.5,228.0 L263.5,227.7 L267.6,227.5 L271.6,227.2 L275.6,227.0 L279.7,226.7 L283.7,226.4 L287.7,226.0 L291.8,225.6 L295.8,225.3 L299.8,224.8 L303.9,224.4 L307.9,223.9 L311.9,223.4 L316.0,222.9 L320.0,222.3 L324.0,221.7 L328.1,221.0 L332.1,220.3 L336.1,219.6 L340.2,218.8 L344.2,218.0 L348.2,217.1 L352.3,216.2 L356.3,215.2 L360.3,214.2 L364.4,213.1 L368.4,212.0 L372.4,210.7 L376.5,209.5 L380.5,208.1 L384.5,206.7 L388.5,205.1 L392.6,203.5 L396.6,201.9 L400.6,200.1 L404.7,198.2 L408.7,196.3 L412.7,194.2 L416.8,192.0 L420.8,189.7 L424.8,187.3 L428.9,184.8 L432.9,182.1 L436.9,179.3 L441.0,176.4 L445.0,173.3 L449.0,170.0 L453.1,166.6 L457.1,163.0 L461.1,159.2 L465.2,155.2 L469.2,151.1 L473.2,146.7 L477.3,142.1 L481.3,137.3 L485.3,132.3 L489.4,127.0 L493.4,121.6 L497.4,115.8 L501.5,109.8 L505.5,103.6 L509.5,97.0 L513.5,90.2 L517.6,83.0 L521.6,75.6 L525.6,67.8 L529.7,59.6 L533.7,51.1 L537.7,42.2 L541.8,33.0" class="s2" fill="none"/><line x1="90" y1="60" x2="114" y2="60" class="s1"/><text x="120" y="64" class="tk">I<tspan dy="3" style="font-size:8px">n</tspan><tspan dy="-3"> </tspan> (điện tử khởi phát)</text><line x1="90" y1="78" x2="114" y2="78" class="s2"/><text x="120" y="82" class="tk">I<tspan dy="3" style="font-size:8px">p</tspan><tspan dy="-3"> </tspan> (lỗ trống khởi phát)</text><path d="M70,130.0 H570" style="stroke:var(--s3);stroke-dasharray:5 4"/><path d="M486.9,130.0 V230" style="stroke:var(--muted);stroke-dasharray:3 3"/><text x="482.93548387096774" y="218.0" class="tk" text-anchor="end">BV ≈ 52 V</text></svg><figcaption>Hình 2. Tích phân ion hóa của electron và lỗ trống theo điện áp ngược cho tiếp giáp Si p⁺n một phía, \(N_d=10^{16}\) cm⁻³, tính số trên trang này bằng mô hình nghèo hoàn toàn và hệ số ở Hình 1. Cả hai đạt 1 ở khoảng 52 V, cùng cỡ với giá trị kinh điển cho mức pha tạp này.</figcaption></figure>
+
+<h2 id="v-s3">3. BV của tiếp giáp phẳng và vai trò của mép</h2>
+<p>Vì α tăng cực nhanh theo E, ta có thể coi đánh thủng xảy ra khi điện trường đỉnh đạt một <strong>trường tới hạn</strong> \(E_c\). Với tiếp giáp một phía, lớp trôi pha tạp \(N_D\) đủ dày (không xuyên thủng, NPT), điện trường có dạng tam giác và (Baliga, Ch. 3):</p>
+$$BV_{NPT}=\frac{\epsilon_sE_c^2}{2qN_D},\qquad W_D=\frac{2BV}{E_c}$$
+<p>Nếu lớp trôi mỏng hơn \(W_D\) và kết thúc bằng một lớp n⁺ (xuyên thủng, PT), điện trường có dạng hình thang:</p>
+$$BV_{PT}=E_cW_n-\frac{qN_DW_n^2}{2\epsilon_s}$$
+<figure><svg viewBox="0 0 640 250" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><text x="170" y="20" class="ns" text-anchor="middle">(a) Không xuyên thủng (NPT)</text><path d="M40,200 H310 M40,200 V40" style="stroke:var(--muted)"/><path d="M40,60 L280,200" style="stroke:var(--s1);stroke-width:2.2;fill:none"/><path d="M40,60 L280,200 L40,200 Z" style="fill:var(--accent-soft);opacity:.5"/><text x="282" y="216" class="tk" text-anchor="middle">W<tspan dy="3" style="font-size:8px">D</tspan></text><text x="100" y="140" class="tk" text-anchor="start">BV = ½·E<tspan dy="3" style="font-size:8px">c</tspan><tspan dy="-3">·W</tspan><tspan dy="3" style="font-size:8px">D</tspan></text><text x="34" y="64" class="tk" text-anchor="end">E<tspan dy="3" style="font-size:8px">c</tspan></text><text x="308" y="216" class="tk" text-anchor="middle">x</text><text x="490" y="20" class="ns" text-anchor="middle">(b) Xuyên thủng (PT): lớp trôi mỏng</text><path d="M360,200 H630 M360,200 V40" style="stroke:var(--muted)"/><path d="M360,60 L510,130 V200" style="stroke:var(--s1);stroke-width:2.2;fill:none"/><path d="M360,60 L510,130 V200 H360 Z" style="fill:var(--accent-soft);opacity:.5"/><rect x="510" y="45" width="40" height="155" style="fill:var(--s2);opacity:.15"/><text x="530" y="60" class="tk" text-anchor="middle">n⁺</text><text x="510" y="216" class="tk" text-anchor="middle">W<tspan dy="3" style="font-size:8px">n</tspan></text><text x="380" y="180" class="tk" text-anchor="start">hình thang</text><text x="354" y="64" class="tk" text-anchor="end">E<tspan dy="3" style="font-size:8px">c</tspan></text><text x="628" y="216" class="tk" text-anchor="middle">x</text></svg><figcaption>Hình 3. Phân bố điện trường tại đánh thủng: (a) cấu trúc NPT, tam giác; (b) cấu trúc PT, hình thang khi vùng nghèo chạm lớp n⁺.</figcaption></figure>
+<p>Thực tế \(E_c\) giảm nhẹ khi pha tạp giảm, nên công thức trên chỉ là ước lượng. Quan trọng hơn, linh kiện thật không phẳng: ở mép anode, đường sức chụm lại (tiếp giáp trụ, tiếp giáp cầu), điện trường đỉnh lớn hơn nhiều so với tiếp giáp phẳng, và BV thực đo thường thấp hơn đáng kể BV phẳng. Vì vậy BV phải được mô phỏng trong 2D (hoặc 3D) có đầy đủ cấu trúc kết thúc mép (tấm trường, vòng bảo vệ, vùng cấy).</p>
+
+<h2 id="v-s4">4. Vì sao mô phỏng BV khó, và các phương pháp</h2>
+<figure><svg viewBox="0 0 640 300" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><path d="M60,250 H610 M60,250 V30" style="stroke:var(--muted)"/><path d="M60.0,244.0 L64.6,243.9 L69.2,243.8 L73.8,243.7 L78.4,243.6 L83.0,243.5 L87.6,243.4 L92.2,243.3 L96.8,243.2 L101.4,243.1 L106.0,243.0 L110.6,242.9 L115.2,242.8 L119.8,242.7 L124.4,242.6 L129.0,242.5 L133.6,242.4 L138.2,242.3 L142.8,242.2 L147.4,242.1 L152.0,242.0 L156.6,241.9 L161.2,241.8 L165.8,241.7 L170.4,241.6 L175.0,241.5 L179.6,241.4 L184.2,241.3 L188.8,241.2 L193.4,241.1 L198.0,241.0 L202.6,240.9 L207.2,240.8 L211.8,240.7 L216.4,240.6 L221.0,240.5 L225.6,240.4 L230.2,240.3 L234.8,240.2 L239.4,240.1 L244.0,240.0 L248.6,239.9 L253.2,239.8 L257.8,239.7 L262.4,239.6 L267.0,239.5 L271.6,239.4 L276.2,239.3 L280.8,239.2 L285.4,239.1 L290.0,239.0 L294.6,238.9 L299.2,238.8 L303.8,238.7 L308.4,238.6 L313.0,238.5 L317.6,238.4 L322.2,238.3 L326.8,238.2 L331.4,238.1 L336.0,238.0 L340.6,237.9 L345.2,237.8 L349.8,237.7 L354.4,237.6 L359.0,237.5 L363.6,237.4 L368.2,237.3 L372.8,237.2 L377.4,237.1 L382.0,237.0 L386.6,236.9 L391.2,236.8 L395.8,236.7 L400.4,236.6 L405.0,236.5 L409.6,236.4 L414.2,236.3 L418.8,236.2 L423.4,236.1 L428.0,236.0 L432.6,235.9 L437.2,235.8 L441.8,235.7 L446.4,235.6 L451.0,235.5 L455.6,235.4 L460.2,235.3 L464.8,235.2 L469.4,235.1 L474.0,235.0 L478.6,234.9 L483.2,234.8 L487.8,234.7 L492.4,234.6 L497.0,234.5 L501.6,234.4 L506.2,234.3 L510.8,234.2 L515.4,234.1 L520.0,234.0 C530,220 540,130 530,90 C515,60 460,50 470,20" style="stroke:var(--s1);stroke-width:2.4;fill:none"/><path d="M580,250 L400,40" style="stroke:var(--s2);stroke-width:1.4;stroke-dasharray:6 4"/><text x="395" y="52" class="ns" text-anchor="end">đường tải của điện trở ngoài</text><rect x="62" y="190" width="455" height="44" style="fill:var(--accent-soft);opacity:.45"/><text x="290" y="208" class="ns" text-anchor="middle">trước đánh thủng: dòng nhỏ, quét áp được</text><text x="290" y="224" class="ns" text-anchor="middle">ABA (chỉ Poisson), IIC (có hạt tải, avalanche hậu xử lý)</text><text x="538" y="140" class="ns" text-anchor="start">sau đánh thủng:</text><text x="538" y="155" class="ns" text-anchor="start">avalanche tự hợp</text><text x="482" y="28" class="ns" text-anchor="start">snapback</text><text x="330" y="290" class="lab" text-anchor="middle">Điện áp ngược</text><text x="24" y="140" class="lab" text-anchor="middle" transform="rotate(-90 24 140)">Dòng ngược (log)</text></svg><figcaption>Hình 4. Đường dòng–áp ngược điển hình (dạng định tính). Trước đánh thủng, quét điện áp hoạt động tốt; sau đánh thủng, dòng tăng dốc đứng và có thể bật ngược (snapback), cần điều khiển gián tiếp qua dòng hoặc qua điện trở tải.</figcaption></figure>
+<p>Tài liệu đào tạo Sentaurus Device (Chương 11) chia các phương pháp thành hai nhóm. Bảng sau tóm tắt bằng lời của trang này:</p>
+<div class="tablewrap"><table>
+<tr><th>Phương pháp</th><th>Giải gì</th><th>Điểm mạnh</th><th>Giới hạn</th></tr>
+<tr><td>ABA (approximate breakdown analysis)</td><td>chỉ Poisson, tính tích phân ion hóa</td><td>nhanh, ít bộ nhớ, chịu được lưới thô, không ngại vùng bán dẫn thả nổi</td><td>chỉ cho trạng thái tắt, dòng không đáng kể; thường đánh giá thấp BV</td></tr>
+<tr><td>IIC (ionization integrals with carriers)</td><td>đủ phương trình hạt tải; avalanche tính ở bước hậu xử lý</td><td>chính xác hơn ABA, dùng được cho 3D</td><td>người dùng phải tự quyết khi nào dừng</td></tr>
+<tr><td>Điện trở ngoài</td><td>avalanche tự hợp, phân cực qua điện trở nối tiếp</td><td>đáng tin cậy nhất cho phần lớn bài toán</td><td>cần chạy thử để chọn điện trở; chậm</td></tr>
+<tr><td>Chuyển điều kiện biên áp → dòng</td><td>avalanche tự hợp, quét dòng sau điểm chuyển</td><td>theo được đường cong phức tạp, cả điện trở vi phân âm</td><td>nhạy với bước tại điểm chuyển</td></tr>
+<tr><td>Continuation</td><td>avalanche tự hợp, đường tải tự điều chỉnh</td><td>tự động, không cần biết trước dạng đường cong</td><td>nhạy với chất lượng lưới và nhiễu dòng; có thể tốn hơn</td></tr>
+<tr><td>Transient</td><td>như điện trở ngoài nhưng quét theo thời gian</td><td>cần khi có bẫy động hoặc vùng thả nổi</td><td>dòng dịch chuyển có thể làm sai kết quả nếu quét quá nhanh</td></tr>
+</table></div>
+<p>Trong ví dụ MOSFET của tài liệu đào tạo, ABA nhanh nhất, IIC chậm hơn khoảng hai lần, còn các phương pháp tự hợp chậm hơn ABA khoảng bốn đến sáu lần.</p>
+
+<h2 id="v-s5">5. ABA: chỉ giải Poisson</h2>
+<p><strong>Ý tưởng.</strong> Giả sử các mức chuẩn Fermi không đổi (gần cân bằng, gần như không có dòng). Khi đó chỉ cần giải Poisson ở mỗi điểm phân cực để có điện trường, rồi tính tích phân ion hóa dọc các đường sức. Ví dụ cho một diode, cực quét tên <code>anode</code>:</p>
+<pre><code>Physics {
+  Fermi
+  Recombination ( Avalanche (ElectricField) )   * ABA dung luc day la dien truong
+}
+Plot {
+  eIonIntegral hIonIntegral MeanIonIntegral     * tich phan ion hoa tren luoi
+  eAlphaAvalanche hAlphaAvalanche               * he so ion hoa tai moi diem
+}
+Math {
+  ComputeIonizationIntegrals ( WriteAll )       * bat tinh tich phan; WriteAll: ghi moi duong vao log
+  BreakAtIonIntegral ( 1 1.0 )                  * dung khi 1 tich phan vuot 1.0
+}
+Solve {
+  Coupled ( Iterations = 100 ) { Poisson }
+  Quasistationary (
+    InitialStep = 1e-3  Increment = 1.41  MinStep = 1e-7  MaxStep = 0.02
+    Goal { Name = "anode" Voltage = -2000 }     * dat xa hon BV du kien
+  ) { Coupled { Poisson } }
+}</code></pre>
+<ul>
+<li><code>Avalanche (ElectricField)</code>: với ABA, động lực (driving force) của mô hình avalanche phải là điện trường, vì không có dòng để tính gradient mức chuẩn Fermi.</li>
+<li><code>ComputeIonizationIntegrals</code> bật việc tính tích phân. Mặc định chỉ đường có giá trị lớn nhất được báo cáo; <code>WriteAll</code> ghi mọi đường đã tính vào tệp log.</li>
+<li><code>BreakAtIonIntegral (n v)</code>: dừng quét khi có <code>n</code> tích phân vượt giá trị <code>v</code>. Tích phân lớn hơn 1 nghĩa là điều kiện thác lũ đã đạt.</li>
+<li>Giá trị tích phân theo điện áp được lưu tự động trong tệp <code>.plt</code> với tên <code>PhiElectron</code> và <code>PhiHole</code>: vẽ chúng theo điện áp anode như Hình 2 để đọc BV.</li>
+</ul>
+<p><strong>Chọn điểm bắt đầu đường tích phân.</strong> Không biết trước đường nào quyết định đánh thủng, nên <code>ComputeIonizationIntegrals</code> có các chiến lược chọn phần tử lưới để bắt đầu: chỉ phần tử có trường cực đại (nhanh nhất, kém chắc chắn nhất, có thể bỏ sót đường quan trọng); mọi phần tử có trường trong khoảng <code>delta</code> dưới cực đại (mặc định, <code>delta</code> = 10⁴ V/cm); mọi phần tử có trường trên <code>MinElectricField</code> (khuyến nghị khoảng 250 kV/cm cho Si); hoặc mọi phần tử (<code>ComputeAll</code>, rất chậm với lưới lớn). Có thể giới hạn thêm bằng một <code>Window</code> hình hộp, cầu hoặc trụ; đường bắt đầu trong cửa sổ nhưng được phép đi ra ngoài. Đường dừng khi điện trường nhỏ hơn <code>PathSearchStopField</code> (mặc định 1 V/cm).</p>
+<p><strong>Điều kiện biên của đường.</strong> Mặc định, biên của miền là biên phản xạ nên đường tích phân cũng phản xạ tại biên. <code>-PathReflection()</code> tắt phản xạ; <code>ReflectAtMaterial</code>, <code>ReflectAtRegion</code> cho phép phản xạ ở mặt tiếp giáp với vật liệu hoặc vùng chỉ định. Với biên tuần hoàn, đường đi vòng qua biên và phản xạ tự động bị tắt. Trong một cấu trúc chỉ mô phỏng nửa linh kiện nhờ đối xứng, biên phản xạ là đúng vật lý; chạy thêm một lần với <code>-PathReflection()</code> để so sánh là cách kiểm tra đơn giản.</p>
+<p><strong>Giới hạn.</strong> Vì các mức chuẩn Fermi được giữ không đổi, ABA chỉ đúng cho trạng thái tắt với dòng không đáng kể. Nó bỏ qua tái hợp, xuyên hầm, tán xạ bề mặt và bão hòa vận tốc, nên thường đánh giá thấp BV. Mọi giá trị dòng in ra trong một lần chạy ABA đều không có ý nghĩa vật lý, vì phương trình hạt tải không được giải.</p>
+
+<h2 id="v-s6">6. IIC: giải đủ hạt tải, avalanche hậu xử lý</h2>
+<p><strong>Ý tưởng.</strong> Giải Poisson cùng hai phương trình liên tục như một mô phỏng bình thường, nhưng <em>không</em> đưa số hạng sinh do avalanche vào phương trình liên tục; avalanche và tích phân ion hóa được tính sau mỗi bước, từ nghiệm đã có. Nhờ vậy mô phỏng hội tụ dễ như khi tắt avalanche, nhưng điện trường, mức chuẩn Fermi và dòng rò đều đúng hơn ABA.</p>
+<pre><code>Physics {
+  Fermi
+  Mobility ( DopingDependence  HighFieldSaturation (GradQuasiFermi) )
+  Recombination ( SRH  Avalanche (GradQuasiFermi) )   * dong luc dung cho buoc hau xu ly
+}
+CurrentPlot {
+  ImpactIonization ( Integrate (Semiconductor) )      * tich phan toc do sinh avalanche
+}
+Math {
+  ComputeIonizationIntegrals ( )
+  BreakAtIonIntegral ( 1 1.0 )
+  AvalPostProcessing                                  * loai avalanche khoi pt lien tuc
+}
+Solve {
+  Coupled ( Iterations = 100 ) { Poisson }
+  Coupled { Poisson Electron Hole }
+  Quasistationary (
+    InitialStep = 1e-3  Increment = 1.41  MinStep = 1e-7  MaxStep = 0.02
+    Goal { Name = "anode" Voltage = -2000 }
+  ) { Coupled { Poisson Electron Hole } }
+}</code></pre>
+<ul>
+<li><code>AvalPostProcessing</code> là khóa chính: dù <code>Avalanche</code> được bật trong <code>Physics</code>, số hạng sinh không được đưa vào hệ phương trình tự hợp. Động lực ghi trong <code>Avalanche (...)</code> vẫn được dùng để tính hệ số ion hóa ở bước hậu xử lý.</li>
+<li>Điện áp đích trong <code>Goal</code> phải lớn hơn BV dự kiến; mô phỏng dừng nhờ <code>BreakAtIonIntegral</code>.</li>
+<li><strong>Trích BV theo dòng</strong>: dòng <code>ImpactIonization</code> tích phân trên toàn bán dẫn được ghi vào <code>.plt</code> ở mỗi bước. Vẽ nó (đổi sang dòng bằng cách nhân với q và diện tích hoặc chiều sâu thích hợp) cùng với dòng dẫn tính trực tiếp; điểm hai đường gặp nhau được lấy làm điểm đánh thủng. Cách thứ hai là lấy điện áp tại đó tích phân ion hóa bằng 1.</li>
+</ul>
+
+<h2 id="v-s7">7. Các phương pháp tự hợp</h2>
+<p>Khi cần đường I–V sau đánh thủng (độ bền thác lũ, snapback), avalanche phải nằm trong phương trình liên tục. Hai khóa chung:</p>
+<pre><code>Math {
+  Extrapolate
+  AvalDerivatives        * dua dao ham cua toc do avalanche vao ma tran Jacobi
+  BreakCriteria { Current ( Contact = "anode" AbsVal = 1e-6 ) }   * dung khi dong vuot nguong
+}</code></pre>
+<p><code>AvalDerivatives</code> làm Newton ổn định hơn khi avalanche đã chiếm ưu thế; không nên bật nếu mô hình avalanche tắt, vì chỉ tốn bộ nhớ và thời gian. Với cách tự hợp đơn thuần, BV là điện áp mà dòng vượt ngưỡng tự chọn trong <code>BreakCriteria</code>; nên ghi rõ ngưỡng (và diện tích tương ứng) khi báo cáo.</p>
+<ul>
+<li><strong>Điện trở ngoài.</strong> Gắn một điện trở lớn nối tiếp với điện cực (<code>Resistor = ...</code> trong khối <code>Electrode</code>). Sau đánh thủng, phần lớn điện áp rơi trên điện trở, nên nguồn áp cộng điện trở hoạt động như nguồn dòng. Chọn giá trị: chạy thử không có điện trở, ghi lại V và I ở điểm mất hội tụ, dùng R cỡ V/I. Điện áp đích phải lớn hơn BV nhiều. Khi vẽ, dùng <code>InnerVoltage</code> của điện cực (điện áp trên linh kiện) chứ không dùng điện áp nguồn. Tài liệu đào tạo xem đây là cách đáng tin cậy nhất cho phần lớn bài toán, dù chậm nhất.</li>
+<li><strong>Chuyển áp → dòng.</strong> Quét điện áp tới gần đánh thủng, rồi chuyển điện cực sang điều kiện biên dòng (<code>Set ("anode" mode current)</code>) và quét dòng trong một <code>Quasistationary</code> thứ hai. Điều kiện: sau điểm chuyển, dòng phải tăng đơn điệu (điện áp có thể giảm, tức snapback). Nếu không biết trước điểm chuyển, quét áp tới khi không hội tụ được nữa rồi mới chuyển.</li>
+<li><strong>Continuation.</strong> Lệnh <code>Continuation</code> tự nối một điện trở tải và chỉnh đường tải sao cho vuông góc với tiếp tuyến của đường I–V, nên theo được đường cong bất kỳ trong một cửa sổ dòng–áp cho trước. Dưới một ngưỡng áp hoặc dòng (<code>Vadapt</code>, <code>Iadapt</code>) nó dùng quét áp thông thường. Nhạy với lưới, cấu hình bộ giải tuyến tính và dòng nhiễu.</li>
+<li><strong>Transient.</strong> Điện áp được tăng theo thời gian qua điện trở ngoài. Cần khi có vùng bán dẫn thả nổi hoặc bẫy với trạng thái chiếm động. Dòng dịch chuyển \(\epsilon\,\partial E/\partial t\) góp vào dòng tổng, nên phải kiểm tra rằng thời gian quét đủ chậm để không làm đổi kết quả; phương pháp Euler lùi (<code>Transient = BE</code>) thường được khuyên dùng vì nhanh hơn.</li>
+</ul>
+
+<h2 id="v-s8">8. Động lực (driving force) cho avalanche và bão hòa vận tốc</h2>
+<p>Vì avalanche phụ thuộc hàm mũ vào trường, chọn "trường" nào đưa vào \(\alpha(E)\) ảnh hưởng trực tiếp tới BV:</p>
+<ul>
+<li><code>GradQuasiFermi</code> (mặc định): độ lớn gradient của mức chuẩn Fermi electron hoặc lỗ trống.</li>
+<li><code>EParallel</code>: thành phần điện trường song song với dòng của hạt tải; chính xác nhất về vật lý.</li>
+<li><code>ElectricField</code>: độ lớn điện trường; chỉ dùng cho ABA.</li>
+</ul>
+<p>Ở vùng mật độ hạt tải rất thấp (giữa vùng nghèo), hướng của vector dòng không xác định tốt về số, làm động lực dao động mạnh, sinh avalanche đột ngột và gây mất hội tụ. Sentaurus cho phép nội suy động lực về điện trường khi mật độ nhỏ hơn một ngưỡng, riêng cho avalanche (các khóa <code>RefDens_..._Aval</code>) và riêng cho bão hòa vận tốc (các khóa <code>RefDens_..._HFS</code>), ví dụ:</p>
+<pre><code>Math {
+  RefDens_eGradQuasiFermi_ElectricField_HFS = 1e12   * cm^-3, chi ap dung cho HFS
+  RefDens_hGradQuasiFermi_ElectricField_HFS = 1e12
+}</code></pre>
+<p>Động lực của bão hòa vận tốc hầu như không đổi điểm bắt đầu đánh thủng nhưng có thể đổi mạnh đoạn snapback. Với một linh kiện công suất chưa biết đánh thủng ở đâu, tài liệu đào tạo đề xuất dùng <code>GradQuasiFermi</code> cho cả avalanche và bão hòa vận tốc, kèm nội suy HFS ở ngưỡng 10¹² cm⁻³ như trên.</p>
+
+<h2 id="v-s9">9. Ghi chép thực hành với Sentaurus X-2025.09</h2>
+<p>Khi áp dụng các phương pháp trên cho một diode Ga₂O₃ đơn giản, tác giả trang này rút ra mấy điều sau. Đây là kinh nghiệm với một phiên bản cụ thể, không phải khuyến nghị chung:</p>
+<div class="tablewrap"><table>
+<tr><th></th><th>ABA</th><th>IIC</th><th>I–V tự hợp</th></tr>
+<tr><td>Phương trình</td><td>Poisson</td><td>Poisson Electron Hole</td><td>Poisson Electron Hole, avalanche trong pt liên tục</td></tr>
+<tr><td>Động lực avalanche</td><td>ElectricField</td><td>EParallel (thay cho GradQuasiFermi ban đầu)</td><td>GradQuasiFermi</td></tr>
+<tr><td>Tiêu chí dừng</td><td>BreakAtIonIntegral (1 1.0)</td><td>BreakAtIonIntegral (1 1.0)</td><td>BreakCriteria theo dòng</td></tr>
+<tr><td>Kết quả</td><td>dòng in ra không có nghĩa (không giải hạt tải)</td><td>được chọn để dùng</td><td>không hội tụ với cấu trúc 1D</td></tr>
+</table></div>
+<ul>
+<li>Hai khóa nội suy <code>RefDens_..._Aval</code> (có trong tài liệu đào tạo) bị bản X-2025.09 từ chối trong các lần chạy của tác giả, nên đã được bỏ; hai khóa <code>..._HFS</code> vẫn được giữ. Nếu gặp tình huống tương tự, hãy kiểm tra cú pháp trong User Guide của đúng phiên bản bạn dùng.</li>
+<li>Với IIC, BV lấy tại điểm tích phân ion hóa bằng 1; kết quả phụ thuộc hoàn toàn vào hệ số ion hóa trong tệp tham số, nên cần ghi rõ nguồn của các hệ số đó.</li>
+</ul>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p><p>Với Ga₂O₃, phần yếu nhất của mọi mô phỏng BV là hệ số ion hóa va chạm: các giá trị hiện có chủ yếu đến từ tính toán lý thuyết (Ghosh và Singisetti, 2018) và còn ít kiểm chứng thực nghiệm. Vì vậy nhiều bài báo dùng tiêu chí trường tới hạn (khoảng 8 MV/cm) thay cho, hoặc bên cạnh, tích phân ion hóa. Với diode Ga₂O₃ thật, đánh thủng thường bắt đầu ở mép anode hoặc trong điện môi tấm trường trước khi lớp trôi phẳng đạt \(E_c\), nên phần đáng tin cậy nhất của mô phỏng thường là <em>so sánh tương đối</em> giữa các thiết kế kết thúc mép, không phải giá trị BV tuyệt đối.</p></div>
+
+<h2 id="v-s10">10. Bài tập</h2>
+<ol>
+<li>Ga₂O₃ với \(\epsilon_r=10\), \(E_c=8\) MV/cm, \(N_D=10^{16}\) cm⁻³. Tính \(BV_{NPT}\) và \(W_D\). Nếu lớp trôi chỉ dày 10 µm (cấu trúc PT), BV là bao nhiêu?</li>
+<li>Vì sao một lần chạy ABA không thể cho dòng rò ngược, dù vẫn in ra giá trị dòng?</li>
+<li>Chạy thử không có điện trở, mô phỏng mất hội tụ ở 400 V với dòng anode 4×10⁻⁵ A. Chọn điện trở ngoài cỡ bao nhiêu?</li>
+<li>Ở Hình 2, tại 40 V, \(I_n\approx0{,}68\) còn \(I_p\approx0{,}26\). Vì sao chúng khác nhau, và điều gì xảy ra tại BV?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> \(BV_{NPT}=\epsilon_sE_c^2/(2qN_D)=(8{,}85\times10^{-13})(8\times10^6)^2/(2\times1{,}6\times10^{-19}\times10^{16})\approx1{,}77\times10^4\) V; \(W_D=2BV/E_c\approx44\) µm. Với \(W_n=10\) µm: \(BV_{PT}=8\times10^6\times10^{-3}-qN_DW_n^2/(2\epsilon_s)\approx8000-905\approx7{,}1\) kV. Đây là giới hạn lý thuyết của tiếp giáp phẳng; mép điện cực và chất lượng vật liệu làm BV thật thấp hơn nhiều.</p>
+<p><strong>2.</strong> ABA chỉ giải Poisson với mức chuẩn Fermi giữ không đổi, nên không có phương trình nào xác định mật độ dòng; giá trị dòng in ra chỉ là kết quả của các đại lượng không được cập nhật.</p>
+<p><strong>3.</strong> \(R\approx V/I=400/(4\times10^{-5})=10^7\) Ω. Điện áp đích phải lớn hơn BV nhiều, vì sau đánh thủng phần lớn điện áp rơi trên điện trở.</p>
+<p><strong>4.</strong> Trong Si, \(\alpha_n \gt \alpha_p\) nên một electron khởi phát sinh nhiều cặp hơn một lỗ trống khởi phát ở cùng điện trường; hai tích phân đo hai quá trình khác nhau. Tại BV, hệ số nhân của cả hai cùng tiến tới vô cùng, nên cả hai tích phân cùng bằng 1 (Hình 2: khoảng 52 V).</p>
+</details>
+
+<h2 id="v-s11">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>Synopsys, <em>Sentaurus Device Training</em>, Sentaurus Device, Chương 11 "Breakdown simulations" (Mục 11.1–11.10). Nội dung ở đây được viết lại bằng lời của trang này; mã lệnh được viết mới cho một diode, không chép hình hay đoạn văn của tài liệu đào tạo.</li>
+<li>S. M. Sze, K. K. Ng, <em>Physics of Semiconductor Devices</em>, 3rd ed., Wiley (2007), Ch. 2 (ion hóa va chạm, tích phân ion hóa, đánh thủng thác lũ).</li>
+<li>B. J. Baliga, <em>Fundamentals of Power Semiconductor Devices</em>, Springer (2008), Ch. 3 (BV của tiếp giáp phẳng, NPT và PT, kết thúc mép).</li>
+<li>R. Van Overstraeten, H. De Man, "Measurement of the ionization rates in diffused silicon p-n junctions," <em>Solid-State Electronics</em> 13, 583 (1970).</li>
+<li>A. G. Chynoweth, "Ionization rates for electrons and holes in silicon," <em>Physical Review</em> 109, 1537 (1958).</li>
+<li>K. Ghosh, U. Singisetti, "Impact ionization in β-Ga₂O₃," <em>Journal of Applied Physics</em> 124, 085707 (2018).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">Breakdown voltage (BV) is the most important rating of a power diode, and also the hardest simulation problem: before breakdown the current is nearly constant, after it a tiny voltage step raises the current by orders of magnitude. This lesson goes from the physics of impact ionization to the BV methods in Sentaurus Device, explaining each command block and when to use which method.</p>
+
+<h2 id="e-s1">1. Impact ionization and ionization coefficients</h2>
+<p>In a strong field, an electron (or hole) gains enough energy between collisions to break a bond, creating an extra electron–hole pair. The new pair is also accelerated and ionizes in turn: an avalanche. It is described by the <strong>ionization coefficients</strong> \(\alpha_n\), \(\alpha_p\): pairs created per unit distance (cm⁻¹). Experimentally they rise very steeply with field, following Chynoweth's form:</p>
+$$\alpha(E)=a\,\exp\left(-\frac{b}{E}\right)$$
+<figure><svg viewBox="0 0 600 280" class="fig-svg" role="img"><line x1="70" y1="230" x2="570" y2="230" class="ax"/><line x1="70" y1="230" x2="70" y2="30" class="ax"/><line x1="70.0" y1="230" x2="70.0" y2="235" class="ax"/><text x="70.0" y="250" class="tk" text-anchor="middle">200</text><line x1="236.7" y1="230" x2="236.7" y2="235" class="ax"/><text x="236.7" y="250" class="tk" text-anchor="middle">400</text><line x1="403.3" y1="230" x2="403.3" y2="235" class="ax"/><text x="403.3" y="250" class="tk" text-anchor="middle">600</text><line x1="570.0" y1="230" x2="570.0" y2="235" class="ax"/><text x="570.0" y="250" class="tk" text-anchor="middle">800</text><line x1="65" y1="230.0" x2="70" y2="230.0" class="ax"/><line x1="70" y1="230.0" x2="570" y2="230.0" class="grid"/><text x="61" y="234.0" class="tk" text-anchor="end">1</text><line x1="65" y1="163.3" x2="70" y2="163.3" class="ax"/><line x1="70" y1="163.3" x2="570" y2="163.3" class="grid"/><text x="61" y="167.3" class="tk" text-anchor="end">10²</text><line x1="65" y1="96.7" x2="70" y2="96.7" class="ax"/><line x1="70" y1="96.7" x2="570" y2="96.7" class="grid"/><text x="61" y="100.7" class="tk" text-anchor="end">10⁴</text><line x1="65" y1="30.0" x2="70" y2="30.0" class="ax"/><line x1="70" y1="30.0" x2="570" y2="30.0" class="grid"/><text x="61" y="34.0" class="tk" text-anchor="end">10⁶</text><text x="320.0" y="274" class="lab" text-anchor="middle">Electric field E (kV/cm)</text><text x="14" y="130.0" class="lab" text-anchor="middle" transform="rotate(-90 14 130.0)">α (cm⁻¹), log scale</text><path d="M70.0,124.2 L74.2,122.0 L78.3,120.0 L82.5,118.0 L86.7,116.1 L90.8,114.3 L95.0,112.6 L99.2,110.9 L103.3,109.4 L107.5,107.8 L111.7,106.4 L115.8,105.0 L120.0,103.6 L124.2,102.3 L128.3,101.1 L132.5,99.9 L136.7,98.7 L140.8,97.6 L145.0,96.6 L149.2,95.5 L153.3,94.5 L157.5,93.5 L161.7,92.6 L165.8,91.7 L170.0,90.8 L174.2,89.9 L178.3,89.1 L182.5,88.3 L186.7,87.5 L190.8,86.8 L195.0,86.0 L199.2,85.3 L203.3,84.6 L207.5,83.9 L211.7,83.3 L215.8,82.6 L220.0,82.0 L224.2,81.4 L228.3,80.8 L232.5,80.2 L236.7,79.7 L240.8,79.1 L245.0,78.6 L249.2,78.0 L253.3,77.5 L257.5,77.0 L261.7,76.5 L265.8,76.1 L270.0,75.6 L274.2,75.1 L278.3,74.7 L282.5,74.3 L286.7,73.8 L290.8,73.4 L295.0,73.0 L299.2,72.6 L303.3,72.2 L307.5,71.8 L311.7,71.5 L315.8,71.1 L320.0,70.7 L324.2,70.4 L328.3,70.0 L332.5,69.7 L336.7,69.4 L340.8,69.0 L345.0,68.7 L349.2,68.4 L353.3,68.1 L357.5,67.8 L361.7,67.5 L365.8,67.2 L370.0,66.9 L374.2,66.6 L378.3,66.4 L382.5,66.1 L386.7,65.8 L390.8,65.6 L395.0,65.3 L399.2,65.1 L403.3,64.8 L407.5,64.6 L411.7,64.3 L415.8,64.1 L420.0,63.8 L424.2,63.6 L428.3,63.4 L432.5,63.2 L436.7,62.9 L440.8,62.7 L445.0,62.5 L449.2,62.3 L453.3,62.1 L457.5,61.9 L461.7,61.7 L465.8,61.5 L470.0,61.3 L474.2,61.1 L478.3,60.9 L482.5,60.7 L486.7,60.6 L490.8,60.4 L495.0,60.2 L499.2,60.0 L503.3,59.9 L507.5,59.7 L511.7,59.5 L515.8,59.3 L520.0,59.2 L524.2,59.0 L528.3,58.9 L532.5,58.7 L536.7,58.5 L540.8,58.4 L545.0,58.2 L549.2,58.1 L553.3,57.9 L557.5,57.8 L561.7,57.7 L565.8,57.5 L570.0,57.4" class="s1" fill="none"/><path d="M70.0,170.7 L74.2,167.1 L78.3,163.7 L82.5,160.4 L86.7,157.3 L90.8,154.4 L95.0,151.5 L99.2,148.8 L103.3,146.2 L107.5,143.7 L111.7,141.3 L115.8,138.9 L120.0,136.7 L124.2,134.6 L128.3,132.5 L132.5,130.5 L136.7,128.6 L140.8,126.8 L145.0,125.0 L149.2,123.3 L153.3,121.6 L157.5,120.0 L161.7,118.4 L165.8,116.9 L170.0,115.5 L174.2,114.0 L178.3,112.7 L182.5,111.3 L186.7,110.0 L190.8,108.8 L195.0,107.6 L199.2,106.4 L203.3,105.2 L207.5,104.1 L211.7,103.0 L215.8,102.0 L220.0,100.9 L224.2,99.9 L228.3,98.9 L232.5,98.0 L236.7,97.0 L240.8,96.3 L245.0,95.6 L249.2,94.8 L253.3,94.1 L257.5,93.4 L261.7,92.8 L265.8,92.1 L270.0,91.5 L274.2,90.9 L278.3,90.2 L282.5,89.6 L286.7,89.1 L290.8,88.5 L295.0,87.9 L299.2,87.4 L303.3,86.8 L307.5,86.3 L311.7,85.8 L315.8,85.3 L320.0,84.8 L324.2,84.3 L328.3,83.8 L332.5,83.4 L336.7,82.9 L340.8,82.5 L345.0,82.0 L349.2,81.6 L353.3,81.2 L357.5,80.7 L361.7,80.3 L365.8,79.9 L370.0,79.5 L374.2,79.2 L378.3,78.8 L382.5,78.4 L386.7,78.0 L390.8,77.7 L395.0,77.3 L399.2,77.0 L403.3,76.6 L407.5,76.3 L411.7,76.0 L415.8,75.6 L420.0,75.3 L424.2,75.0 L428.3,74.7 L432.5,74.4 L436.7,74.1 L440.8,73.8 L445.0,73.5 L449.2,73.2 L453.3,72.9 L457.5,72.6 L461.7,72.4 L465.8,72.1 L470.0,71.8 L474.2,71.6 L478.3,71.3 L482.5,71.0 L486.7,70.8 L490.8,70.5 L495.0,70.3 L499.2,70.1 L503.3,69.8 L507.5,69.6 L511.7,69.3 L515.8,69.1 L520.0,68.9 L524.2,68.7 L528.3,68.5 L532.5,68.2 L536.7,68.0 L540.8,67.8 L545.0,67.6 L549.2,67.4 L553.3,67.2 L557.5,67.0 L561.7,66.8 L565.8,66.6 L570.0,66.4" class="s2" fill="none"/><line x1="360" y1="170" x2="384" y2="170" class="s1"/><text x="390" y="174" class="tk">electrons α<tspan dy="3" style="font-size:8px">n</tspan></text><line x1="360" y1="188" x2="384" y2="188" class="s2"/><text x="390" y="192" class="tk">holes α<tspan dy="3" style="font-size:8px">p</tspan></text></svg><figcaption>Figure 1. Ionization coefficients of Si versus field, computed from the constants of Van Overstraeten and De Man (1970): electrons \(a=7.03\times10^5\) cm⁻¹, \(b=1.231\times10^6\) V/cm; holes \(a=1.582\times10^6\) cm⁻¹, \(b=2.036\times10^6\) V/cm (below 400 kV/cm). Doubling the field raises α by orders of magnitude.</figcaption></figure>
+<p>The avalanche generation rate is proportional to current: \(G=(\alpha_n|J_n|+\alpha_p|J_p|)/q\). With no current there is no generation, however large the field; that is why ABA (section 5) can compute ionization integrals but not currents.</p>
+
+<h2 id="e-s2">2. The ionization integral and the breakdown condition</h2>
+<p>Consider an electron entering the depletion region at one edge and travelling along a field line to the other. The number of pairs it creates (including later generations) is characterised by the ionization integral (Sze &amp; Ng, Ch. 2):</p>
+$$I_n=\int_0^W\alpha_n\exp\left[-\int_0^x(\alpha_n-\alpha_p)\,dx'\right]dx$$
+<p>The multiplication factor \(M_n=1/(1-I_n)\) goes to infinity as \(I_n\to1\): that is the avalanche breakdown condition. The hole integral \(I_p\) is written in the same way, travelling the other direction; the two differ before breakdown but both reach 1 at exactly the breakdown voltage.</p>
+<figure><svg viewBox="0 0 600 280" class="fig-svg" role="img"><line x1="70" y1="230" x2="570" y2="230" class="ax"/><line x1="70" y1="230" x2="70" y2="30" class="ax"/><line x1="70.0" y1="230" x2="70.0" y2="235" class="ax"/><text x="70.0" y="250" class="tk" text-anchor="middle">0</text><line x1="231.3" y1="230" x2="231.3" y2="235" class="ax"/><text x="231.3" y="250" class="tk" text-anchor="middle">20</text><line x1="392.6" y1="230" x2="392.6" y2="235" class="ax"/><text x="392.6" y="250" class="tk" text-anchor="middle">40</text><line x1="553.9" y1="230" x2="553.9" y2="235" class="ax"/><text x="553.9" y="250" class="tk" text-anchor="middle">60</text><line x1="65" y1="230.0" x2="70" y2="230.0" class="ax"/><line x1="70" y1="230.0" x2="570" y2="230.0" class="grid"/><text x="61" y="234.0" class="tk" text-anchor="end">0</text><line x1="65" y1="180.0" x2="70" y2="180.0" class="ax"/><line x1="70" y1="180.0" x2="570" y2="180.0" class="grid"/><text x="61" y="184.0" class="tk" text-anchor="end">0.5</text><line x1="65" y1="130.0" x2="70" y2="130.0" class="ax"/><line x1="70" y1="130.0" x2="570" y2="130.0" class="grid"/><text x="61" y="134.0" class="tk" text-anchor="end">1</text><line x1="65" y1="80.0" x2="70" y2="80.0" class="ax"/><line x1="70" y1="80.0" x2="570" y2="80.0" class="grid"/><text x="61" y="84.0" class="tk" text-anchor="end">1.5</text><line x1="65" y1="30.0" x2="70" y2="30.0" class="ax"/><line x1="70" y1="30.0" x2="570" y2="30.0" class="grid"/><text x="61" y="34.0" class="tk" text-anchor="end">2</text><text x="320.0" y="274" class="lab" text-anchor="middle">Reverse voltage V<tspan dy="3" style="font-size:8px">R</tspan><tspan dy="-3"> </tspan> (V)</text><text x="14" y="130.0" class="lab" text-anchor="middle" transform="rotate(-90 14 130.0)">Ionization integral</text><path d="M70.0,230.0 L74.0,230.0 L78.1,230.0 L82.1,230.0 L86.1,230.0 L90.2,230.0 L94.2,230.0 L98.2,230.0 L102.3,230.0 L106.3,230.0 L110.3,229.9 L114.4,229.9 L118.4,229.9 L122.4,229.8 L126.5,229.7 L130.5,229.6 L134.5,229.5 L138.5,229.4 L142.6,229.2 L146.6,229.1 L150.6,228.9 L154.7,228.6 L158.7,228.3 L162.7,228.0 L166.8,227.7 L170.8,227.3 L174.8,226.9 L178.9,226.5 L182.9,226.0 L186.9,225.5 L191.0,224.9 L195.0,224.3 L199.0,223.7 L203.1,223.0 L207.1,222.3 L211.1,221.5 L215.2,220.7 L219.2,219.9 L223.2,219.1 L227.3,218.1 L231.3,217.2 L235.3,216.2 L239.4,215.2 L243.4,214.2 L247.4,213.1 L251.5,212.0 L255.5,210.9 L259.5,209.7 L263.5,208.5 L267.6,207.3 L271.6,206.0 L275.6,204.8 L279.7,203.5 L283.7,202.1 L287.7,200.8 L291.8,199.4 L295.8,198.1 L299.8,196.7 L303.9,195.2 L307.9,193.8 L311.9,192.4 L316.0,190.9 L320.0,189.5 L324.0,188.0 L328.1,186.5 L332.1,185.0 L336.1,183.5 L340.2,182.0 L344.2,180.5 L348.2,179.0 L352.3,177.5 L356.3,175.9 L360.3,174.4 L364.4,172.9 L368.4,171.4 L372.4,169.9 L376.5,168.4 L380.5,166.8 L384.5,165.3 L388.5,163.8 L392.6,162.3 L396.6,160.9 L400.6,159.4 L404.7,157.9 L408.7,156.4 L412.7,155.0 L416.8,153.5 L420.8,152.1 L424.8,150.6 L428.9,149.2 L432.9,147.8 L436.9,146.4 L441.0,145.0 L445.0,143.6 L449.0,142.2 L453.1,140.9 L457.1,139.5 L461.1,138.2 L465.2,136.9 L469.2,135.6 L473.2,134.3 L477.3,133.0 L481.3,131.7 L485.3,130.4 L489.4,129.2 L493.4,127.9 L497.4,126.7 L501.5,125.5 L505.5,124.3 L509.5,123.2 L513.5,122.0 L517.6,120.9 L521.6,119.8 L525.6,118.7 L529.7,117.6 L533.7,116.5 L537.7,115.5 L541.8,114.4 L545.8,113.4 L549.8,112.4 L553.9,111.4 L557.9,110.5 L561.9,109.5 L566.0,108.6 L570.0,107.6" class="s1" fill="none"/><path d="M70.0,230.0 L74.0,230.0 L78.1,230.0 L82.1,230.0 L86.1,230.0 L90.2,230.0 L94.2,230.0 L98.2,230.0 L102.3,230.0 L106.3,230.0 L110.3,230.0 L114.4,230.0 L118.4,230.0 L122.4,230.0 L126.5,230.0 L130.5,230.0 L134.5,230.0 L138.5,230.0 L142.6,230.0 L146.6,230.0 L150.6,230.0 L154.7,230.0 L158.7,230.0 L162.7,230.0 L166.8,229.9 L170.8,229.9 L174.8,229.9 L178.9,229.9 L182.9,229.9 L186.9,229.8 L191.0,229.8 L195.0,229.7 L199.0,229.7 L203.1,229.7 L207.1,229.6 L211.1,229.5 L215.2,229.5 L219.2,229.4 L223.2,229.3 L227.3,229.2 L231.3,229.1 L235.3,228.9 L239.4,228.8 L243.4,228.7 L247.4,228.5 L251.5,228.3 L255.5,228.2 L259.5,228.0 L263.5,227.7 L267.6,227.5 L271.6,227.2 L275.6,227.0 L279.7,226.7 L283.7,226.4 L287.7,226.0 L291.8,225.6 L295.8,225.3 L299.8,224.8 L303.9,224.4 L307.9,223.9 L311.9,223.4 L316.0,222.9 L320.0,222.3 L324.0,221.7 L328.1,221.0 L332.1,220.3 L336.1,219.6 L340.2,218.8 L344.2,218.0 L348.2,217.1 L352.3,216.2 L356.3,215.2 L360.3,214.2 L364.4,213.1 L368.4,212.0 L372.4,210.7 L376.5,209.5 L380.5,208.1 L384.5,206.7 L388.5,205.1 L392.6,203.5 L396.6,201.9 L400.6,200.1 L404.7,198.2 L408.7,196.3 L412.7,194.2 L416.8,192.0 L420.8,189.7 L424.8,187.3 L428.9,184.8 L432.9,182.1 L436.9,179.3 L441.0,176.4 L445.0,173.3 L449.0,170.0 L453.1,166.6 L457.1,163.0 L461.1,159.2 L465.2,155.2 L469.2,151.1 L473.2,146.7 L477.3,142.1 L481.3,137.3 L485.3,132.3 L489.4,127.0 L493.4,121.6 L497.4,115.8 L501.5,109.8 L505.5,103.6 L509.5,97.0 L513.5,90.2 L517.6,83.0 L521.6,75.6 L525.6,67.8 L529.7,59.6 L533.7,51.1 L537.7,42.2 L541.8,33.0" class="s2" fill="none"/><line x1="90" y1="60" x2="114" y2="60" class="s1"/><text x="120" y="64" class="tk">I<tspan dy="3" style="font-size:8px">n</tspan><tspan dy="-3"> </tspan> (electron-initiated)</text><line x1="90" y1="78" x2="114" y2="78" class="s2"/><text x="120" y="82" class="tk">I<tspan dy="3" style="font-size:8px">p</tspan><tspan dy="-3"> </tspan> (hole-initiated)</text><path d="M70,130.0 H570" style="stroke:var(--s3);stroke-dasharray:5 4"/><path d="M486.9,130.0 V230" style="stroke:var(--muted);stroke-dasharray:3 3"/><text x="482.93548387096774" y="218.0" class="tk" text-anchor="end">BV ≈ 52 V</text></svg><figcaption>Figure 2. Electron and hole ionization integrals versus reverse voltage for a one-sided Si p⁺n junction, \(N_d=10^{16}\) cm⁻³, computed for this page with the depletion approximation and the coefficients of Fig. 1. Both reach 1 at about 52 V, in line with the classic value for this doping.</figcaption></figure>
+
+<h2 id="e-s3">3. BV of a planar junction and the role of edges</h2>
+<p>Because α rises so steeply with E, breakdown can be treated as occurring when the peak field reaches a <strong>critical field</strong> \(E_c\). For a one-sided junction with a thick drift layer doped \(N_D\) (non-punch-through, NPT), the field is triangular and (Baliga, Ch. 3):</p>
+$$BV_{NPT}=\frac{\epsilon_sE_c^2}{2qN_D},\qquad W_D=\frac{2BV}{E_c}$$
+<p>If the drift layer is thinner than \(W_D\) and ends on an n⁺ layer (punch-through, PT), the field is trapezoidal:</p>
+$$BV_{PT}=E_cW_n-\frac{qN_DW_n^2}{2\epsilon_s}$$
+<figure><svg viewBox="0 0 640 250" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><text x="170" y="20" class="ns" text-anchor="middle">(a) Non-punch-through (NPT)</text><path d="M40,200 H310 M40,200 V40" style="stroke:var(--muted)"/><path d="M40,60 L280,200" style="stroke:var(--s1);stroke-width:2.2;fill:none"/><path d="M40,60 L280,200 L40,200 Z" style="fill:var(--accent-soft);opacity:.5"/><text x="282" y="216" class="tk" text-anchor="middle">W<tspan dy="3" style="font-size:8px">D</tspan></text><text x="100" y="140" class="tk" text-anchor="start">BV = ½·E<tspan dy="3" style="font-size:8px">c</tspan><tspan dy="-3">·W</tspan><tspan dy="3" style="font-size:8px">D</tspan></text><text x="34" y="64" class="tk" text-anchor="end">E<tspan dy="3" style="font-size:8px">c</tspan></text><text x="308" y="216" class="tk" text-anchor="middle">x</text><text x="490" y="20" class="ns" text-anchor="middle">(b) Punch-through (PT): thin drift layer</text><path d="M360,200 H630 M360,200 V40" style="stroke:var(--muted)"/><path d="M360,60 L510,130 V200" style="stroke:var(--s1);stroke-width:2.2;fill:none"/><path d="M360,60 L510,130 V200 H360 Z" style="fill:var(--accent-soft);opacity:.5"/><rect x="510" y="45" width="40" height="155" style="fill:var(--s2);opacity:.15"/><text x="530" y="60" class="tk" text-anchor="middle">n⁺</text><text x="510" y="216" class="tk" text-anchor="middle">W<tspan dy="3" style="font-size:8px">n</tspan></text><text x="380" y="180" class="tk" text-anchor="start">trapezoid</text><text x="354" y="64" class="tk" text-anchor="end">E<tspan dy="3" style="font-size:8px">c</tspan></text><text x="628" y="216" class="tk" text-anchor="middle">x</text></svg><figcaption>Figure 3. Field distribution at breakdown: (a) NPT structure, triangular; (b) PT structure, trapezoidal once the depletion region reaches the n⁺ layer.</figcaption></figure>
+<p>In reality \(E_c\) falls slightly as doping falls, so these formulas are estimates. More importantly, real devices are not planar: at the anode edge the field lines crowd (cylindrical and spherical junctions), the peak field is much higher than in the planar case, and the measured BV is usually well below the planar BV. That is why BV must be simulated in 2D (or 3D) with the full edge termination (field plates, guard rings, implanted regions).</p>
+
+<h2 id="e-s4">4. Why BV simulation is hard, and the methods</h2>
+<figure><svg viewBox="0 0 640 300" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><path d="M60,250 H610 M60,250 V30" style="stroke:var(--muted)"/><path d="M60.0,244.0 L64.6,243.9 L69.2,243.8 L73.8,243.7 L78.4,243.6 L83.0,243.5 L87.6,243.4 L92.2,243.3 L96.8,243.2 L101.4,243.1 L106.0,243.0 L110.6,242.9 L115.2,242.8 L119.8,242.7 L124.4,242.6 L129.0,242.5 L133.6,242.4 L138.2,242.3 L142.8,242.2 L147.4,242.1 L152.0,242.0 L156.6,241.9 L161.2,241.8 L165.8,241.7 L170.4,241.6 L175.0,241.5 L179.6,241.4 L184.2,241.3 L188.8,241.2 L193.4,241.1 L198.0,241.0 L202.6,240.9 L207.2,240.8 L211.8,240.7 L216.4,240.6 L221.0,240.5 L225.6,240.4 L230.2,240.3 L234.8,240.2 L239.4,240.1 L244.0,240.0 L248.6,239.9 L253.2,239.8 L257.8,239.7 L262.4,239.6 L267.0,239.5 L271.6,239.4 L276.2,239.3 L280.8,239.2 L285.4,239.1 L290.0,239.0 L294.6,238.9 L299.2,238.8 L303.8,238.7 L308.4,238.6 L313.0,238.5 L317.6,238.4 L322.2,238.3 L326.8,238.2 L331.4,238.1 L336.0,238.0 L340.6,237.9 L345.2,237.8 L349.8,237.7 L354.4,237.6 L359.0,237.5 L363.6,237.4 L368.2,237.3 L372.8,237.2 L377.4,237.1 L382.0,237.0 L386.6,236.9 L391.2,236.8 L395.8,236.7 L400.4,236.6 L405.0,236.5 L409.6,236.4 L414.2,236.3 L418.8,236.2 L423.4,236.1 L428.0,236.0 L432.6,235.9 L437.2,235.8 L441.8,235.7 L446.4,235.6 L451.0,235.5 L455.6,235.4 L460.2,235.3 L464.8,235.2 L469.4,235.1 L474.0,235.0 L478.6,234.9 L483.2,234.8 L487.8,234.7 L492.4,234.6 L497.0,234.5 L501.6,234.4 L506.2,234.3 L510.8,234.2 L515.4,234.1 L520.0,234.0 C530,220 540,130 530,90 C515,60 460,50 470,20" style="stroke:var(--s1);stroke-width:2.4;fill:none"/><path d="M580,250 L400,40" style="stroke:var(--s2);stroke-width:1.4;stroke-dasharray:6 4"/><text x="395" y="52" class="ns" text-anchor="end">external-resistor load line</text><rect x="62" y="190" width="455" height="44" style="fill:var(--accent-soft);opacity:.45"/><text x="290" y="208" class="ns" text-anchor="middle">pre-breakdown: small current, voltage sweep works</text><text x="290" y="224" class="ns" text-anchor="middle">ABA (Poisson only), IIC (carriers, post-processed avalanche)</text><text x="538" y="140" class="ns" text-anchor="start">post-breakdown:</text><text x="538" y="155" class="ns" text-anchor="start">self-consistent avalanche</text><text x="482" y="28" class="ns" text-anchor="start">snapback</text><text x="330" y="290" class="lab" text-anchor="middle">Reverse voltage</text><text x="24" y="140" class="lab" text-anchor="middle" transform="rotate(-90 24 140)">Reverse current (log)</text></svg><figcaption>Figure 4. A typical reverse current–voltage curve (qualitative). Before breakdown a voltage sweep works well; after breakdown the current rises almost vertically and may snap back, so it must be controlled indirectly through current or a load resistor.</figcaption></figure>
+<p>The Sentaurus Device training (Chapter 11) groups the methods into two families. The table below summarises them in this page's own words:</p>
+<div class="tablewrap"><table>
+<tr><th>Method</th><th>What it solves</th><th>Strengths</th><th>Limits</th></tr>
+<tr><td>ABA (approximate breakdown analysis)</td><td>Poisson only, computes ionization integrals</td><td>fast, little memory, tolerates coarse grids, no trouble with floating regions</td><td>off-state only, negligible current; usually underestimates BV</td></tr>
+<tr><td>IIC (ionization integrals with carriers)</td><td>full carrier equations; avalanche computed in post-processing</td><td>more accurate than ABA, usable in 3D</td><td>the user must decide when to stop</td></tr>
+<tr><td>External resistor</td><td>self-consistent avalanche, biased through a series resistor</td><td>most reliable for most problems</td><td>needs a test run to choose the resistor; slow</td></tr>
+<tr><td>Voltage-to-current BC switching</td><td>self-consistent avalanche, current sweep after the switch point</td><td>follows complex curves, including negative differential resistance</td><td>sensitive to the step at the switch point</td></tr>
+<tr><td>Continuation</td><td>self-consistent avalanche, self-adjusting load line</td><td>automatic, no prior knowledge of the curve needed</td><td>sensitive to grid quality and noisy currents; can be costlier</td></tr>
+<tr><td>Transient</td><td>like the external resistor, but ramped in time</td><td>needed with dynamic traps or floating regions</td><td>displacement current can bias the result if the ramp is too fast</td></tr>
+</table></div>
+<p>In the training's MOSFET example, ABA was fastest, IIC about twice as slow, and the self-consistent methods about four to six times slower than ABA.</p>
+
+<h2 id="e-s5">5. ABA: Poisson only</h2>
+<p><strong>Idea.</strong> Assume the quasi-Fermi levels stay constant (near equilibrium, almost no current). Then only Poisson needs solving at each bias to get the field, and the ionization integrals are computed along field lines. An example for a diode, sweeping the contact <code>anode</code>:</p>
+<pre><code>Physics {
+  Fermi
+  Recombination ( Avalanche (ElectricField) )   * ABA uses the electric field as driving force
+}
+Plot {
+  eIonIntegral hIonIntegral MeanIonIntegral     * ionization integrals on the mesh
+  eAlphaAvalanche hAlphaAvalanche               * ionization coefficients at each point
+}
+Math {
+  ComputeIonizationIntegrals ( WriteAll )       * compute integrals; WriteAll logs every path
+  BreakAtIonIntegral ( 1 1.0 )                  * stop when 1 integral exceeds 1.0
+}
+Solve {
+  Coupled ( Iterations = 100 ) { Poisson }
+  Quasistationary (
+    InitialStep = 1e-3  Increment = 1.41  MinStep = 1e-7  MaxStep = 0.02
+    Goal { Name = "anode" Voltage = -2000 }     * beyond the expected BV
+  ) { Coupled { Poisson } }
+}</code></pre>
+<ul>
+<li><code>Avalanche (ElectricField)</code>: for ABA the avalanche driving force must be the electric field, since there is no current from which to compute a quasi-Fermi gradient.</li>
+<li><code>ComputeIonizationIntegrals</code> switches on the integrals. By default only the largest path is reported; <code>WriteAll</code> writes every computed path to the log.</li>
+<li><code>BreakAtIonIntegral (n v)</code>: stop the sweep once <code>n</code> integrals exceed <code>v</code>. An integral above 1 means the avalanche condition has been reached.</li>
+<li>The integrals versus bias are stored automatically in the <code>.plt</code> file as <code>PhiElectron</code> and <code>PhiHole</code>: plot them against anode voltage as in Fig. 2 to read BV.</li>
+</ul>
+<p><strong>Choosing where paths start.</strong> Since the decisive path is not known in advance, <code>ComputeIonizationIntegrals</code> offers strategies for picking starting mesh elements: only the element of maximum field (fastest, least reliable, may miss the important path); every element whose field is within <code>delta</code> of the maximum (the default, <code>delta</code> = 10⁴ V/cm); every element above <code>MinElectricField</code> (about 250 kV/cm is recommended for Si); or every element (<code>ComputeAll</code>, very slow on large meshes). A <code>Window</code> (cuboid, sphere or cylinder) can restrict the start further; paths must start inside it but may leave it. A path stops where the field drops below <code>PathSearchStopField</code> (default 1 V/cm).</p>
+<p><strong>Path boundary conditions.</strong> By default domain boundaries are reflective, so paths reflect there too. <code>-PathReflection()</code> turns reflection off; <code>ReflectAtMaterial</code> and <code>ReflectAtRegion</code> add reflection at interfaces to given materials or regions. With periodic boundaries the path wraps around and reflection is switched off automatically. In a half-structure that relies on symmetry, reflection is the correct physics; a second run with <code>-PathReflection()</code> is a simple check.</p>
+<p><strong>Limits.</strong> Since the quasi-Fermi levels are frozen, ABA is valid only in the off state with negligible current. It ignores recombination, tunneling, surface scattering and velocity saturation, and usually underestimates BV. Every current value printed by an ABA run is physically meaningless, because the carrier equations are not solved.</p>
+
+<h2 id="e-s6">6. IIC: full carriers, post-processed avalanche</h2>
+<p><strong>Idea.</strong> Solve Poisson with both continuity equations as in a normal simulation, but <em>without</em> the avalanche generation term in the continuity equations; avalanche and ionization integrals are computed after each step from the existing solution. Convergence is as easy as with avalanche off, while field, quasi-Fermi levels and leakage are all more accurate than in ABA.</p>
+<pre><code>Physics {
+  Fermi
+  Mobility ( DopingDependence  HighFieldSaturation (GradQuasiFermi) )
+  Recombination ( SRH  Avalanche (GradQuasiFermi) )   * driving force used in post-processing
+}
+CurrentPlot {
+  ImpactIonization ( Integrate (Semiconductor) )      * integrated avalanche generation
+}
+Math {
+  ComputeIonizationIntegrals ( )
+  BreakAtIonIntegral ( 1 1.0 )
+  AvalPostProcessing                                  * keep avalanche out of the continuity eqs
+}
+Solve {
+  Coupled ( Iterations = 100 ) { Poisson }
+  Coupled { Poisson Electron Hole }
+  Quasistationary (
+    InitialStep = 1e-3  Increment = 1.41  MinStep = 1e-7  MaxStep = 0.02
+    Goal { Name = "anode" Voltage = -2000 }
+  ) { Coupled { Poisson Electron Hole } }
+}</code></pre>
+<ul>
+<li><code>AvalPostProcessing</code> is the key: although <code>Avalanche</code> is on in <code>Physics</code>, its generation term is not put into the self-consistent system. The driving force given in <code>Avalanche (...)</code> is still used to compute the coefficients in post-processing.</li>
+<li>The target in <code>Goal</code> must exceed the expected BV; the run stops through <code>BreakAtIonIntegral</code>.</li>
+<li><strong>Extracting BV from currents</strong>: the integrated <code>ImpactIonization</code> is written to the <code>.plt</code> at each step. Plot it (converted to a current by multiplying by q and the appropriate area or depth) together with the directly computed conduction current; the point where the two meet is taken as breakdown. The alternative is the voltage where the ionization integral equals 1.</li>
+</ul>
+
+<h2 id="e-s7">7. Self-consistent methods</h2>
+<p>When the post-breakdown I–V is needed (avalanche ruggedness, snapback), avalanche must be inside the continuity equations. Two common keys:</p>
+<pre><code>Math {
+  Extrapolate
+  AvalDerivatives        * put derivatives of the avalanche rate into the Jacobian
+  BreakCriteria { Current ( Contact = "anode" AbsVal = 1e-6 ) }   * stop above a current
+}</code></pre>
+<p><code>AvalDerivatives</code> stabilises Newton once avalanche dominates; do not use it with avalanche off, where it only costs memory and time. With a plain self-consistent sweep, BV is the voltage at which the current exceeds the threshold you set in <code>BreakCriteria</code>; state the threshold (and the matching area) when reporting.</p>
+<ul>
+<li><strong>External resistor.</strong> Attach a large series resistor to the contact (<code>Resistor = ...</code> in the <code>Electrode</code> section). After breakdown most of the voltage drops across the resistor, so source plus resistor acts as a current source. To choose the value, do a test run without it, note V and I where convergence fails, and use R of order V/I. The target voltage must be far above BV. When plotting, use the contact's <code>InnerVoltage</code> (the voltage across the device), not the source voltage. The training regards this as the most reliable method for most problems, though the slowest.</li>
+<li><strong>Voltage-to-current switching.</strong> Sweep voltage to near breakdown, switch the contact to a current boundary condition (<code>Set ("anode" mode current)</code>) and sweep current in a second <code>Quasistationary</code>. Condition: beyond the switch point the current must increase monotonically (the voltage may fall, i.e. snapback). If the switch point is unknown, sweep voltage until it no longer converges, then switch.</li>
+<li><strong>Continuation.</strong> The <code>Continuation</code> command attaches a load resistor and adjusts the load line to stay perpendicular to the tangent of the I–V curve, so it can trace any curve within a given current–voltage window. Below a voltage or current threshold (<code>Vadapt</code>, <code>Iadapt</code>) it uses an ordinary voltage sweep. It is sensitive to the mesh, linear-solver settings and noisy currents.</li>
+<li><strong>Transient.</strong> The voltage is ramped in time through an external resistor. Needed with floating semiconductor regions or traps with dynamic occupation. The displacement current \(\epsilon\,\partial E/\partial t\) adds to the total current, so check that the ramp is slow enough not to change the result; backward Euler (<code>Transient = BE</code>) is usually recommended because it is faster.</li>
+</ul>
+
+<h2 id="e-s8">8. Driving force for avalanche and velocity saturation</h2>
+<p>Because avalanche depends exponentially on field, which "field" feeds \(\alpha(E)\) directly affects BV:</p>
+<ul>
+<li><code>GradQuasiFermi</code> (default): the magnitude of the electron or hole quasi-Fermi gradient.</li>
+<li><code>EParallel</code>: the field component along the carrier current; the most physically accurate.</li>
+<li><code>ElectricField</code>: the field magnitude; for ABA only.</li>
+</ul>
+<p>Where carrier density is very low (inside the depletion region), the direction of the current vector is numerically ill-defined, so the driving force fluctuates, avalanche switches on abruptly and convergence suffers. Sentaurus can interpolate the driving force toward the electric field below a density threshold, separately for avalanche (the <code>RefDens_..._Aval</code> keys) and for velocity saturation (the <code>RefDens_..._HFS</code> keys), for example:</p>
+<pre><code>Math {
+  RefDens_eGradQuasiFermi_ElectricField_HFS = 1e12   * cm^-3, applies to HFS only
+  RefDens_hGradQuasiFermi_ElectricField_HFS = 1e12
+}</code></pre>
+<p>The velocity-saturation driving force barely changes where breakdown starts but can strongly change the snapback part. For a power device whose breakdown location is unknown, the training suggests <code>GradQuasiFermi</code> for both avalanche and velocity saturation, with HFS interpolation at 10¹² cm⁻³ as above.</p>
+
+<h2 id="e-s9">9. Practical notes with Sentaurus X-2025.09</h2>
+<p>Applying these methods to a simple Ga₂O₃ diode, the author of this page noted the following. This is experience with one specific release, not a general recommendation:</p>
+<div class="tablewrap"><table>
+<tr><th></th><th>ABA</th><th>IIC</th><th>Self-consistent I–V</th></tr>
+<tr><td>Equations</td><td>Poisson</td><td>Poisson Electron Hole</td><td>Poisson Electron Hole, avalanche in the continuity eqs</td></tr>
+<tr><td>Avalanche driving force</td><td>ElectricField</td><td>EParallel (replacing the initial GradQuasiFermi)</td><td>GradQuasiFermi</td></tr>
+<tr><td>Stop criterion</td><td>BreakAtIonIntegral (1 1.0)</td><td>BreakAtIonIntegral (1 1.0)</td><td>BreakCriteria on current</td></tr>
+<tr><td>Outcome</td><td>printed currents meaningless (no carrier equations)</td><td>chosen for use</td><td>did not converge for the 1D structure</td></tr>
+</table></div>
+<ul>
+<li>The two <code>RefDens_..._Aval</code> interpolation keys (documented in the training) were rejected by X-2025.09 in the author's runs, so they were removed; the two <code>..._HFS</code> keys were kept. If you hit the same situation, check the syntax in the User Guide of your exact release.</li>
+<li>With IIC, BV is taken where the ionization integral equals 1; the result depends entirely on the ionization coefficients in the parameter file, so state their source.</li>
+</ul>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p><p>For Ga₂O₃ the weakest part of any BV simulation is the impact-ionization coefficients: available values come mainly from theory (Ghosh and Singisetti, 2018) with little experimental confirmation. Many papers therefore use a critical-field criterion (about 8 MV/cm) instead of, or alongside, ionization integrals. In real Ga₂O₃ diodes breakdown usually starts at the anode edge or in the field-plate dielectric before the planar drift layer reaches \(E_c\), so the most trustworthy part of a simulation is often the <em>relative comparison</em> of edge-termination designs, not the absolute BV.</p></div>
+
+<h2 id="e-s10">10. Exercises</h2>
+<ol>
+<li>Ga₂O₃ with \(\epsilon_r=10\), \(E_c=8\) MV/cm, \(N_D=10^{16}\) cm⁻³. Compute \(BV_{NPT}\) and \(W_D\). If the drift layer is only 10 µm thick (PT structure), what is BV?</li>
+<li>Why can an ABA run not give the reverse leakage current, even though it prints current values?</li>
+<li>A test run without a resistor loses convergence at 400 V with an anode current of 4×10⁻⁵ A. Roughly what external resistor do you choose?</li>
+<li>In Fig. 2 at 40 V, \(I_n\approx0.68\) while \(I_p\approx0.26\). Why do they differ, and what happens at BV?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> \(BV_{NPT}=\epsilon_sE_c^2/(2qN_D)=(8.85\times10^{-13})(8\times10^6)^2/(2\times1.6\times10^{-19}\times10^{16})\approx1.77\times10^4\) V; \(W_D=2BV/E_c\approx44\) µm. With \(W_n=10\) µm: \(BV_{PT}=8\times10^6\times10^{-3}-qN_DW_n^2/(2\epsilon_s)\approx8000-905\approx7.1\) kV. These are planar theoretical limits; electrode edges and material quality make the real BV much lower.</p>
+<p><strong>2.</strong> ABA solves Poisson only with the quasi-Fermi levels held fixed, so no equation determines the current density; the printed current is just the result of quantities that are never updated.</p>
+<p><strong>3.</strong> \(R\approx V/I=400/(4\times10^{-5})=10^7\) Ω. The target voltage must be well above BV, since after breakdown most of it drops across the resistor.</p>
+<p><strong>4.</strong> In Si \(\alpha_n \gt \alpha_p\), so an electron-initiated chain creates more pairs than a hole-initiated one at the same field; the two integrals measure different processes. At BV both multiplication factors go to infinity, so both integrals equal 1 together (Fig. 2: about 52 V).</p>
+</details>
+
+<h2 id="e-s11">References</h2>
+<ol class="refs">
+<li>Synopsys, <em>Sentaurus Device Training</em>, Sentaurus Device, Chapter 11 "Breakdown simulations" (Secs. 11.1–11.10). The content here is rewritten in this page's own words; the command code is written afresh for a diode, and no figures or passages from the training are reproduced.</li>
+<li>S. M. Sze, K. K. Ng, <em>Physics of Semiconductor Devices</em>, 3rd ed., Wiley (2007), Ch. 2 (impact ionization, ionization integral, avalanche breakdown).</li>
+<li>B. J. Baliga, <em>Fundamentals of Power Semiconductor Devices</em>, Springer (2008), Ch. 3 (planar-junction BV, NPT and PT, edge termination).</li>
+<li>R. Van Overstraeten, H. De Man, "Measurement of the ionization rates in diffused silicon p-n junctions," <em>Solid-State Electronics</em> 13, 583 (1970).</li>
+<li>A. G. Chynoweth, "Ionization rates for electrons and holes in silicon," <em>Physical Review</em> 109, 1537 (1958).</li>
+<li>K. Ghosh, U. Singisetti, "Impact ionization in β-Ga₂O₃," <em>Journal of Applied Physics</em> 124, 085707 (2018).</li>
+</ol>
+</div>
+<nav class="pager"><a href="tcad-breakdown-cv.html">← <span class="l-vi">Đánh thủng, dòng rò, C-V và nhiệt độ</span><span class="l-en">Breakdown, leakage, C-V and temperature</span></a><a class="n" href="tcad-visual-debug.html"><span class="l-vi">Sentaurus Visual và xử lý lỗi hội tụ</span><span class="l-en">Sentaurus Visual and fixing convergence</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên tài liệu đào tạo và hướng dẫn sử dụng của Synopsys Sentaurus (Sentaurus Device Training, Workbench Training, Utilities User Guide) cùng các sách và bài báo ghi ở cuối bài. Nội dung được viết lại bằng lời của Thi-Thanh-Huong Vo; mã lệnh được viết mới và chú thích cho trang này; hình minh họa được vẽ hoặc tính lại, không sao chép từ tài liệu của Synopsys.</span><span class="l-en">Based on Synopsys Sentaurus training material and user guides (Sentaurus Device Training, Workbench Training, Utilities User Guide) and the books and papers listed at the end. Rewritten in her own words by Thi-Thanh-Huong Vo; command code written afresh and commented for this page; figures drawn or computed anew, not copied from Synopsys material.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

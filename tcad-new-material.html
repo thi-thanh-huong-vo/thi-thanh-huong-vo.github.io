@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Thêm vật liệu mới vào Sentaurus" data-title-en="Adding a new material to Sentaurus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding a new material to Sentaurus · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="datexcodes.txt and parameter files, search order, building a .par from a template, Insert in sdevice.par and how to check it.">
+<meta property="og:title" content="Adding a new material to Sentaurus">
+<meta property="og:description" content="datexcodes.txt and parameter files, search order, building a .par from a template, Insert in sdevice.par and how to check it.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  p code,li code,td code{overflow-wrap:anywhere}
+</style>
+<style>
+  pre{background:var(--box);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;overflow-x:auto;font-size:.84rem;line-height:1.5;margin:1rem 0;text-align:left}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88em}
+  pre code{font-size:1em;white-space:pre}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}
+  details.ans summary{cursor:pointer;font-weight:600}
+  details.ans[open] summary{margin-bottom:.6rem}
+  .anote{font-size:.9rem;color:var(--muted)}
+  h3{font-family:"Source Serif 4",Georgia,serif;font-size:1.08rem;margin:1.4rem 0 .5rem}
+</style></head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="tcad.html"><span class="l-vi">TCAD với Sentaurus</span><span class="l-en">TCAD with Sentaurus</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 3 · Bài 1</span><span class="l-en">Part 3 · Lesson 1</span></p>
+  <h1><span class="l-vi">Thêm vật liệu mới vào Sentaurus</span><span class="l-en">Adding a new material to Sentaurus</span></h1>
+  <p class="sub"><span class="l-vi">datexcodes.txt và tệp tham số, thứ tự tìm kiếm, tạo .par từ vật liệu mẫu, Insert trong sdevice.par và cách kiểm tra.</span><span class="l-en">datexcodes.txt and parameter files, search order, building a .par from a template, Insert in sdevice.par and how to check it.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Thư viện vật liệu của Sentaurus rất lớn, nhưng vật liệu mới trong nghiên cứu (một oxide bán dẫn mới, một hợp kim, một điện môi cổng lạ) thường chưa có. Bài này trình bày quy trình đầy đủ để đưa một vật liệu chưa có trong cơ sở dữ liệu vào chuỗi SDE → SDevice → Visual, từng bước một, kèm các lỗi hay gặp và cách kiểm tra rằng vật liệu đã được khai báo đúng.</p>
+
+<h2 id="v-s1">1. Sentaurus "biết" một vật liệu ở hai nơi</h2>
+<figure><svg viewBox="0 0 640 300" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="20" y="20" width="180" height="54" rx="6" class="node"/><text x="110.0" y="44.0" class="nt" text-anchor="middle">datexcodes.txt</text><text x="110.0" y="60.0" class="ns" text-anchor="middle">tên, nhóm, màu</text><rect x="240" y="20" width="170" height="54" rx="6" class="node"/><text x="325.0" y="44.0" class="nt" text-anchor="middle">SDE (_dvs.cmd)</text><text x="325.0" y="60.0" class="ns" text-anchor="middle">dùng tên "Ga2O3"</text><rect x="450" y="20" width="170" height="54" rx="6" class="node"/><text x="535.0" y="44.0" class="nt" text-anchor="middle">_msh.tdr</text><text x="535.0" y="60.0" class="ns" text-anchor="middle">cấu trúc + lưới</text><rect x="20" y="150" width="180" height="54" rx="6" class="node"/><text x="110.0" y="174.0" class="nt" text-anchor="middle">sdevice -L:GaN</text><text x="110.0" y="190.0" class="ns" text-anchor="middle">tệp mẫu GaN.par</text><rect x="240" y="150" width="170" height="54" rx="6" class="node"/><text x="325.0" y="174.0" class="nt" text-anchor="middle">Ga2O3.par</text><text x="325.0" y="190.0" class="ns" text-anchor="middle">sửa giá trị vật lý</text><rect x="240" y="232" width="170" height="54" rx="6" class="node"/><text x="325.0" y="256.0" class="nt" text-anchor="middle">sdevice.par</text><text x="325.0" y="272.0" class="ns" text-anchor="middle">Material="Ga2O3"{Insert=…}</text><rect x="450" y="150" width="170" height="136" rx="6" class="node"/><text x="535.0" y="215.0" class="nt" text-anchor="middle">SDevice</text><text x="535.0" y="231.0" class="ns" text-anchor="middle">đọc cấu trúc và tham số</text><path d="M200,47 L236,47" class="arr" marker-end="url(#mv)"/><path d="M410,47 L446,47" class="arr" marker-end="url(#mv)"/><path d="M535,74 L535,146" class="arr" marker-end="url(#mv)"/><path d="M200,177 L236,177" class="arr" marker-end="url(#mv)"/><path d="M325,204 L325,228" class="arr" marker-end="url(#mv)"/><path d="M410,259 L446,259" class="arr" marker-end="url(#mv)"/><path d="M110,74 V110 H535" style="stroke:var(--muted);stroke-dasharray:4 3;fill:none"/><text x="320" y="104" class="ns" text-anchor="middle">SDevice và Visual cũng đọc datexcodes.txt</text><text x="110" y="232" class="ns" text-anchor="middle">bước 1–2: khai báo</text><text x="110" y="250" class="ns" text-anchor="middle">bước 3–4: tham số</text></svg><figcaption>Hình 1. Hai lớp thông tin của một vật liệu trong Sentaurus: tệp cấu hình datexcodes.txt (tên, nhóm, màu) dùng chung cho mọi công cụ, và tệp tham số .par (tính chất vật lý) chỉ SDevice đọc.</figcaption></figure>
+<ul>
+<li><strong><code>datexcodes.txt</code></strong> là cơ sở dữ liệu cấu hình của Synopsys cho vật liệu, tạp chất và các đại lượng. Nó <em>không</em> chứa tính chất vật lý, chỉ chứa tên, nhãn, nhóm (Semiconductor, Conductor, Insulator) và màu hiển thị (Utilities User Guide, Ch. 1). Mọi công cụ (SDE, SDevice, Sentaurus Visual) đều đọc tệp này để biết một tên vật liệu có hợp lệ không và thuộc nhóm nào.</li>
+<li><strong>Tệp tham số <code>.par</code></strong> chứa tính chất vật lý: hằng số điện môi, vùng cấm, ái lực điện tử, mật độ trạng thái, độ linh động, hệ số ion hóa… Chỉ SDevice cần tệp này; SDE chỉ cần biết tên vật liệu để dựng cấu trúc.</li>
+</ul>
+<p>Vì vậy "thêm vật liệu mới" gồm hai việc độc lập: <strong>đăng ký tên</strong> (datexcodes.txt) và <strong>cung cấp tham số</strong> (.par). Thiếu việc thứ nhất, các công cụ không nhận ra tên; thiếu việc thứ hai, SDevice không có dữ liệu để giải phương trình.</p>
+
+<h2 id="v-s2">2. Kiểm tra trước: vật liệu đã có chưa?</h2>
+<p>Trước khi tự tạo, hãy kiểm tra bản cài đặt của bạn, vì danh sách vật liệu thay đổi theo phiên bản:</p>
+<pre><code># tìm tên vật liệu trong tệp cấu hình của bản cài đặt
+grep -n -i "ga2o3\|nio" $STROOT/tcad/$STRELEASE/lib/datexcodes.txt</code></pre>
+<p>Trong Sentaurus Workbench, chọn công cụ SDevice rồi <em>Tool › Edit Input › Parameter</em> (hoặc <em>Include Materials</em>). Hộp thoại liệt kê các vật liệu: tên màu xanh lá là vật liệu có sẵn tệp tham số trong cơ sở dữ liệu MaterialDB đi kèm bản phát hành; tên màu đen là vật liệu có trong datexcodes nhưng không có tệp tham số, và Workbench chỉ chèn một dòng cảnh báo vào tệp tham số được tạo (Workbench User Guide; SWB Training, Mục 7.2). Nếu vật liệu của bạn có màu xanh, bạn chỉ cần sửa tham số; nếu màu đen hoặc không có trong danh sách, hãy làm theo các bước dưới.</p>
+
+<h2 id="v-s3">3. Bước 1: đăng ký tên trong datexcodes.txt cục bộ</h2>
+<p>Đừng sửa tệp trong thư mục cài đặt. Sentaurus tìm <code>datexcodes.txt</code> ở ba nơi, nơi sau ghi đè hoặc bổ sung cho nơi trước (Utilities User Guide, Ch. 1):</p>
+<ol>
+<li>thấp nhất: <code>$STROOT_LIB/datexcodes.txt</code>, hoặc <code>$STROOT/tcad/$STRELEASE/lib/datexcodes.txt</code> nếu biến <code>STROOT_LIB</code> không được đặt;</li>
+<li>trung bình: <code>$HOME/datexcodes.txt</code>;</li>
+<li>cao nhất: <code>datexcodes.txt</code> trong thư mục hiện hành, tức thư mục dự án SWB.</li>
+</ol>
+<p>Tệp cục bộ chỉ cần chứa những vật liệu bạn muốn thêm hoặc sửa. Đặt tệp sau vào thư mục dự án (ví dụ thêm NiO, nếu bản cài đặt của bạn chưa có):</p>
+<pre><code>DATEX2.1
+Datacode
+"$Id$"
+"Data codes for semiconductor process and device simulation"
+
+Materials {
+  NiO {
+    label = "NiO"            * ten hien thi
+    group = Semiconductor    * Semiconductor, Conductor, Insulator hoac All
+    color = #7a5cc2          * mau RGB dang hex de ve trong Visual
+  }
+}</code></pre>
+<ul>
+<li><strong>Bốn dòng đầu là bắt buộc</strong>: hai dòng đầu cho biết phiên bản và loại tệp, hai dòng sau là chuỗi chú thích. Nhiều người dùng báo lỗi kiểu "Error in datexcodes.txt at line 1" khi phần đầu tệp bị thiếu hoặc sai.</li>
+<li><strong><code>group</code> quyết định cách giải</strong>: chỉ vùng thuộc nhóm Semiconductor mới có phương trình liên tục cho electron và lỗ trống; nhóm Insulator chỉ có Poisson. Chọn sai nhóm là sai vật lý ngay từ đầu.</li>
+<li>Tên vật liệu (khối ngoài cùng, ở đây <code>NiO</code>) là chuỗi bạn sẽ gõ trong SDE và trong tệp tham số; phải khớp chính xác.</li>
+<li><strong>Không</strong> khai báo <code>datexcodes.txt</code> trong khối <code>File</code> của SDevice. Một số người dùng gặp lỗi chỉ vì làm vậy; tệp được tìm tự động theo thứ tự ở trên.</li>
+</ul>
+
+<h2 id="v-s4">4. Bước 2: dùng vật liệu trong SDE</h2>
+<p>Khi tên đã được đăng ký, SDE dùng nó như mọi vật liệu khác:</p>
+<pre><code>(sdegeo:create-rectangle (position 0 0 0) (position 10 0.2 0) "NiO"   "R.NiO")
+(sdegeo:create-rectangle (position 0 0.2 0) (position 10 10 0) "Ga2O3" "R.drift")</code></pre>
+<p>Mở cấu trúc trong Sentaurus Visual: nếu vùng hiện đúng màu bạn chọn và đúng tên vật liệu, bước 1 đã thành công. SDE không cần tệp tham số.</p>
+
+<h2 id="v-s5">5. Bước 3: tạo tệp tham số</h2>
+<p><strong>Bắt đầu từ vật liệu gần nhất</strong> có sẵn trong MaterialDB, thay vì viết từ đầu. Lệnh sau ghi tệp tham số mặc định của một vật liệu ra thư mục hiện hành (SDevice Training, Mục 4.2.1.1):</p>
+<pre><code>sdevice -L:GaN          # tao GaN.par voi tham so mac dinh cua GaN
+cp GaN.par NiO.par      # doi ten roi sua gia tri cho vat lieu moi</code></pre>
+<p>Chọn vật liệu mẫu có cùng loại mô hình: một oxide vùng cấm rộng nên bắt đầu từ một chất vùng cấm rộng, không phải từ Si. Nếu tệp mẫu thiếu một khối mô hình bạn cần, lệnh <code>sdevice -P</code> ghi ra <code>models.par</code> chứa toàn bộ bộ tham số (của silicon) để chép khối còn thiếu sang; lưu ý lệnh này ghi đè <code>models.par</code> đang có mà không hỏi (SDevice Training, Mục 4.2.1.2).</p>
+<p>Khi khởi động, SDevice kiểm tra một số mô hình then chốt và dừng nếu thiếu tham số của chúng. Tùy chọn <code>-CheckUndefinedModels</code> trong khối <code>Math</code> tắt kiểm tra này, nhưng chỉ nên dùng khi bạn chắc chắn mô hình đó không ảnh hưởng tới bài toán.</p>
+<p>Những đại lượng cần điền, theo loại mô phỏng bạn định chạy:</p>
+<div class="tablewrap"><table>
+<tr><th>Loại mô phỏng</th><th>Đại lượng vật lý cần có</th></tr>
+<tr><td>Cân bằng, giản đồ năng lượng, C–V</td><td>hằng số điện môi, vùng cấm và sự phụ thuộc nhiệt độ, ái lực điện tử, mật độ trạng thái hiệu dụng N<sub>c</sub>, N<sub>v</sub> (hoặc khối lượng hiệu dụng)</td></tr>
+<tr><td>I–V thuận và dòng tối</td><td>độ linh động (và phụ thuộc pha tạp), vận tốc bão hòa, thời gian sống SRH, năng lượng ion hóa tạp chất nếu dùng ion hóa không hoàn toàn</td></tr>
+<tr><td>Tiếp xúc Schottky</td><td>hằng số Richardson hoặc khối lượng hiệu dụng dùng cho phát xạ nhiệt điện tử</td></tr>
+<tr><td>Đánh thủng</td><td>hệ số ion hóa va chạm của electron và lỗ trống cho mô hình avalanche bạn chọn</td></tr>
+<tr><td>Theo nhiệt độ, tự gia nhiệt</td><td>tham số phụ thuộc nhiệt độ của vùng cấm và độ linh động, nhiệt dung và độ dẫn nhiệt</td></tr>
+</table></div>
+<p>Tên khối và tên tham số phải đúng như trong tệp mẫu do <code>-L</code> tạo ra cho phiên bản của bạn; đừng chép tên khối từ tài liệu của phiên bản khác. Ghi nguồn cho từng giá trị ngay trong tệp bằng dòng chú thích bắt đầu bằng <code>*</code>.</p>
+
+<h2 id="v-s6">6. Bước 4: nối tệp tham số vào SDevice</h2>
+<p>Theo mặc định, mọi công cụ SDevice trong một dự án dùng chung tệp tham số <code>sdevice.par</code> (SWB Training, Mục 7.2). Thêm vào tệp này một khối cho vật liệu mới:</p>
+<pre><code>* sdevice.par
+Material = "NiO" {
+  Insert = "NiO.par"        * nap toan bo tham so cua NiO
+}
+Material = "Ga2O3" {
+  Insert = "Ga2O3.par"
+  * cac dong dat SAU Insert se ghi de gia tri vua nap
+}</code></pre>
+<p>và trong tệp lệnh SDevice:</p>
+<pre><code>File {
+  Grid      = "@tdr@"
+  Parameter = "@parameter@"   * SWB thay bang duong dan toi sdevice.par
+  Plot      = "@tdrdat@"
+  Current   = "@plot@"
+}</code></pre>
+<p>Các điểm cần biết (SDevice Training, Mục 4.2.4):</p>
+<ul>
+<li><code>Insert</code> dùng được với <code>Material</code>, <code>Region</code> và <code>RegionInterface</code>. Khai báo theo vùng ghi đè khai báo theo vật liệu ở chỗ chồng nhau.</li>
+<li>Tham số đặt sau dòng <code>Insert</code> ghi đè giá trị vừa được nạp, nên có thể giữ tệp gốc nguyên vẹn và chỉ đổi vài giá trị khi hiệu chỉnh.</li>
+<li>Tệp được nạp bằng <code>Insert</code> <strong>không</strong> tham số hóa được bằng <code>@...@</code> của SWB. Muốn quét một tham số vật liệu, đặt nó ở phần định nghĩa lại cục bộ sau <code>Insert</code>, hoặc dùng <code>#include</code> thay cho <code>Insert</code>.</li>
+<li>Nếu tệp không có trong thư mục hiện hành, SDevice tìm trong thư mục chỉ bởi biến môi trường <code>SDEVICEDB</code>.</li>
+</ul>
+<p>Khi dùng <em>Include Materials</em> trong SWB, Workbench tự sao tệp của các vật liệu có sẵn vào thư mục dự án và tham chiếu chúng bằng <code>#includeext</code> với một macro thư mục (<code>#define ParFileDir .</code>). Với vật liệu bạn tự tạo, cách viết <code>Insert</code> như trên là đủ.</p>
+
+<h2 id="v-s7">7. Bước 5: kiểm tra vật liệu đã khai báo đúng</h2>
+<p>Một lần chạy không báo lỗi chưa chứng minh tham số đúng. Kiểm tra bằng các phép thử có đáp án biết trước:</p>
+<ol>
+<li><strong>Đọc tệp log</strong> của SDevice: tìm mọi cảnh báo nhắc tới tên vật liệu mới, nhất là cảnh báo dùng giá trị mặc định cho một mô hình.</li>
+<li><strong>Giản đồ năng lượng ở cân bằng</strong> của một khối đồng nhất: đo trong Visual \(E_c-E_v\) (phải bằng \(E_g\)), và \(E_c-E_F\) (phải bằng \(kT\ln(N_c/N_d)\) cho loại n, xem bài <a href="nm-band-rules.html">quy tắc vẽ giản đồ</a>).</li>
+<li><strong>Tụ hoặc diode thử</strong>: điện dung của tụ phẳng cho lại \(\epsilon\); chiều cao rào của tiếp xúc Schottky lý tưởng phải bằng \(\Phi_m-\chi\).</li>
+<li><strong>Dòng của một điện trở</strong> đồng nhất cho lại \(\sigma=qn\mu\) với độ linh động bạn đã khai báo.</li>
+</ol>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p><p>Quy trình này áp dụng cho chính Ga₂O₃ nếu bản cài đặt của bạn chưa có nó, và cho NiO khi mô phỏng tiếp giáp dị chất p-NiO/n-Ga₂O₃. Các giá trị khởi đầu có nguồn cho β-Ga₂O₃ nằm ở bài <a href="tcad-ga2o3-material.html">tham số vật liệu Ga₂O₃</a>. Với NiO, các tham số như ái lực điện tử và độ linh động lỗ trống phụ thuộc mạnh vào cách chế tạo màng (phún xạ, nhiệt độ, tỉ lệ O₂), nên cần ưu tiên số đo trên chính màng của bạn.</p></div>
+
+<h2 id="v-s8">8. Bài tập</h2>
+<ol>
+<li>Bạn tạo <code>NiO.par</code> và thêm khối <code>Material = "NiO"</code> vào <code>sdevice.par</code>, nhưng chưa tạo <code>datexcodes.txt</code>. Bước nào trong chuỗi sẽ gặp vấn đề trước tiên, và vì sao?</li>
+<li>Bạn muốn quét ái lực điện tử của NiO qua ba giá trị bằng SWB. Viết lại khối trong <code>sdevice.par</code> để làm được điều đó.</li>
+<li>Bạn khai báo vật liệu mới với <code>group = Insulator</code> nhưng gán pha tạp vào vùng đó. Kết quả mô phỏng sẽ sai thế nào?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> Ngay ở SDE: tên vật liệu chưa được đăng ký nên công cụ không nhận ra nó khi dựng cấu trúc. Tệp tham số chỉ được dùng sau đó, ở SDevice.</p>
+<p><strong>2.</strong> Giữ <code>Insert</code> rồi định nghĩa lại cục bộ phía sau, vì tệp được nạp bằng <code>Insert</code> không nhận <code>@...@</code>. Ví dụ: <code>Material = "NiO" { Insert = "NiO.par"  Bandgap { Chi0 = @chi@ } }</code>, với tên khối và tham số lấy đúng như trong tệp mẫu <code>-L</code> của phiên bản bạn dùng.</p>
+<p><strong>3.</strong> Vùng Insulator chỉ được giải phương trình Poisson, không có electron và lỗ trống tự do, nên vùng đó không dẫn điện và không tạo vùng nghèo như bán dẫn; mọi dòng và điện dung liên quan đều sai về bản chất.</p>
+</details>
+
+<h2 id="v-s9">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>Synopsys, <em>Utilities User Guide</em>, Ch. 1 "The File datexcodes.txt" (phần đầu tệp, các trường của vật liệu, thứ tự tìm kiếm).</li>
+<li>Synopsys, <em>Sentaurus Device Training</em>, Sentaurus Device, Mục 4.2 (tạo tệp tham số mặc định, <code>Insert</code>, giới hạn tham số hóa, biến <code>SDEVICEDB</code>).</li>
+<li>Synopsys, <em>Sentaurus Workbench Training</em>, Mục 7.2, và <em>Sentaurus Workbench User Guide</em> (Edit Input › Parameter, Include Materials, MaterialDB).</li>
+<li>Các thảo luận của người dùng trên ResearchGate về lỗi phần đầu datexcodes.txt và việc khai báo tệp này trong khối File (2013–2015).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">Sentaurus ships with a large material library, but new research materials (a new oxide semiconductor, an alloy, an unusual gate dielectric) are often missing. This lesson gives the complete procedure for bringing a material that is not in the database into the SDE → SDevice → Visual flow, step by step, with the usual pitfalls and how to check that the material is declared correctly.</p>
+
+<h2 id="e-s1">1. Sentaurus "knows" a material in two places</h2>
+<figure><svg viewBox="0 0 640 300" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="20" y="20" width="180" height="54" rx="6" class="node"/><text x="110.0" y="44.0" class="nt" text-anchor="middle">datexcodes.txt</text><text x="110.0" y="60.0" class="ns" text-anchor="middle">name, group, colour</text><rect x="240" y="20" width="170" height="54" rx="6" class="node"/><text x="325.0" y="44.0" class="nt" text-anchor="middle">SDE (_dvs.cmd)</text><text x="325.0" y="60.0" class="ns" text-anchor="middle">uses the name "Ga2O3"</text><rect x="450" y="20" width="170" height="54" rx="6" class="node"/><text x="535.0" y="44.0" class="nt" text-anchor="middle">_msh.tdr</text><text x="535.0" y="60.0" class="ns" text-anchor="middle">structure + mesh</text><rect x="20" y="150" width="180" height="54" rx="6" class="node"/><text x="110.0" y="174.0" class="nt" text-anchor="middle">sdevice -L:GaN</text><text x="110.0" y="190.0" class="ns" text-anchor="middle">template GaN.par</text><rect x="240" y="150" width="170" height="54" rx="6" class="node"/><text x="325.0" y="174.0" class="nt" text-anchor="middle">Ga2O3.par</text><text x="325.0" y="190.0" class="ns" text-anchor="middle">edit physical values</text><rect x="240" y="232" width="170" height="54" rx="6" class="node"/><text x="325.0" y="256.0" class="nt" text-anchor="middle">sdevice.par</text><text x="325.0" y="272.0" class="ns" text-anchor="middle">Material="Ga2O3"{Insert=…}</text><rect x="450" y="150" width="170" height="136" rx="6" class="node"/><text x="535.0" y="215.0" class="nt" text-anchor="middle">SDevice</text><text x="535.0" y="231.0" class="ns" text-anchor="middle">reads structure and parameters</text><path d="M200,47 L236,47" class="arr" marker-end="url(#me)"/><path d="M410,47 L446,47" class="arr" marker-end="url(#me)"/><path d="M535,74 L535,146" class="arr" marker-end="url(#me)"/><path d="M200,177 L236,177" class="arr" marker-end="url(#me)"/><path d="M325,204 L325,228" class="arr" marker-end="url(#me)"/><path d="M410,259 L446,259" class="arr" marker-end="url(#me)"/><path d="M110,74 V110 H535" style="stroke:var(--muted);stroke-dasharray:4 3;fill:none"/><text x="320" y="104" class="ns" text-anchor="middle">SDevice and Visual also read datexcodes.txt</text><text x="110" y="232" class="ns" text-anchor="middle">steps 1–2: declare</text><text x="110" y="250" class="ns" text-anchor="middle">steps 3–4: parameters</text></svg><figcaption>Figure 1. The two layers of information for a material in Sentaurus: the configuration file datexcodes.txt (name, group, colour) shared by all tools, and the parameter file .par (physical properties) read only by SDevice.</figcaption></figure>
+<ul>
+<li><strong><code>datexcodes.txt</code></strong> is Synopsys's configuration database for materials, dopants and quantities. It does <em>not</em> contain physical properties, only names, labels, groups (Semiconductor, Conductor, Insulator) and display colours (Utilities User Guide, Ch. 1). Every tool (SDE, SDevice, Sentaurus Visual) reads it to know whether a material name is valid and which group it belongs to.</li>
+<li><strong>The <code>.par</code> parameter file</strong> holds the physics: permittivity, bandgap, electron affinity, density of states, mobility, ionization coefficients… Only SDevice needs it; SDE only needs the material name to build the structure.</li>
+</ul>
+<p>So "adding a new material" is two independent jobs: <strong>registering the name</strong> (datexcodes.txt) and <strong>supplying the parameters</strong> (.par). Without the first, the tools do not recognise the name; without the second, SDevice has no data to solve the equations.</p>
+
+<h2 id="e-s2">2. Check first: is the material already there?</h2>
+<p>Before creating anything, check your installation, because the material list changes between releases:</p>
+<pre><code># look for the material name in the installation's configuration file
+grep -n -i "ga2o3\|nio" $STROOT/tcad/$STRELEASE/lib/datexcodes.txt</code></pre>
+<p>In Sentaurus Workbench, select the SDevice tool and choose <em>Tool › Edit Input › Parameter</em> (or <em>Include Materials</em>). The dialog lists materials: names in green have a parameter file in the MaterialDB database shipped with the release; names in black are known to datexcodes but have no parameter file, and Workbench only inserts a warning line into the generated parameter file (Workbench User Guide; SWB Training, Sec. 7.2). If your material is green, you only need to edit parameters; if it is black or not listed, follow the steps below.</p>
+
+<h2 id="e-s3">3. Step 1: register the name in a local datexcodes.txt</h2>
+<p>Do not edit the file in the installation directory. Sentaurus looks for <code>datexcodes.txt</code> in three places, and later files replace or add to earlier ones (Utilities User Guide, Ch. 1):</p>
+<ol>
+<li>lowest: <code>$STROOT_LIB/datexcodes.txt</code>, or <code>$STROOT/tcad/$STRELEASE/lib/datexcodes.txt</code> if <code>STROOT_LIB</code> is not set;</li>
+<li>middle: <code>$HOME/datexcodes.txt</code>;</li>
+<li>highest: <code>datexcodes.txt</code> in the current directory, i.e. the SWB project directory.</li>
+</ol>
+<p>The local file only needs the materials you want to add or change. Put the following in the project directory (for example to add NiO, if your installation lacks it):</p>
+<pre><code>DATEX2.1
+Datacode
+"$Id$"
+"Data codes for semiconductor process and device simulation"
+
+Materials {
+  NiO {
+    label = "NiO"            * display name
+    group = Semiconductor    * Semiconductor, Conductor, Insulator or All
+    color = #7a5cc2          * hex RGB colour used by Visual
+  }
+}</code></pre>
+<ul>
+<li><strong>The four header lines are required</strong>: the first two give the file version and type, the last two are comment strings. Many users report errors such as "Error in datexcodes.txt at line 1" when the header is missing or wrong.</li>
+<li><strong><code>group</code> decides what is solved</strong>: only Semiconductor regions get electron and hole continuity equations; Insulator regions get Poisson only. The wrong group is wrong physics from the start.</li>
+<li>The material name (the outer block, here <code>NiO</code>) is the string you will type in SDE and in the parameter file; it must match exactly.</li>
+<li>Do <strong>not</strong> list <code>datexcodes.txt</code> in the SDevice <code>File</code> section. Some users hit errors just from doing that; the file is found automatically in the order above.</li>
+</ul>
+
+<h2 id="e-s4">4. Step 2: use the material in SDE</h2>
+<p>Once the name is registered, SDE uses it like any other material:</p>
+<pre><code>(sdegeo:create-rectangle (position 0 0 0) (position 10 0.2 0) "NiO"   "R.NiO")
+(sdegeo:create-rectangle (position 0 0.2 0) (position 10 10 0) "Ga2O3" "R.drift")</code></pre>
+<p>Open the structure in Sentaurus Visual: if the region shows the colour you chose and the right material name, step 1 worked. SDE needs no parameter file.</p>
+
+<h2 id="e-s5">5. Step 3: create the parameter file</h2>
+<p><strong>Start from the closest material</strong> in MaterialDB rather than from scratch. This command writes the default parameter file of a material to the current directory (SDevice Training, Sec. 4.2.1.1):</p>
+<pre><code>sdevice -L:GaN          # writes GaN.par with GaN default parameters
+cp GaN.par NiO.par      # rename, then edit the values for the new material</code></pre>
+<p>Pick a template with the same kind of models: a wide-gap oxide should start from a wide-gap material, not from Si. If the template lacks a model section you need, <code>sdevice -P</code> writes <code>models.par</code> with the complete (silicon) parameter set from which you can copy the missing section; note that it overwrites an existing <code>models.par</code> without asking (SDevice Training, Sec. 4.2.1.2).</p>
+<p>At start-up SDevice checks certain critical models and stops if their parameters are missing. The <code>-CheckUndefinedModels</code> option in the <code>Math</code> section turns this check off, but use it only when you are sure the model does not matter for your problem.</p>
+<p>What to fill in, by the kind of simulation you plan:</p>
+<div class="tablewrap"><table>
+<tr><th>Simulation</th><th>Physical quantities needed</th></tr>
+<tr><td>Equilibrium, band diagrams, C–V</td><td>permittivity, bandgap and its temperature dependence, electron affinity, effective densities of states N<sub>c</sub>, N<sub>v</sub> (or effective masses)</td></tr>
+<tr><td>Forward I–V and dark current</td><td>mobility (and doping dependence), saturation velocity, SRH lifetimes, dopant ionization energies if incomplete ionization is used</td></tr>
+<tr><td>Schottky contacts</td><td>Richardson constant or effective mass for thermionic emission</td></tr>
+<tr><td>Breakdown</td><td>electron and hole impact-ionization coefficients for the avalanche model you choose</td></tr>
+<tr><td>Temperature, self-heating</td><td>temperature parameters of bandgap and mobility, heat capacity and thermal conductivity</td></tr>
+</table></div>
+<p>Section and parameter names must match the template written by <code>-L</code> for your release; do not copy section names from documentation for another version. Record the source of every value in the file with a comment line starting with <code>*</code>.</p>
+
+<h2 id="e-s6">6. Step 4: connect the parameter file to SDevice</h2>
+<p>By default, all SDevice tool instances in a project share the parameter file <code>sdevice.par</code> (SWB Training, Sec. 7.2). Add a block for the new material to it:</p>
+<pre><code>* sdevice.par
+Material = "NiO" {
+  Insert = "NiO.par"        * load every NiO parameter
+}
+Material = "Ga2O3" {
+  Insert = "Ga2O3.par"
+  * lines placed AFTER Insert override the values just loaded
+}</code></pre>
+<p>and in the SDevice command file:</p>
+<pre><code>File {
+  Grid      = "@tdr@"
+  Parameter = "@parameter@"   * SWB replaces this with the path to sdevice.par
+  Plot      = "@tdrdat@"
+  Current   = "@plot@"
+}</code></pre>
+<p>Things to know (SDevice Training, Sec. 4.2.4):</p>
+<ul>
+<li><code>Insert</code> works with <code>Material</code>, <code>Region</code> and <code>RegionInterface</code>. Region-wise definitions override material-wise ones where they overlap.</li>
+<li>Parameters placed after the <code>Insert</code> line override the inserted values, so you can keep the original file intact and change only a few values while calibrating.</li>
+<li>A file loaded with <code>Insert</code> <strong>cannot</strong> be parameterized with SWB <code>@...@</code>. To sweep a material parameter, put it in a local redefinition after <code>Insert</code>, or use <code>#include</code> instead of <code>Insert</code>.</li>
+<li>If the file is not in the current directory, SDevice looks in the directory given by the <code>SDEVICEDB</code> environment variable.</li>
+</ul>
+<p>When you use <em>Include Materials</em> in SWB, Workbench copies the files of existing materials into the project directory and references them with <code>#includeext</code> and a directory macro (<code>#define ParFileDir .</code>). For a material you created yourself, the <code>Insert</code> form above is enough.</p>
+
+<h2 id="e-s7">7. Step 5: check that the material is declared correctly</h2>
+<p>A run without errors does not prove the parameters are right. Check with tests whose answers you know:</p>
+<ol>
+<li><strong>Read the SDevice log</strong>: look for any warning that mentions the new material, especially warnings about default values being used for a model.</li>
+<li><strong>Equilibrium band diagram</strong> of a uniform block: measure in Visual \(E_c-E_v\) (must equal \(E_g\)) and \(E_c-E_F\) (must equal \(kT\ln(N_c/N_d)\) for n-type; see the <a href="nm-band-rules.html">band-diagram rules</a> lesson).</li>
+<li><strong>A test capacitor or diode</strong>: a parallel-plate capacitance gives back \(\epsilon\); the barrier of an ideal Schottky contact must equal \(\Phi_m-\chi\).</li>
+<li><strong>The current through a uniform resistor</strong> gives back \(\sigma=qn\mu\) with the mobility you declared.</li>
+</ol>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p><p>This procedure applies to Ga₂O₃ itself if your installation lacks it, and to NiO when simulating p-NiO/n-Ga₂O₃ heterojunctions. Sourced starting values for β-Ga₂O₃ are in the <a href="tcad-ga2o3-material.html">Ga₂O₃ material parameters</a> lesson. For NiO, parameters such as electron affinity and hole mobility depend strongly on how the film is made (sputtering, temperature, O₂ ratio), so measurements on your own films should take priority.</p></div>
+
+<h2 id="e-s8">8. Exercises</h2>
+<ol>
+<li>You create <code>NiO.par</code> and add a <code>Material = "NiO"</code> block to <code>sdevice.par</code>, but no <code>datexcodes.txt</code>. Which step of the flow runs into trouble first, and why?</li>
+<li>You want to sweep the electron affinity of NiO over three values with SWB. Rewrite the block in <code>sdevice.par</code> to make that possible.</li>
+<li>You declare a new material with <code>group = Insulator</code> but assign doping to that region. How will the simulation be wrong?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> SDE, straight away: the material name is not registered, so the tool does not recognise it when building the structure. The parameter file is only used later, by SDevice.</p>
+<p><strong>2.</strong> Keep <code>Insert</code> and add a local redefinition after it, because a file loaded with <code>Insert</code> does not accept <code>@...@</code>. For example: <code>Material = "NiO" { Insert = "NiO.par"  Bandgap { Chi0 = @chi@ } }</code>, with section and parameter names taken exactly from the <code>-L</code> template of your release.</p>
+<p><strong>3.</strong> An Insulator region is solved with Poisson only, with no free electrons or holes, so it neither conducts nor forms a depletion region like a semiconductor; every related current and capacitance is wrong in kind.</p>
+</details>
+
+<h2 id="e-s9">References</h2>
+<ol class="refs">
+<li>Synopsys, <em>Utilities User Guide</em>, Ch. 1 "The File datexcodes.txt" (header, material fields, search order).</li>
+<li>Synopsys, <em>Sentaurus Device Training</em>, Sentaurus Device, Sec. 4.2 (default parameter files, <code>Insert</code>, parameterization limits, the <code>SDEVICEDB</code> variable).</li>
+<li>Synopsys, <em>Sentaurus Workbench Training</em>, Sec. 7.2, and <em>Sentaurus Workbench User Guide</em> (Edit Input › Parameter, Include Materials, MaterialDB).</li>
+<li>User discussions on ResearchGate about datexcodes.txt header errors and listing the file in the File section (2013–2015).</li>
+</ol>
+</div>
+<nav class="pager"><a href="tcad-sdevice.html">← <span class="l-vi">Mô phỏng điện với Sentaurus Device</span><span class="l-en">Electrical simulation with Sentaurus Device</span></a><a class="n" href="tcad-ga2o3-material.html"><span class="l-vi">Tham số vật liệu Ga₂O₃ và hiệu chỉnh</span><span class="l-en">Ga₂O₃ material parameters and calibration</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên tài liệu đào tạo và hướng dẫn sử dụng của Synopsys Sentaurus (Sentaurus Device Training, Workbench Training, Utilities User Guide) cùng các sách và bài báo ghi ở cuối bài. Nội dung được viết lại bằng lời của Thi-Thanh-Huong Vo; mã lệnh được viết mới và chú thích cho trang này; hình minh họa được vẽ hoặc tính lại, không sao chép từ tài liệu của Synopsys.</span><span class="l-en">Based on Synopsys Sentaurus training material and user guides (Sentaurus Device Training, Workbench Training, Utilities User Guide) and the books and papers listed at the end. Rewritten in her own words by Thi-Thanh-Huong Vo; command code written afresh and commented for this page; figures drawn or computed anew, not copied from Synopsys material.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

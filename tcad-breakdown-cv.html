@@ -76,7 +76,7 @@
 <main>
 <header>
   <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="tcad.html"><span class="l-vi">TCAD với Sentaurus</span><span class="l-en">TCAD with Sentaurus</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
-  <p class="kicker"><span class="l-vi">Phần 3 · Bài 2</span><span class="l-en">Part 3 · Lesson 2</span></p>
+  <p class="kicker"><span class="l-vi">Phần 3 · Bài 3</span><span class="l-en">Part 3 · Lesson 3</span></p>
   <h1><span class="l-vi">Đánh thủng, dòng rò, C-V và nhiệt độ</span><span class="l-en">Breakdown, leakage, C-V and temperature</span></h1>
   <p class="sub"><span class="l-vi">Tích phân ion hóa và tiêu chí trường tới hạn, cơ chế dòng rò, phân tích AC và quét nhiệt độ.</span><span class="l-en">Ionization integral and critical-field criterion, leakage mechanisms, AC analysis and temperature sweeps.</span></p>
 </header>
@@ -96,8 +96,9 @@
   Recombination ( SRH  Avalanche )     * impact ionization model
 }
 Math {
-  BreakAtIonIntegral                    * stop when the ionization integral reaches 1
-  ExtendedPrecision
+  ComputeIonizationIntegrals ( )        * compute ionization integrals along field lines
+  BreakAtIonIntegral ( 1 1.0 )          * stop when 1 integral exceeds 1.0
+  AvalPostProcessing                    * IIC: avalanche evaluated in post-processing
 }
 Solve {
   Coupled ( Iterations = 100 ) { Poisson }
@@ -107,7 +108,7 @@ Solve {
     Goal { Name = &quot;anode&quot; Voltage = -2000 }
   ) { Coupled { Poisson Electron Hole } }
 }</code></pre>
-<p>Ghi chú: cách chọn mô hình ion hóa và tham số đi kèm nằm trong tệp tham số; xem bài trước.</p>
+<p>Ghi chú: cách chọn mô hình ion hóa và tham số đi kèm nằm trong tệp tham số; xem bài trước. Giải thích chi tiết từng phương pháp (ABA, IIC, tự hợp) và từng khối lệnh nằm ở bài <a href="tcad-bv-methods.html">điện áp đánh thủng của diode</a>.</p>
 
 <h2 id="v-s2">2. Đọc kết quả đánh thủng</h2>
 <ul>
@@ -164,8 +165,9 @@ Solve {
   Recombination ( SRH  Avalanche )     * impact ionization model
 }
 Math {
-  BreakAtIonIntegral                    * stop when the ionization integral reaches 1
-  ExtendedPrecision
+  ComputeIonizationIntegrals ( )        * compute ionization integrals along field lines
+  BreakAtIonIntegral ( 1 1.0 )          * stop when 1 integral exceeds 1.0
+  AvalPostProcessing                    * IIC: avalanche evaluated in post-processing
 }
 Solve {
   Coupled ( Iterations = 100 ) { Poisson }
@@ -175,7 +177,7 @@ Solve {
     Goal { Name = &quot;anode&quot; Voltage = -2000 }
   ) { Coupled { Poisson Electron Hole } }
 }</code></pre>
-<p>Note: the choice of ionization model and its parameters lives in the parameter file; see the previous lesson.</p>
+<p>Note: the choice of ionization model and its parameters lives in the parameter file; see the previous lesson. Each method (ABA, IIC, self-consistent) and each command block is explained in detail in the <a href="tcad-bv-methods.html">diode breakdown voltage</a> lesson.</p>
 
 <h2 id="e-s2">2. Reading breakdown results</h2>
 <ul>
@@ -216,7 +218,7 @@ Solve {
 <li>T. H. Vo et al., "Investigating reverse low-bias conduction mechanisms in Ga₂O₃ Schottky barrier diodes using pulsed current methods," <em>ACS Applied Electronic Materials</em> (2025).</li>
 </ol>
 </div>
-<nav class="pager"><a href="tcad-ga2o3-material.html">← <span class="l-vi">Tham số vật liệu Ga₂O₃ và hiệu chỉnh</span><span class="l-en">Ga₂O₃ material parameters and calibration</span></a><a class="n" href="tcad-visual-debug.html"><span class="l-vi">Sentaurus Visual và xử lý lỗi hội tụ</span><span class="l-en">Sentaurus Visual and fixing convergence</span> →</a></nav>
+<nav class="pager"><a href="tcad-ga2o3-material.html">← <span class="l-vi">Tham số vật liệu Ga₂O₃ và hiệu chỉnh</span><span class="l-en">Ga₂O₃ material parameters and calibration</span></a><a class="n" href="tcad-bv-methods.html"><span class="l-vi">Điện áp đánh thủng của diode: vật lý và phương pháp mô phỏng</span><span class="l-en">Diode breakdown voltage: physics and simulation methods</span> →</a></nav>
 <footer><p><span class="l-vi">Nội dung do Thi-Thanh-Huong Vo biên soạn từ sách, tài liệu chính thức của nhà phát triển phần mềm và hướng dẫn của các phòng sạch đại học (xem tài liệu tham khảo cuối bài). Hình minh họa được vẽ cho trang này.</span><span class="l-en">Written by Thi-Thanh-Huong Vo from books, official software documentation and university cleanroom guides (see the references at the end). Figures were drawn for this page.</span></p></footer>
 </main>
 

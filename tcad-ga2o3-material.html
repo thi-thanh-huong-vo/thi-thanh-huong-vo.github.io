@@ -76,7 +76,7 @@
 <main>
 <header>
   <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="tcad.html"><span class="l-vi">TCAD với Sentaurus</span><span class="l-en">TCAD with Sentaurus</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
-  <p class="kicker"><span class="l-vi">Phần 3 · Bài 1</span><span class="l-en">Part 3 · Lesson 1</span></p>
+  <p class="kicker"><span class="l-vi">Phần 3 · Bài 2</span><span class="l-en">Part 3 · Lesson 2</span></p>
   <h1><span class="l-vi">Tham số vật liệu Ga₂O₃ và hiệu chỉnh</span><span class="l-en">Ga₂O₃ material parameters and calibration</span></h1>
   <p class="sub"><span class="l-vi">Tệp tham số, giá trị khởi đầu có nguồn, quy trình hiệu chỉnh và khai báo bẫy sâu.</span><span class="l-en">Parameter files, sourced starting values, a calibration sequence and declaring deep traps.</span></p>
 </header>
@@ -86,12 +86,13 @@
 <h2 id="v-s1">1. Tệp tham số hoạt động thế nào</h2>
 <p>Mỗi vật liệu có một tệp <code>.par</code> gồm nhiều khối, mỗi khối ứng với một mô hình (hằng số điện môi, vùng cấm, mật độ trạng thái, độ linh động, ion hóa va chạm...). SDevice đọc tệp này qua dòng <code>Parameter = "..."</code> trong khối <code>File</code>, hoặc theo từng vật liệu trong các khối <code>Material = "..."</code> của tệp tham số tổng.</p>
 <p>Cách an toàn nhất để có đúng cú pháp: in ra tệp tham số mặc định của một vật liệu có sẵn rồi sửa giá trị:</p>
-<pre><code>sdevice -P:GaN  &gt;  Ga2O3.par      # in tham số mặc định của GaN
-# sửa các giá trị trong Ga2O3.par cho Ga₂O₃</code></pre>
+<pre><code>sdevice -L:GaN            # tạo GaN.par với tham số mặc định của GaN
+cp GaN.par Ga2O3.par      # sửa các giá trị trong Ga2O3.par cho Ga₂O₃</code></pre>
+<p>Nếu bản cài đặt của bạn chưa có Ga₂O₃, xem trước bài <a href="tcad-new-material.html">thêm vật liệu mới</a>.</p>
 
 <h2 id="v-s2">2. Đoạn tệp tham số minh họa</h2>
 <pre><code>* Ga2O3.par -- ILLUSTRATIVE excerpt, check every keyword against
-* the default file printed by:  sdevice -P:GaN  (or another material)
+* the default file written by:  sdevice -L:GaN  (or another material)
 
 Epsilon {
   epsilon = 10.0                 * relative permittivity
@@ -166,12 +167,13 @@ HighFieldDependence {
 <h2 id="e-s1">1. How parameter files work</h2>
 <p>Each material has a <code>.par</code> file made of blocks, one per model (permittivity, bandgap, density of states, mobility, impact ionization...). SDevice reads it via the <code>Parameter = "..."</code> line in the <code>File</code> section, or per material via <code>Material = "..."</code> blocks in a global parameter file.</p>
 <p>The safest way to get the syntax right: print the default parameter file of an existing material and edit the values:</p>
-<pre><code>sdevice -P:GaN  &gt;  Ga2O3.par      # print GaN default parameters
-# edit the values in Ga2O3.par for Ga₂O₃</code></pre>
+<pre><code>sdevice -L:GaN            # writes GaN.par with GaN default parameters
+cp GaN.par Ga2O3.par      # edit the values in Ga2O3.par for Ga₂O₃</code></pre>
+<p>If your installation does not have Ga₂O₃ yet, read the <a href="tcad-new-material.html">adding a new material</a> lesson first.</p>
 
 <h2 id="e-s2">2. An illustrative parameter excerpt</h2>
 <pre><code>* Ga2O3.par -- ILLUSTRATIVE excerpt, check every keyword against
-* the default file printed by:  sdevice -P:GaN  (or another material)
+* the default file written by:  sdevice -L:GaN  (or another material)
 
 Epsilon {
   epsilon = 10.0                 * relative permittivity
@@ -240,7 +242,7 @@ HighFieldDependence {
 <li>Z. Zhang et al., "Deep level defects throughout the bandgap of (010) β-Ga₂O₃ detected by optically and thermally stimulated defect spectroscopies," <em>Applied Physics Letters</em> 108, 052105 (2016).</li>
 </ol>
 </div>
-<nav class="pager"><a href="tcad-sdevice.html">← <span class="l-vi">Mô phỏng điện với Sentaurus Device</span><span class="l-en">Electrical simulation with Sentaurus Device</span></a><a class="n" href="tcad-breakdown-cv.html"><span class="l-vi">Đánh thủng, dòng rò, C-V và nhiệt độ</span><span class="l-en">Breakdown, leakage, C-V and temperature</span> →</a></nav>
+<nav class="pager"><a href="tcad-new-material.html">← <span class="l-vi">Thêm vật liệu mới vào Sentaurus</span><span class="l-en">Adding a new material to Sentaurus</span></a><a class="n" href="tcad-breakdown-cv.html"><span class="l-vi">Đánh thủng, dòng rò, C-V và nhiệt độ</span><span class="l-en">Breakdown, leakage, C-V and temperature</span> →</a></nav>
 <footer><p><span class="l-vi">Nội dung do Thi-Thanh-Huong Vo biên soạn từ sách, tài liệu chính thức của nhà phát triển phần mềm và hướng dẫn của các phòng sạch đại học (xem tài liệu tham khảo cuối bài). Hình minh họa được vẽ cho trang này.</span><span class="l-en">Written by Thi-Thanh-Huong Vo from books, official software documentation and university cleanroom guides (see the references at the end). Figures were drawn for this page.</span></p></footer>
 </main>
 
