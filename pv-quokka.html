@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Mô phỏng pin mặt trời với Quokka 2" data-title-en="Solar-cell simulation with Quokka 2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar-cell simulation with Quokka 2 · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="Installation, the .m settings file, unit cell and geometry, mesh, bulk and lifetime, conductive boundaries: emitter, BSF, Rsheet, J0, ρc.">
+<meta property="og:title" content="Solar-cell simulation with Quokka 2">
+<meta property="og:description" content="Installation, the .m settings file, unit cell and geometry, mesh, bulk and lifetime, conductive boundaries: emitter, BSF, Rsheet, J0, ρc.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  .book{border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem;margin:1.5rem 0;text-align:left}.book b{font-family:"Source Serif 4",Georgia,serif}
+  pre{background:var(--box);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;overflow-x:auto;font-size:.84rem;line-height:1.5;margin:1rem 0;text-align:left}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88em}pre code{font-size:1em;white-space:pre}p code,li code,td code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="renewable.html"><span class="l-vi">Kỹ thuật năng lượng tái tạo</span><span class="l-en">Renewable Energy Engineering</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 3 · Bài 2</span><span class="l-en">Part 3 · Lesson 2</span></p>
+  <h1><span class="l-vi">Mô phỏng pin mặt trời với Quokka 2</span><span class="l-en">Solar-cell simulation with Quokka 2</span></h1>
+  <p class="sub"><span class="l-vi">Cài đặt, tệp thiết lập .m, ô đơn vị và hình học, lưới, khối và thời gian sống, biên dẫn: emitter, BSF, R<sub>sheet</sub>, J<sub>0</sub>, ρ<sub>c</sub>.</span><span class="l-en">Installation, the .m settings file, unit cell and geometry, mesh, bulk and lifetime, conductive boundaries: emitter, BSF, R<sub>sheet</sub>, J<sub>0</sub>, ρ<sub>c</sub>.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Quokka 2 là chương trình mô phỏng pin mặt trời Si miễn phí và rất nhanh do Andreas Fell phát triển. Bài này theo phần đầu sổ tay thực hành Quokka 2 trong học phần: cài đặt và chạy lần đầu, cấu trúc tệp thiết lập, ô đơn vị và hình học, lưới, thông số khối và thời gian sống, và cách mô tả emitter, BSF bằng "biên dẫn" (conductive boundary). Mục tiêu là đọc được tệp thiết lập và biết mỗi tham số tác động tới đại lượng vật lý nào.</p>
+
+<h2 id="v-s1">1. Quokka 2 giải bài toán gì</h2>
+<p>Quokka 2 giải bài toán vận chuyển hạt tải trong pin Si ở 1D, 2D hoặc 3D. Hai đơn giản hóa làm nó nhanh mà không mất tính tổng quát (Fell, 2013):</p>
+<ul>
+<li><strong>Gần đúng trung hòa (quasi-neutrality)</strong> trong khối: không cần giải phương trình Poisson đầy đủ.</li>
+<li><strong>Biên dẫn (conductive boundary)</strong>: các lớp khuếch tán mỏng ở bề mặt (emitter, BSF) không được chia lưới chi tiết mà mô tả như một biên có điện trở mặt \(R_{sheet}\), dòng bão hòa \(J_0\) và điện trở tiếp xúc \(\rho_c\). Nếu muốn tối ưu chính profile pha tạp của lớp này, cần một mô hình riêng để đổi profile thành các giá trị biên đó.</li>
+</ul>
+<p>Theo bài báo gốc, một lần quét I–V đầy đủ chỉ mất cỡ giây tới phút trên máy tính cá nhân.</p>
+<figure><svg viewBox="0 0 640 150" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="10" y="40" width="110" height="46" rx="5" class="node"/><text x="65" y="60" class="nt" text-anchor="middle">geom</text><text x="65" y="78" class="tk" text-anchor="middle">hình học, lưới</text><path d="M120,63 H134" class="arr" marker-end="url(#mv)"/><rect x="136" y="40" width="110" height="46" rx="5" class="node"/><text x="191" y="60" class="nt" text-anchor="middle">bulk</text><text x="191" y="78" class="tk" text-anchor="middle">khối Si, τ</text><path d="M246,63 H260" class="arr" marker-end="url(#mv)"/><rect x="262" y="40" width="110" height="46" rx="5" class="node"/><text x="317" y="60" class="nt" text-anchor="middle">bound</text><text x="317" y="78" class="tk" text-anchor="middle">emitter, BSF</text><path d="M372,63 H386" class="arr" marker-end="url(#mv)"/><rect x="388" y="40" width="110" height="46" rx="5" class="node"/><text x="443" y="60" class="nt" text-anchor="middle">generation</text><text x="443" y="78" class="tk" text-anchor="middle">phát sinh quang</text><path d="M498,63 H512" class="arr" marker-end="url(#mv)"/><rect x="514" y="40" width="110" height="46" rx="5" class="node"/><text x="569" y="60" class="nt" text-anchor="middle">circuit</text><text x="569" y="78" class="tk" text-anchor="middle">mạch ngoài, I–V</text><text x="320" y="22" class="ns" text-anchor="middle">Năm khối cấu trúc trong tệp thiết lập .m của Quokka 2</text><text x="320" y="120" class="ns" text-anchor="middle">→ J–V, V<tspan dy="3" style="font-size:8px">oc</tspan><tspan dy="-3"> </tspan>, J<tspan dy="3" style="font-size:8px">sc</tspan><tspan dy="-3"> </tspan>, FF, η; phân tích tổn hao</text></svg><figcaption>Hình 1. Năm khối cấu trúc của tệp thiết lập Quokka 2 và kết quả đầu ra (vẽ lại theo sổ tay).</figcaption></figure>
+
+<h2 id="v-s2">2. Cài đặt và chạy lần đầu</h2>
+<ul>
+<li>Tải Quokka 2 từ trang PV Lighthouse, chọn đúng hệ điều hành và bản 32/64-bit (phiên bản trong sổ tay là 2.2.5).</li>
+<li>Quokka 2 là chương trình MATLAB đã biên dịch: cần cài <strong>MATLAB Compiler Runtime R2013b</strong> đúng như sổ tay chính thức chỉ định. Không tự thay bằng bản Runtime mới hơn; xem Readme để biết phiên bản yêu cầu. Chạy không cần giấy phép MATLAB; tệp thiết lập .m có thể sửa bằng trình soạn thảo văn bản.</li>
+<li>Giải nén vào thư mục có quyền ghi; sao chép tệp mẫu <code>settings_FRC_basic.m</code> trong thư mục examples sang thư mục thực hành mới, kèm các tệp dữ liệu quang mà tệp thiết lập tham chiếu. Ví dụ: <code>C:/PV/Quokka2/case01/</code>; giữ nguyên bản gốc, mỗi trường hợp một bản sao.</li>
+<li>Chạy <code>Quokka2.exe</code>. Giao diện có bốn phần: <em>Select different settings file</em> (chọn tệp .m), <em>Display Geometry</em> (xem cấu trúc và lưới), <em>Start Simulation</em> (chạy và lưu kết quả), cửa sổ <em>messages</em> (trạng thái, lỗi).</li>
+</ul>
+<p>Điều kiện chuẩn cho lần chạy đầu: dùng bản sao của <code>settings_FRC_basic.m</code>; giữ nguyên hình học và vật liệu; terminal là <code>light_IV_auto</code>; giữ phổ và cường độ chiếu sáng của ví dụ; kiểm tra hiển thị cấu trúc, thông báo hội tụ và tệp CSV/MAT kết quả. Sau đó mỗi lần chỉ đổi <em>một</em> tham số để so sánh ảnh hưởng.</p>
+
+<h2 id="v-s3">3. Tạo tệp thiết lập và quy tắc viết</h2>
+<p>Trang <em>Quokka 2 settings file generator</em> của PV Lighthouse cho nhập lần lượt Main (số chiều, kích thước, nhiệt độ, chế độ tính), Front, Bulk, Rear, Generation, External Circuit rồi Export ra tệp .m. Nếu không vào được trang này, sửa trực tiếp bản sao của tệp mẫu.</p>
+<p>Quy tắc khi sửa tệp .m:</p>
+<ul>
+<li>Tên biến và trường phân biệt chữ hoa, chữ thường; dùng đúng <code>geom</code>, <code>bulk</code>, <code>bound</code>, <code>generation</code>, <code>circuit</code>.</li>
+<li>Chuỗi ký tự đặt trong dấu nháy đơn; giữ dấu chấm phẩy cuối dòng và chỉ số trong ngoặc nhọn.</li>
+<li>Tên hiển thị trên trang web và tên trường trong tệp .m không phải lúc nào cũng giống nhau: luôn đối chiếu với tệp đã Export hoặc tệp mẫu, không gõ lại theo trí nhớ.</li>
+</ul>
+<pre><code>% trích đoạn, không chạy độc lập
+geom.dimensions = 2;
+geom.Wz = 180;
+bulk.type = 'p-type';
+circuit.terminal = 'light_IV_auto';</code></pre>
+
+<h2 id="v-s4">4. Ô đơn vị và hình học</h2>
+<p>Mô hình chỉ tính một <strong>ô đơn vị</strong> (unit cell), phần lặp lại đại diện cho toàn bộ pin nhờ tính đối xứng. Phải xác định vị trí tiếp xúc mặt trước, mặt sau và biên đối xứng trước. \(W_z\) là độ dày tấm, khác với các bề rộng ngang.</p>
+<figure><svg viewBox="0 0 640 300" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="160" y="60" width="280" height="20" style="fill:var(--s2);opacity:.45;stroke:var(--muted)"/><text x="300.0" y="74" class="tk" text-anchor="middle">emitter n⁺ (biên dẫn mặt trước)</text><rect x="160" y="80" width="280" height="130" style="fill:var(--accent-soft);stroke:var(--muted)"/><text x="300.0" y="150" class="nt" text-anchor="middle">khối Si loại p</text><rect x="160" y="210" width="280" height="16" style="fill:var(--s3);opacity:.45;stroke:var(--muted)"/><text x="300.0" y="222" class="tk" text-anchor="middle">BSF p⁺ (biên dẫn mặt sau)</text><rect x="160" y="226" width="280" height="14" style="fill:var(--rule);stroke:var(--muted);stroke-width:1"/><text x="300.0" y="254" class="tk" text-anchor="middle">tiếp xúc mặt sau (toàn phần)</text><rect x="160" y="40" width="30" height="20" style="fill:var(--ink)"/><text x="196" y="54" class="tk" text-anchor="start">tiếp xúc trước</text><path d="M160,34 V30" style="stroke:none"/><path d="M160,268 H440" class="arr" marker-start="url(#mv)" marker-end="url(#mv)"/><path d="M456,80 V210" class="arr" marker-start="url(#mv)" marker-end="url(#mv)"/><text x="462" y="150" class="tk" text-anchor="start">geom.Wz</text><path d="M160,26 H190" class="arr" marker-start="url(#mv)" marker-end="url(#mv)"/><text x="144" y="30" class="tk" text-anchor="end">frontcont.wx</text><path d="M144,60 V240" style="stroke:var(--muted);stroke-dasharray:4 3"/><text x="140" y="150" class="tk" text-anchor="end">biên đối xứng</text><path d="M440,60 V240" style="stroke:var(--muted);stroke-dasharray:4 3"/><text x="300.0" y="290" class="tk" text-anchor="middle">geom.Wxfront (nửa bước lưới điện cực)</text></svg><figcaption>Hình 2. Ô đơn vị 2D của pin tiếp xúc trước–sau (FRC): emitter n⁺, khối p, BSF p⁺, tiếp xúc trước dạng dải và tiếp xúc sau toàn phần (vẽ lại theo ý của sổ tay, không theo tỉ lệ).</figcaption></figure>
+<table>
+<tr><th>Tham số</th><th>Đơn vị</th><th>Ý nghĩa</th></tr>
+<tr><td><code>geom.dimensions</code></td><td>–</td><td>số chiều tính toán: 1, 2, 3</td></tr>
+<tr><td><code>geom.Wz</code></td><td>µm</td><td>độ dày tấm</td></tr>
+<tr><td><code>geom.Wxfront</code> / <code>Wxrear</code></td><td>µm</td><td>bề rộng ô đơn vị theo x ở mặt trước / sau</td></tr>
+<tr><td><code>geom.Wy</code></td><td>µm</td><td>bề rộng theo y của ô 3D</td></tr>
+<tr><td><code>geom.frontcont.wx</code> / <code>rearcont.wx</code></td><td>µm</td><td>nửa bề rộng (half-width) tiếp xúc, hoặc bán kính nếu là hình tròn</td></tr>
+</table>
+<p>Quan hệ giữa bề rộng ô đơn vị và bước lưới điện cực thực phụ thuộc cách chọn đối xứng; lỗi thường gặp là nhập bề rộng tiếp xúc toàn phần (full-width) vào chỗ cần nửa bề rộng. Ví dụ tệp mẫu trên trang tạo thiết lập: độ dày 180 µm, bề rộng trước/sau 1000 µm, độ sâu 200 µm, nhiệt độ 300 K.</p>
+<figure><svg viewBox="0 0 640 150" class="fig-svg" role="img"><rect x="20" y="20" width="120" height="80" style="fill:var(--accent-soft);stroke:var(--muted)"/><rect x="64" y="20" width="16" height="80" style="fill:var(--ink)"/><text x="80" y="120" class="nt" text-anchor="middle">line</text><text x="80" y="138" class="tk" text-anchor="middle">dải dài</text><rect x="175" y="20" width="120" height="80" style="fill:var(--accent-soft);stroke:var(--muted)"/><rect x="210" y="42" width="50" height="36" style="fill:var(--ink)"/><text x="235" y="120" class="nt" text-anchor="middle">rectangle</text><text x="235" y="138" class="tk" text-anchor="middle">chữ nhật</text><rect x="330" y="20" width="120" height="80" style="fill:var(--accent-soft);stroke:var(--muted)"/><circle cx="390" cy="60" r="20" style="fill:var(--ink)"/><text x="390" y="120" class="nt" text-anchor="middle">circle</text><text x="390" y="138" class="tk" text-anchor="middle">tròn</text><rect x="485" y="20" width="120" height="80" style="fill:var(--accent-soft);stroke:var(--muted)"/><rect x="485" y="20" width="120" height="80" style="fill:var(--ink)"/><text x="545" y="120" class="nt" text-anchor="middle">full</text><text x="545" y="138" class="tk" text-anchor="middle">toàn mặt</text></svg><figcaption>Hình 3. Bốn hình dạng tiếp xúc (vẽ lại). <code>line</code>: dải dài (mặt cắt 2D và hướng 3D); <code>rectangle</code>: wx, wy là nửa bề rộng; <code>circle</code>: wx là bán kính; <code>full</code>: toàn mặt, không cần kích thước. Diện tích tiếp xúc điện về hình học và diện tích che sáng là hai đầu vào khác nhau.</figcaption></figure>
+
+<h2 id="v-s5">5. Lưới</h2>
+<p><code>geom.meshquality</code> chọn độ mịn của lưới: 1, 2, 3 ứng với coarse, medium, fine. Đây không phải tùy chọn đổi loại bề mặt nhám (texture). Cách làm: chạy trường hợp chuẩn, rồi tăng độ mịn và so sánh độ thay đổi của \(V_{oc}\), \(J_{sc}\), FF, η; quanh tiếp xúc hẹp và biên, mật độ hạt tải và điện thế biến thiên mạnh. Ghi lại cả thời gian chạy và độ ổn định của kết quả.</p>
+
+<h2 id="v-s6">6. Khối và thời gian sống</h2>
+<table>
+<tr><th>Tham số</th><th>Đơn vị</th><th>Ý nghĩa</th></tr>
+<tr><td><code>bulk.rho</code></td><td>Ω·cm</td><td>điện trở suất khối (không phải điện trở R tính bằng Ω)</td></tr>
+<tr><td><code>bulk.T</code></td><td>K</td><td>nhiệt độ tính toán</td></tr>
+<tr><td><code>bulk.mobility</code></td><td>–</td><td>mô hình độ linh động điện tử, lỗ trống</td></tr>
+<tr><td><code>bulk.nk</code></td><td>–</td><td>mô hình hằng số quang học của Si</td></tr>
+<tr><td><code>bulk.Brad</code></td><td>cm³/s</td><td>hệ số tái hợp bức xạ</td></tr>
+<tr><td><code>bulk.SRH.midgap.taun0</code> / <code>taup0</code></td><td>µs</td><td>thời gian sống SRH cơ bản</td></tr>
+</table>
+<p>Trên trang tạo thiết lập, phần Bulk có loại pha tạp, điện trở suất, thời gian sống nền (background lifetime), các mức SRH bổ sung, và các mô hình: Auger <em>Richter2012</em> (Richter và cộng sự, 2012), độ linh động <em>Klaassen</em> (Klaassen, 1992), quang học <em>Green08</em> (Green, 2008), \(B_{rad}=4{,}73\times10^{-15}\) cm³/s (Trupke và cộng sự, 2003). Các mô hình khúc xạ–hấp thụ, độ linh động và tái hợp điều khiển những đại lượng vật lý khác nhau; khi so sánh ảnh hưởng của một biến, giữ nguyên các mô hình vật liệu của trường hợp chuẩn.</p>
+<p>Thời gian sống gồm các thành phần nền, SRH, Auger, bức xạ, cộng theo nghịch đảo ở cùng mức tiêm:</p>
+$$\frac{1}{\tau_{eff}}=\frac{1}{\tau_1}+\frac{1}{\tau_2}+\cdots$$
+<ul>
+<li>Tăng rất lớn một thành phần thì các thành phần khác vẫn còn giới hạn \(\tau_{eff}\).</li>
+<li><code>taun0</code>, <code>taup0</code> là đầu vào của mô hình SRH, không phải \(\tau_{eff}\) đầu ra.</li>
+<li>Nếu nhập thời gian sống đo được, nó đã bao gồm một số tổn hao; đừng thêm lại các tổn hao đó bằng thành phần khác (tính trùng).</li>
+</ul>
+
+<h2 id="v-s7">7. Biên dẫn: emitter, BSF và tái hợp bề mặt</h2>
+<p>Vùng dẫn ở mặt trước biểu diễn lớp dẫn bề mặt như emitter. \(R_{sheet}\) điều khiển vận chuyển ngang trong lớp đó; vùng có tiếp xúc (contacted) và không tiếp xúc (non-contacted) được gán tái hợp riêng; độ sâu tiếp giáp và hiệu suất thu (collection efficiency) ảnh hưởng tới phần hạt tải sinh ra trong chính lớp bề mặt được thu. Ví dụ giá trị trên trang tạo thiết lập: Emitter dạng line, nửa bề rộng 100 µm, \(R_{sheet}=60\) Ω/□, sâu 0,5 µm, \(J_0\) vùng tiếp xúc 3 × 10⁻¹³ A/cm², vùng không tiếp xúc 1 × 10⁻¹³ A/cm², \(\rho_c=10^{-4}\) Ω·cm².</p>
+<table>
+<tr><th>Trường</th><th>Đơn vị</th><th>Ý nghĩa</th></tr>
+<tr><td><code>.rec = 'J0'</code></td><td>–</td><td>mô tả tái hợp bằng mật độ dòng bão hòa</td></tr>
+<tr><td><code>.J0</code></td><td>A/cm²</td><td>luôn đổi đơn vị nếu số liệu ở fA/cm²</td></tr>
+<tr><td><code>.rec = 'S'</code></td><td>–</td><td>dùng vận tốc tái hợp bề mặt hiệu dụng</td></tr>
+<tr><td><code>.S</code></td><td>cm/s</td><td>tái hợp của hạt tải tới biên</td></tr>
+<tr><td><code>.cont</code> / <code>.noncont</code></td><td>–</td><td>phân biệt vùng có và không có kim loại</td></tr>
+</table>
+<p>Đổi đơn vị: 100 fA/cm² = 1 × 10⁻¹³ A/cm². \(J_0\) không phải dòng rò shunt: nó là đầu vào dạng mật độ dòng, còn dòng tái hợp thực tế thay đổi theo điều kiện hoạt động (theo \(\exp(qV/kT)\)).</p>
+<figure><svg viewBox="0 0 640 220" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="60" y="70" width="520" height="24" style="fill:var(--s2);opacity:.45;stroke:var(--muted)"/><rect x="60" y="94" width="520" height="100" style="fill:var(--accent-soft);stroke:var(--muted)"/><rect x="480" y="40" width="60" height="30" style="fill:var(--ink)"/><text x="510" y="32" class="tk" text-anchor="middle">kim loại</text><path d="M120,82 H470" class="arr" marker-end="url(#mv)"/><text x="280" y="62" class="ns" text-anchor="middle">dòng ngang trong emitter: R<tspan dy="3" style="font-size:8px">sheet</tspan><tspan dy="-3"> </tspan> (Ω/□)</text><path d="M510,90 V48" class="arr" marker-end="url(#mv)"/><text x="548" y="62" class="tk" text-anchor="start">ρ<tspan dy="3" style="font-size:8px">c</tspan><tspan dy="-3"> </tspan>(Ω·cm²)</text><path d="M140,180 V96" style="stroke:var(--s1);stroke-width:1.4" marker-end="url(#mv)"/><path d="M240,180 V96" style="stroke:var(--s1);stroke-width:1.4" marker-end="url(#mv)"/><path d="M340,180 V96" style="stroke:var(--s1);stroke-width:1.4" marker-end="url(#mv)"/><text x="240" y="212" class="ns" text-anchor="middle">hạt tải được thu ở tiếp giáp rồi đi ngang tới điện cực</text><text x="320" y="150" class="tk" text-anchor="middle">khối Si</text></svg><figcaption>Hình 4. \(R_{sheet}\) (Ω/□) là điện trở của dòng chạy ngang trong lớp dẫn mỏng; \(\rho_c\) (Ω·cm²) là đặc tính tiếp xúc kim loại–bán dẫn (vẽ lại).</figcaption></figure>
+<p>Thu nhỏ diện tích tiếp xúc làm giảm che sáng và tái hợp ở vùng kim loại, nhưng làm tăng tổn hao điện trở tiếp xúc và vận chuyển ngang. Tối ưu bề rộng điện cực phải xét đồng thời che sáng, tái hợp và điện trở. Điện trở của bản thân kim loại không được gộp chung với \(R_{sheet}\) của emitter.</p>
+<p><strong>Mặt sau và BSF</strong>: đặt \(R_{sheet}\) và tái hợp cho mặt sau độc lập với mặt trước; phân biệt tiếp xúc toàn phần và tiếp xúc cục bộ; vùng BSF và vùng kim loại tiếp xúc trực tiếp không được coi là cùng một phạm vi. Hiệu quả thụ động mặt sau thể hiện qua tái hợp của vùng không tiếp xúc.</p>
+<p><strong>Nhiều vùng biên</strong>: mỗi chỉ số của <code>bound.conduct{i}</code> có vị trí, phạm vi, tính chất riêng. Nếu các vùng chồng nhau, thiết lập của chỉ số i lớn nhất được áp dụng; nơi không có biên dẫn thì dùng thiết lập biên không dẫn. Luôn xem Display Geometry cùng tệp đầu vào để xác nhận vùng hiệu lực cuối cùng; đừng đoán giá trị chỉ từ màu trên hình.</p>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p><p>Quokka 2 được xây dựng riêng cho Si (mô hình Auger, độ linh động, quang học đều là của Si), nên không dùng trực tiếp cho linh kiện Ga₂O₃. Ý tưởng "biên dẫn" vẫn hữu ích khi suy nghĩ về photodiode Ga₂O₃ có lớp tiếp xúc mỏng, nhưng mô phỏng thực tế nên làm bằng TCAD có cơ sở dữ liệu vật liệu chỉnh được, như Sentaurus Device (xem <a href="tcad-ga2o3-material.html">tham số vật liệu Ga₂O₃ trong TCAD</a> và <a href="tcad-new-material.html">cách thêm vật liệu mới</a>).</p></div>
+
+<h2 id="v-s8">8. Bài tập</h2>
+<ol>
+<li>Một bài báo cho \(J_0\) của emitter thụ động là 25 fA/cm². Nhập vào trường <code>.J0</code> giá trị nào?</li>
+<li>Ô đơn vị có nửa bước lưới 600 µm, tiếp xúc dạng line nửa bề rộng 20 µm. Tính tỉ lệ diện tích kim loại. Với \(J_0\) vùng tiếp xúc 300 fA/cm² và vùng không tiếp xúc 100 fA/cm², tính \(J_0\) trung bình theo diện tích của mặt trước.</li>
+<li>Nếu \(J_0\) tổng của pin là 150 fA/cm² và \(J_{sc}=40\) mA/cm², ước lượng \(V_{oc}\) (n = 1, 300 K).</li>
+<li>Bạn tăng <code>meshquality</code> từ 1 lên 3 và η thay đổi 0,3 % tuyệt đối. Kết luận gì về trường hợp chuẩn?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> \(2{,}5\times10^{-14}\) A/cm².</p>
+<p><strong>2.</strong> 20/600 = 3,3 %. \(J_0\approx0{,}033\times300+0{,}967\times100\approx107\) fA/cm².</p>
+<p><strong>3.</strong> \(V_{oc}=0{,}02585\ln(0{,}040/1{,}5\times10^{-13})=0{,}02585\times26{,}3=0{,}68\) V.</p>
+<p><strong>4.</strong> Lưới thô chưa hội tụ: kết quả còn phụ thuộc lưới. Nên dùng lưới mịn hơn (hoặc tăng tiếp cho tới khi thay đổi nhỏ hơn mức chênh lệch bạn muốn phân biệt giữa các trường hợp) trước khi so sánh các biến.</p>
+</details>
+
+<h2 id="v-s9">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>M. Shin (신명훈), <em>Quokka 2 사용자 매뉴얼: 태양전지 구조 설정과 시뮬레이션 결과 해석</em> (sổ tay Quokka 2: thiết lập cấu trúc pin và phân tích kết quả), Korea Aerospace University; bài này dựa trên phần 1–2.</li>
+<li>A. Fell, "A free and fast three-dimensional/two-dimensional solar cell simulator featuring conductive boundary and quasi-neutrality approximations," <em>IEEE Trans. Electron Devices</em> 60, 733 (2013), doi:10.1109/TED.2012.2231415.</li>
+<li>A. Fell, K. R. McIntosh, M. Abbott, D. Walter, "Quokka version 2: selective surface doping, luminescence modeling and data fitting," 23rd PVSEC, Taipei (2013).</li>
+<li>A. Fell, K. C. Fong, K. R. McIntosh, E. Franklin, A. W. Blakers, "3-D simulation of interdigitated-back-contact silicon solar cells with Quokka including perimeter losses," <em>IEEE J. Photovoltaics</em> 4, 1040 (2014).</li>
+<li>A. Richter et al., <em>Phys. Rev. B</em> 86, 165202 (2012); D. B. M. Klaassen, "A unified mobility model for device simulation," <em>Solid-State Electronics</em> 35, 953 (1992); M. A. Green, "Self-consistent optical parameters of intrinsic silicon at 300 K including temperature coefficients," <em>Sol. Energy Mater. Sol. Cells</em> 92, 1305 (2008); T. Trupke et al., <em>J. Appl. Phys.</em> 94, 4930 (2003).</li>
+<li>PV Lighthouse, trang tải Quokka 2 và Quokka 2 settings file generator, www.pvlighthouse.com.au.</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">Quokka 2 is a free and very fast Si solar-cell simulator developed by Andreas Fell. This lesson follows the first part of the course's Quokka 2 lab manual: installation and first run, the settings-file structure, the unit cell and geometry, the mesh, bulk parameters and lifetime, and how emitters and BSFs are described as "conductive boundaries". The goal is to read a settings file and know which physical quantity each parameter controls.</p>
+
+<h2 id="e-s1">1. What Quokka 2 solves</h2>
+<p>Quokka 2 solves carrier transport in Si solar cells in 1D, 2D or 3D. Two simplifications make it fast without loss of generality (Fell, 2013):</p>
+<ul>
+<li><strong>Quasi-neutrality</strong> in the bulk: the full Poisson equation need not be solved.</li>
+<li><strong>Conductive boundaries</strong>: thin diffused surface layers (emitter, BSF) are not meshed in detail but described as a boundary with sheet resistance \(R_{sheet}\), saturation current density \(J_0\) and contact resistivity \(\rho_c\). To optimize the doping profile of such a layer itself, a separate model is needed to convert the profile into these boundary values.</li>
+</ul>
+<p>According to the original paper, a full I–V sweep takes seconds to minutes on a personal computer.</p>
+<figure><svg viewBox="0 0 640 150" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="10" y="40" width="110" height="46" rx="5" class="node"/><text x="65" y="60" class="nt" text-anchor="middle">geom</text><text x="65" y="78" class="tk" text-anchor="middle">geometry, mesh</text><path d="M120,63 H134" class="arr" marker-end="url(#me)"/><rect x="136" y="40" width="110" height="46" rx="5" class="node"/><text x="191" y="60" class="nt" text-anchor="middle">bulk</text><text x="191" y="78" class="tk" text-anchor="middle">Si bulk, τ</text><path d="M246,63 H260" class="arr" marker-end="url(#me)"/><rect x="262" y="40" width="110" height="46" rx="5" class="node"/><text x="317" y="60" class="nt" text-anchor="middle">bound</text><text x="317" y="78" class="tk" text-anchor="middle">emitter, BSF</text><path d="M372,63 H386" class="arr" marker-end="url(#me)"/><rect x="388" y="40" width="110" height="46" rx="5" class="node"/><text x="443" y="60" class="nt" text-anchor="middle">generation</text><text x="443" y="78" class="tk" text-anchor="middle">photogeneration</text><path d="M498,63 H512" class="arr" marker-end="url(#me)"/><rect x="514" y="40" width="110" height="46" rx="5" class="node"/><text x="569" y="60" class="nt" text-anchor="middle">circuit</text><text x="569" y="78" class="tk" text-anchor="middle">circuit, I–V</text><text x="320" y="22" class="ns" text-anchor="middle">The five structures of a Quokka 2 .m settings file</text><text x="320" y="120" class="ns" text-anchor="middle">→ J–V, V<tspan dy="3" style="font-size:8px">oc</tspan><tspan dy="-3"> </tspan>, J<tspan dy="3" style="font-size:8px">sc</tspan><tspan dy="-3"> </tspan>, FF, η; loss analysis</text></svg><figcaption>Figure 1. The five structures of a Quokka 2 settings file and the outputs (redrawn after the manual).</figcaption></figure>
+
+<h2 id="e-s2">2. Installation and first run</h2>
+<ul>
+<li>Download Quokka 2 from PV Lighthouse, choosing the right operating system and 32/64-bit build (the manual uses version 2.2.5).</li>
+<li>Quokka 2 is a compiled MATLAB program: install <strong>MATLAB Compiler Runtime R2013b</strong> as the official manual specifies. Do not substitute a newer Runtime; check the Readme for the required version. No MATLAB licence is needed to run it, and the .m settings files can be edited in any text editor.</li>
+<li>Unzip into a writable folder; copy the example <code>settings_FRC_basic.m</code> from the examples folder into a new working folder, together with any optical data files it references. For example <code>C:/PV/Quokka2/case01/</code>; keep the original untouched and use one copy per case.</li>
+<li>Run <code>Quokka2.exe</code>. The window has four parts: <em>Select different settings file</em> (choose the .m file), <em>Display Geometry</em> (check structure and mesh), <em>Start Simulation</em> (run and save results), and the <em>messages</em> pane (status, errors).</li>
+</ul>
+<p>Baseline conditions for the first run: a copy of <code>settings_FRC_basic.m</code>; geometry and materials unchanged; terminal <code>light_IV_auto</code>; the example's spectrum and intensity; check the structure display, convergence messages and the CSV/MAT result files. After that, change <em>one</em> input at a time and compare its effect.</p>
+
+<h2 id="e-s3">3. Creating a settings file and the writing rules</h2>
+<p>PV Lighthouse's <em>Quokka 2 settings file generator</em> takes Main (dimensions, size, temperature, solve mode), Front, Bulk, Rear, Generation and External Circuit in turn, then Exports a .m file. If the generator is unavailable, edit a copy of the example file directly.</p>
+<p>Rules when editing a .m file:</p>
+<ul>
+<li>Variable and field names are case-sensitive; use <code>geom</code>, <code>bulk</code>, <code>bound</code>, <code>generation</code>, <code>circuit</code> exactly.</li>
+<li>Strings go in single quotes; keep the trailing semicolons and the curly-brace indices.</li>
+<li>Labels on the web page and field names in the .m file are not always the same: always check against an Exported or example file, never retype from memory.</li>
+</ul>
+<pre><code>% excerpt, not stand-alone
+geom.dimensions = 2;
+geom.Wz = 180;
+bulk.type = 'p-type';
+circuit.terminal = 'light_IV_auto';</code></pre>
+
+<h2 id="e-s4">4. Unit cell and geometry</h2>
+<p>The model computes only a <strong>unit cell</strong>, the repeating part that represents the whole cell by symmetry. Locate the front and rear contacts and the symmetry boundaries first. \(W_z\) is the wafer thickness, distinct from the lateral widths.</p>
+<figure><svg viewBox="0 0 640 300" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="160" y="60" width="280" height="20" style="fill:var(--s2);opacity:.45;stroke:var(--muted)"/><text x="300.0" y="74" class="tk" text-anchor="middle">n⁺ emitter (front conductive boundary)</text><rect x="160" y="80" width="280" height="130" style="fill:var(--accent-soft);stroke:var(--muted)"/><text x="300.0" y="150" class="nt" text-anchor="middle">p-type Si bulk</text><rect x="160" y="210" width="280" height="16" style="fill:var(--s3);opacity:.45;stroke:var(--muted)"/><text x="300.0" y="222" class="tk" text-anchor="middle">p⁺ BSF (rear conductive boundary)</text><rect x="160" y="226" width="280" height="14" style="fill:var(--rule);stroke:var(--muted);stroke-width:1"/><text x="300.0" y="254" class="tk" text-anchor="middle">rear contact (full area)</text><rect x="160" y="40" width="30" height="20" style="fill:var(--ink)"/><text x="196" y="54" class="tk" text-anchor="start">front contact</text><path d="M160,34 V30" style="stroke:none"/><path d="M160,268 H440" class="arr" marker-start="url(#me)" marker-end="url(#me)"/><path d="M456,80 V210" class="arr" marker-start="url(#me)" marker-end="url(#me)"/><text x="462" y="150" class="tk" text-anchor="start">geom.Wz</text><path d="M160,26 H190" class="arr" marker-start="url(#me)" marker-end="url(#me)"/><text x="144" y="30" class="tk" text-anchor="end">frontcont.wx</text><path d="M144,60 V240" style="stroke:var(--muted);stroke-dasharray:4 3"/><text x="140" y="150" class="tk" text-anchor="end">symmetry</text><path d="M440,60 V240" style="stroke:var(--muted);stroke-dasharray:4 3"/><text x="300.0" y="290" class="tk" text-anchor="middle">geom.Wxfront (half the electrode pitch)</text></svg><figcaption>Figure 2. A 2D unit cell of a front-and-rear-contact (FRC) cell: n⁺ emitter, p bulk, p⁺ BSF, a line front contact and a full-area rear contact (redrawn after the manual's idea, not to scale).</figcaption></figure>
+<table>
+<tr><th>Parameter</th><th>Unit</th><th>Meaning</th></tr>
+<tr><td><code>geom.dimensions</code></td><td>–</td><td>number of dimensions: 1, 2, 3</td></tr>
+<tr><td><code>geom.Wz</code></td><td>µm</td><td>wafer thickness</td></tr>
+<tr><td><code>geom.Wxfront</code> / <code>Wxrear</code></td><td>µm</td><td>unit-cell width in x at the front / rear</td></tr>
+<tr><td><code>geom.Wy</code></td><td>µm</td><td>y width of a 3D unit cell</td></tr>
+<tr><td><code>geom.frontcont.wx</code> / <code>rearcont.wx</code></td><td>µm</td><td>contact half-width, or radius for a circle</td></tr>
+</table>
+<p>How the unit-cell width relates to the real electrode pitch depends on the chosen symmetry; a common mistake is entering the full contact width where the half-width is expected. The generator's example: thickness 180 µm, front/rear width 1000 µm, depth 200 µm, temperature 300 K.</p>
+<figure><svg viewBox="0 0 640 150" class="fig-svg" role="img"><rect x="20" y="20" width="120" height="80" style="fill:var(--accent-soft);stroke:var(--muted)"/><rect x="64" y="20" width="16" height="80" style="fill:var(--ink)"/><text x="80" y="120" class="nt" text-anchor="middle">line</text><text x="80" y="138" class="tk" text-anchor="middle">line</text><rect x="175" y="20" width="120" height="80" style="fill:var(--accent-soft);stroke:var(--muted)"/><rect x="210" y="42" width="50" height="36" style="fill:var(--ink)"/><text x="235" y="120" class="nt" text-anchor="middle">rectangle</text><text x="235" y="138" class="tk" text-anchor="middle">rectangle</text><rect x="330" y="20" width="120" height="80" style="fill:var(--accent-soft);stroke:var(--muted)"/><circle cx="390" cy="60" r="20" style="fill:var(--ink)"/><text x="390" y="120" class="nt" text-anchor="middle">circle</text><text x="390" y="138" class="tk" text-anchor="middle">circle</text><rect x="485" y="20" width="120" height="80" style="fill:var(--accent-soft);stroke:var(--muted)"/><rect x="485" y="20" width="120" height="80" style="fill:var(--ink)"/><text x="545" y="120" class="nt" text-anchor="middle">full</text><text x="545" y="138" class="tk" text-anchor="middle">full</text></svg><figcaption>Figure 3. The four contact shapes (redrawn). <code>line</code>: a long strip (2D cross-section and 3D direction); <code>rectangle</code>: wx, wy are half-widths; <code>circle</code>: wx is the radius; <code>full</code>: full area, no size needed. The geometric electrical contact area and the optical shading area are separate inputs.</figcaption></figure>
+
+<h2 id="e-s5">5. The mesh</h2>
+<p><code>geom.meshquality</code> sets the mesh density: 1, 2, 3 for coarse, medium, fine. It is not an option for changing the surface texture. Procedure: run the baseline, then refine and compare the change in \(V_{oc}\), \(J_{sc}\), FF and η; near narrow contacts and boundaries the carrier density and potential vary strongly. Record the run time and result stability too.</p>
+
+<h2 id="e-s6">6. Bulk and lifetime</h2>
+<table>
+<tr><th>Parameter</th><th>Unit</th><th>Meaning</th></tr>
+<tr><td><code>bulk.rho</code></td><td>Ω·cm</td><td>bulk resistivity (not a resistance R in Ω)</td></tr>
+<tr><td><code>bulk.T</code></td><td>K</td><td>simulation temperature</td></tr>
+<tr><td><code>bulk.mobility</code></td><td>–</td><td>electron and hole mobility model</td></tr>
+<tr><td><code>bulk.nk</code></td><td>–</td><td>Si optical-constant model</td></tr>
+<tr><td><code>bulk.Brad</code></td><td>cm³/s</td><td>radiative recombination coefficient</td></tr>
+<tr><td><code>bulk.SRH.midgap.taun0</code> / <code>taup0</code></td><td>µs</td><td>basic SRH lifetimes</td></tr>
+</table>
+<p>In the generator, the Bulk page holds the doping type, resistivity, background lifetime, additional SRH levels, and the models: Auger <em>Richter2012</em> (Richter et al., 2012), mobility <em>Klaassen</em> (Klaassen, 1992), optics <em>Green08</em> (Green, 2008), \(B_{rad}=4.73\times10^{-15}\) cm³/s (Trupke et al., 2003). The refraction–absorption, mobility and recombination models control different physical quantities; when comparing the effect of one variable, keep the baseline material models fixed.</p>
+<p>The lifetime combines background, SRH, Auger and radiative components, added as reciprocals at the same injection level:</p>
+$$\frac{1}{\tau_{eff}}=\frac{1}{\tau_1}+\frac{1}{\tau_2}+\cdots$$
+<ul>
+<li>Making one component very large still leaves the others limiting \(\tau_{eff}\).</li>
+<li><code>taun0</code> and <code>taup0</code> are SRH model inputs, not the output \(\tau_{eff}\).</li>
+<li>A measured lifetime already includes some losses; do not add those losses again through other components (double counting).</li>
+</ul>
+
+<h2 id="e-s7">7. Conductive boundaries: emitter, BSF and surface recombination</h2>
+<p>The front conductive region represents a surface conducting layer such as the emitter. \(R_{sheet}\) controls lateral transport in it; the contacted and non-contacted areas get their own recombination; the junction depth and collection efficiency affect how many carriers generated within the surface layer itself are collected. The generator's example: emitter of line shape, half-width 100 µm, \(R_{sheet}=60\) Ω/□, depth 0.5 µm, \(J_0\) contacted 3 × 10⁻¹³ A/cm², non-contacted 1 × 10⁻¹³ A/cm², \(\rho_c=10^{-4}\) Ω·cm².</p>
+<table>
+<tr><th>Field</th><th>Unit</th><th>Meaning</th></tr>
+<tr><td><code>.rec = 'J0'</code></td><td>–</td><td>describe recombination by a saturation current density</td></tr>
+<tr><td><code>.J0</code></td><td>A/cm²</td><td>always convert if the data are in fA/cm²</td></tr>
+<tr><td><code>.rec = 'S'</code></td><td>–</td><td>use an effective surface recombination velocity</td></tr>
+<tr><td><code>.S</code></td><td>cm/s</td><td>recombination of carriers reaching the boundary</td></tr>
+<tr><td><code>.cont</code> / <code>.noncont</code></td><td>–</td><td>separate metallized and non-metallized areas</td></tr>
+</table>
+<p>Unit conversion: 100 fA/cm² = 1 × 10⁻¹³ A/cm². \(J_0\) is not a shunt leakage current: it is an input current density, and the actual recombination current varies with operating conditions (as \(\exp(qV/kT)\)).</p>
+<figure><svg viewBox="0 0 640 220" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="60" y="70" width="520" height="24" style="fill:var(--s2);opacity:.45;stroke:var(--muted)"/><rect x="60" y="94" width="520" height="100" style="fill:var(--accent-soft);stroke:var(--muted)"/><rect x="480" y="40" width="60" height="30" style="fill:var(--ink)"/><text x="510" y="32" class="tk" text-anchor="middle">metal</text><path d="M120,82 H470" class="arr" marker-end="url(#me)"/><text x="280" y="62" class="ns" text-anchor="middle">lateral flow in the emitter: R<tspan dy="3" style="font-size:8px">sheet</tspan><tspan dy="-3"> </tspan> (Ω/□)</text><path d="M510,90 V48" class="arr" marker-end="url(#me)"/><text x="548" y="62" class="tk" text-anchor="start">ρ<tspan dy="3" style="font-size:8px">c</tspan><tspan dy="-3"> </tspan>(Ω·cm²)</text><path d="M140,180 V96" style="stroke:var(--s1);stroke-width:1.4" marker-end="url(#me)"/><path d="M240,180 V96" style="stroke:var(--s1);stroke-width:1.4" marker-end="url(#me)"/><path d="M340,180 V96" style="stroke:var(--s1);stroke-width:1.4" marker-end="url(#me)"/><text x="240" y="212" class="ns" text-anchor="middle">carriers collected at the junction travel laterally to the contact</text><text x="320" y="150" class="tk" text-anchor="middle">Si bulk</text></svg><figcaption>Figure 4. \(R_{sheet}\) (Ω/□) is the resistance to lateral flow in the thin conducting layer; \(\rho_c\) (Ω·cm²) characterizes the metal–semiconductor contact (redrawn).</figcaption></figure>
+<p>Shrinking the contact area reduces shading and recombination under the metal but increases contact-resistance and lateral-transport losses. Optimizing the electrode width means weighing shading, recombination and resistance together. The resistance of the metal itself is not lumped with the emitter \(R_{sheet}\).</p>
+<p><strong>Rear and BSF</strong>: set the rear \(R_{sheet}\) and recombination independently of the front; distinguish full-area and local contacts; the BSF region and the area in direct contact with metal are not the same range. Rear passivation is reflected in the recombination of the non-contacted region.</p>
+<p><strong>Multiple boundary regions</strong>: each index of <code>bound.conduct{i}</code> has its own position, extent and properties. Where regions overlap, the settings of the largest index i apply; where there is no conductive boundary, the non-conductive settings apply. Always view Display Geometry together with the input file to confirm the final effective regions; do not infer values from colours alone.</p>
+
+<div class="box ga"><p class="t">The Ga₂O₃ angle</p><p>Quokka 2 is built specifically for Si (its Auger, mobility and optical models are all Si models), so it cannot be used directly for Ga₂O₃ devices. The "conductive boundary" idea is still useful when thinking about Ga₂O₃ photodiodes with thin contact layers, but actual simulation should be done in TCAD with an editable material database, such as Sentaurus Device (see <a href="tcad-ga2o3-material.html">Ga₂O₃ material parameters in TCAD</a> and <a href="tcad-new-material.html">adding a new material</a>).</p></div>
+
+<h2 id="e-s8">8. Exercises</h2>
+<ol>
+<li>A paper reports a passivated-emitter \(J_0\) of 25 fA/cm². What value goes into the <code>.J0</code> field?</li>
+<li>A unit cell has a half-pitch of 600 µm and a line contact of half-width 20 µm. Find the metal fraction. With contacted \(J_0\) = 300 fA/cm² and non-contacted 100 fA/cm², find the area-weighted front \(J_0\).</li>
+<li>If the cell's total \(J_0\) is 150 fA/cm² and \(J_{sc}=40\) mA/cm², estimate \(V_{oc}\) (n = 1, 300 K).</li>
+<li>Raising <code>meshquality</code> from 1 to 3 changes η by 0.3 % absolute. What does this say about the baseline?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> \(2.5\times10^{-14}\) A/cm².</p>
+<p><strong>2.</strong> 20/600 = 3.3 %. \(J_0\approx0.033\times300+0.967\times100\approx107\) fA/cm².</p>
+<p><strong>3.</strong> \(V_{oc}=0.02585\ln(0.040/1.5\times10^{-13})=0.02585\times26.3=0.68\) V.</p>
+<p><strong>4.</strong> The coarse mesh is not converged: results still depend on the mesh. Use a finer mesh (or keep refining until the change is smaller than the differences you want to resolve between cases) before comparing variables.</p>
+</details>
+
+<h2 id="e-s9">References</h2>
+<ol class="refs">
+<li>M. Shin (신명훈), <em>Quokka 2 사용자 매뉴얼: 태양전지 구조 설정과 시뮬레이션 결과 해석</em> (Quokka 2 user manual: setting up cell structures and interpreting results), Korea Aerospace University; this lesson follows parts 1–2.</li>
+<li>A. Fell, "A free and fast three-dimensional/two-dimensional solar cell simulator featuring conductive boundary and quasi-neutrality approximations," <em>IEEE Trans. Electron Devices</em> 60, 733 (2013), doi:10.1109/TED.2012.2231415.</li>
+<li>A. Fell, K. R. McIntosh, M. Abbott, D. Walter, "Quokka version 2: selective surface doping, luminescence modeling and data fitting," 23rd PVSEC, Taipei (2013).</li>
+<li>A. Fell, K. C. Fong, K. R. McIntosh, E. Franklin, A. W. Blakers, "3-D simulation of interdigitated-back-contact silicon solar cells with Quokka including perimeter losses," <em>IEEE J. Photovoltaics</em> 4, 1040 (2014).</li>
+<li>A. Richter et al., <em>Phys. Rev. B</em> 86, 165202 (2012); D. B. M. Klaassen, "A unified mobility model for device simulation," <em>Solid-State Electronics</em> 35, 953 (1992); M. A. Green, "Self-consistent optical parameters of intrinsic silicon at 300 K including temperature coefficients," <em>Sol. Energy Mater. Sol. Cells</em> 92, 1305 (2008); T. Trupke et al., <em>J. Appl. Phys.</em> 94, 4930 (2003).</li>
+<li>PV Lighthouse, Quokka 2 download page and Quokka 2 settings file generator, www.pvlighthouse.com.au.</li>
+</ol>
+</div>
+<nav class="pager"><a href="pv-cell-operation.html">← <span class="l-vi">Hoạt động của pin mặt trời</span><span class="l-en">Solar cell operation</span></a><a class="n" href="renewable.html"><span class="l-vi">Mục lục chủ đề</span><span class="l-en">Topic contents</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên bài giảng <em>Renewable Energy/Solar Cell Engineering</em> (신재생에너지 공학/태양전지 공학개론) của GS. Myunghun Shin (신명훈), Korea Aerospace University, vốn theo PVCDROM của C. Honsberg và S. Bowden (pveducation.org). Nội dung do Thi-Thanh-Huong Vo viết lại bằng lời của mình; hình minh họa được vẽ lại hoặc tính toán cho trang này, không sao chép từ slide.</span><span class="l-en">Based on the lecture course <em>Renewable Energy/Solar Cell Engineering</em> (신재생에너지 공학/태양전지 공학개론) by Prof. Myunghun Shin (신명훈), Korea Aerospace University, which follows the PVCDROM of C. Honsberg and S. Bowden (pveducation.org). Written in her own words by Thi-Thanh-Huong Vo; figures were redrawn or computed for this site, not copied from the slides.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

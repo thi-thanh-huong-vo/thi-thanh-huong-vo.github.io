@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Tiếp giáp pn trong pin mặt trời" data-title-en="The pn junction in solar cells">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The pn junction in solar cells · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="Drift and diffusion, continuity, built-in potential, depletion region, bias, quasi-Fermi levels and the photovoltaic effect.">
+<meta property="og:title" content="The pn junction in solar cells">
+<meta property="og:description" content="Drift and diffusion, continuity, built-in potential, depletion region, bias, quasi-Fermi levels and the photovoltaic effect.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  .book{border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem;margin:1.5rem 0;text-align:left}.book b{font-family:"Source Serif 4",Georgia,serif}
+  pre{background:var(--box);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;overflow-x:auto;font-size:.84rem;line-height:1.5;margin:1rem 0;text-align:left}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88em}pre code{font-size:1em;white-space:pre}p code,li code,td code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="renewable.html"><span class="l-vi">Kỹ thuật năng lượng tái tạo</span><span class="l-en">Renewable Energy Engineering</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 2 · Bài 2</span><span class="l-en">Part 2 · Lesson 2</span></p>
+  <h1><span class="l-vi">Tiếp giáp pn trong pin mặt trời</span><span class="l-en">The pn junction in solar cells</span></h1>
+  <p class="sub"><span class="l-vi">Trôi và khuếch tán, phương trình liên tục, thế tiếp xúc, vùng nghèo, phân cực, mức chuẩn Fermi và hiệu ứng quang điện.</span><span class="l-en">Drift and diffusion, continuity, built-in potential, depletion region, bias, quasi-Fermi levels and the photovoltaic effect.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Mọi pin mặt trời thông dụng đều dựa trên một tiếp giáp: điện trường bên trong tách cặp điện tử–lỗ trống do ánh sáng tạo ra. Bài này ôn lại cách phân tích tiếp giáp pn (dòng trôi và khuếch tán, phương trình liên tục, thế tiếp xúc, điện trường, độ rộng vùng nghèo) và kết thúc bằng điều làm pin mặt trời khác một diode thường: chiếu sáng làm mức Fermi tách thành hai mức chuẩn Fermi, và khoảng tách đó chính là điện áp ra.</p>
+
+<h2 id="v-s1">1. Cách tiếp cận</h2>
+<p>Mục tiêu là tìm dòng theo điện áp. Trình tự trong bài giảng gồm ba bước: (1) giải các tính chất trong vùng nghèo; (2) giải nồng độ và dòng hạt tải trong các vùng trung hòa (quasi-neutral region, QNR); (3) ghép lại thành dòng tổng. Bài này làm bước 1; Bài 6 làm bước 2 và 3. Bán dẫn được xét trong ba điều kiện: cân bằng nhiệt (không ánh sáng, không điện áp), trạng thái dừng (có kích thích không đổi theo thời gian) và quá độ.</p>
+
+<h2 id="v-s2">2. Cấu trúc và cơ chế hình thành vùng nghèo</h2>
+<p>Xét tiếp giáp đồng chất (ví dụ p-Si/n-Si) với tiếp giáp bậc (step junction). Ngay khi tiếp xúc, hạt tải đa số khuếch tán sang phía bên kia (lỗ trống từ p sang n, điện tử từ n sang p), để lại ion tạp chất không di động: \(N_A^-\) ở phía p, \(N_D^+\) ở phía n. Lớp điện tích không gian này (vùng nghèo, space charge region) tạo điện trường hướng từ n sang p, chống lại khuếch tán. Hạt tải thiểu số tới được tiếp giáp thì bị điện trường cuốn sang phía bên kia (trôi).</p>
+<p>Ở cân bằng nhiệt, với mỗi loại hạt tải, dòng khuếch tán bằng và ngược chiều dòng trôi, nên dòng tổng bằng không.</p>
+
+<h2 id="v-s3">3. Các phương trình cơ bản</h2>
+<p><strong>Phương trình Poisson</strong> liên hệ điện thế với điện tích; trong gần đúng vùng nghèo hoàn toàn (abrupt junction):</p>
+$$\frac{d^2\phi}{dx^2}=-\frac{dE}{dx}=-\frac{\rho}{\varepsilon_s},\qquad \rho=\begin{cases}-eN_A,&-x_p\lt x\lt0\\ +eN_D,&0\lt x\lt x_n\end{cases}$$
+<p><strong>Phương trình dòng</strong>: dòng = trôi + khuếch tán.</p>
+$$J_n=e\mu_n nE+eD_n\frac{dn}{dx},\qquad J_p=e\mu_p pE-eD_p\frac{dp}{dx}$$
+<ul>
+<li><strong>Trôi</strong>: trong điện trường, hạt tải được gia tốc rồi va chạm với ion tạp chất và dao động mạng, mất vận tốc, lại được gia tốc. Vận tốc trung bình tỉ lệ với điện trường, \(v_d=\mu E\). Độ linh động ở 300 K, pha tạp thấp (Neamen, Bảng 4.1): Si \(\mu_n=1350\), \(\mu_p=480\); GaAs 8500 và 400; Ge 3900 và 1900 cm²/(V·s).</li>
+<li><strong>Khuếch tán</strong>: chuyển động nhiệt ngẫu nhiên tạo dòng hạt tải từ nơi nồng độ cao sang nơi thấp, tỉ lệ với \(-dn/dx\). Hệ số khuếch tán liên hệ với độ linh động qua hệ thức Einstein \(D/\mu=kT/e\).</li>
+</ul>
+<p><strong>Phương trình liên tục</strong> (một chiều) cho điện tử:</p>
+$$\frac{\partial n}{\partial t}=\frac{1}{e}\frac{\partial J_n}{\partial x}+G-U$$
+<p>với G là tốc độ phát sinh và U tốc độ tái hợp. Ở trạng thái dừng \(\partial n/\partial t=0\); ở cân bằng nhiệt thêm \(G=U\) và \(J=0\).</p>
+
+<h2 id="v-s4">4. Thế tiếp xúc, điện trường và độ rộng vùng nghèo</h2>
+<p>Ở cân bằng, mức Fermi nằm ngang qua toàn bộ linh kiện; vùng dẫn và vùng hóa trị uốn trong vùng nghèo, tạo rào thế \(eV_{bi}\) mà hạt tải đa số phải vượt. Từ \(n_{n0}=N_D\) và \(n_{p0}=n_i^2/N_A\):</p>
+$$V_{bi}=\frac{kT}{e}\ln\!\left(\frac{N_AN_D}{n_i^2}\right),\qquad \frac{kT}{e}=0{,}0259\ \mathrm{V}\ (300\ \mathrm{K})$$
+<p>Tích phân phương trình Poisson cho điện trường tam giác, cực đại tại tiếp giáp:</p>
+$$|E_{max}|=\frac{eN_Ax_p}{\varepsilon_s}=\frac{eN_Dx_n}{\varepsilon_s},\qquad N_Ax_p=N_Dx_n$$
+<p>và độ rộng vùng nghèo, khi có điện áp ngoài \(V_a\) (dương là phân cực thuận):</p>
+$$W=x_n+x_p=\left[\frac{2\varepsilon_s(V_{bi}-V_a)}{e}\left(\frac{N_A+N_D}{N_AN_D}\right)\right]^{1/2}$$
+<p>Hình vẽ phân bố điện tích, điện trường, điện thế và giản đồ năng lượng ở bốn trạng thái có trong bài <a href="nm-pn-bands.html">Tiếp giáp pn: tĩnh điện và giản đồ năng lượng</a>.</p>
+
+<h2 id="v-s5">5. Phân cực thuận và phân cực ngược</h2>
+<ul>
+<li><strong>Thuận</strong> (p dương so với n): điện áp ngoài làm giảm điện trường trong vùng nghèo; rào thế còn \(e(V_{bi}-V_a)\), vùng nghèo hẹp lại. Hạt tải đa số dễ khuếch tán qua, được tiêm vào phía bên kia thành hạt tải thiểu số dư và tái hợp ở đó. Mạch ngoài liên tục cấp hạt tải đa số để bù, nên dòng khuếch tán tăng theo hàm mũ của \(V_a\).</li>
+<li><strong>Ngược</strong> (p âm so với n): điện trường tăng, rào thế \(e(V_{bi}+V_R)\), vùng nghèo mở rộng. Khuếch tán của hạt tải đa số bị chặn; chỉ còn hạt tải thiểu số sinh nhiệt gần vùng nghèo bị cuốn qua, nên dòng bão hòa ở giá trị nhỏ do hạt tải thiểu số quyết định.</li>
+</ul>
+<p>Khi có điện áp, hệ không còn cân bằng, E_F không còn nằm ngang. Ở mỗi phía xa tiếp giáp, mức Fermi bằng mức của vùng đó, và khoảng cách giữa \(E_{Fn}\) (phía n) và \(E_{Fp}\) (phía p) là \(|eV_a|\). Khi đó \(V_{bi}\) trong các công thức thay bằng \(V_{total}=V_{bi}-V_a\) (thuận) hoặc \(V_{bi}+V_R\) (ngược).</p>
+
+<h2 id="v-s6">6. Mức chuẩn Fermi và hiệu ứng quang điện</h2>
+<p>Ở cân bằng, một mức Fermi mô tả cả điện tử và lỗ trống. Khi ánh sáng tạo hạt tải dư, \(np\gt n_i^2\), và ta cần hai <strong>mức chuẩn Fermi</strong> (quasi-Fermi levels):</p>
+$$n=n_i\exp\!\left(\frac{E_{Fn}-E_i}{kT}\right),\qquad p=n_i\exp\!\left(\frac{E_i-E_{Fp}}{kT}\right),\qquad np=n_i^2\exp\!\left(\frac{E_{Fn}-E_{Fp}}{kT}\right)$$
+<p>Ở bán dẫn loại p chiếu sáng mức tiêm thấp, \(E_{Fp}\) gần như không đổi (lỗ trống đa số thay đổi rất ít), còn \(E_{Fn}\) dâng mạnh về phía vùng dẫn vì điện tử thiểu số tăng nhiều bậc.</p>
+<figure><svg viewBox="0 0 640 260" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><text x="150" y="18" class="ns" text-anchor="middle">(a) Tối, cân bằng: E<tspan dy="3" style="font-size:8px">F</tspan><tspan dy="-3"> </tspan> nằm ngang</text><path d="M10.0,50.0 L120.0,50.0 L121.0,50.0 L122.0,50.1 L123.0,50.3 L124.0,50.5 L125.0,50.7 L126.0,51.0 L127.0,51.4 L128.0,51.8 L129.0,52.3 L130.0,52.9 L131.0,53.5 L132.0,54.2 L133.0,54.9 L134.0,55.7 L135.0,56.5 L136.0,57.4 L137.0,58.3 L138.0,59.4 L139.0,60.4 L140.0,61.6 L141.0,62.7 L142.0,64.0 L143.0,65.3 L144.0,66.6 L145.0,68.1 L146.0,69.5 L147.0,71.1 L148.0,72.6 L149.0,74.3 L150.0,76.0 L151.0,77.7 L152.0,79.4 L153.0,80.9 L154.0,82.5 L155.0,83.9 L156.0,85.4 L157.0,86.7 L158.0,88.0 L159.0,89.3 L160.0,90.4 L161.0,91.6 L162.0,92.6 L163.0,93.7 L164.0,94.6 L165.0,95.5 L166.0,96.3 L167.0,97.1 L168.0,97.8 L169.0,98.5 L170.0,99.1 L171.0,99.7 L172.0,100.2 L173.0,100.6 L174.0,101.0 L175.0,101.3 L176.0,101.5 L177.0,101.7 L178.0,101.9 L179.0,102.0 L180.0,102.0 L290.0,102.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M10.0,120.0 L120.0,120.0 L121.0,120.0 L122.0,120.1 L123.0,120.3 L124.0,120.5 L125.0,120.7 L126.0,121.0 L127.0,121.4 L128.0,121.8 L129.0,122.3 L130.0,122.9 L131.0,123.5 L132.0,124.2 L133.0,124.9 L134.0,125.7 L135.0,126.5 L136.0,127.4 L137.0,128.3 L138.0,129.4 L139.0,130.4 L140.0,131.6 L141.0,132.7 L142.0,134.0 L143.0,135.3 L144.0,136.6 L145.0,138.1 L146.0,139.5 L147.0,141.1 L148.0,142.6 L149.0,144.3 L150.0,146.0 L151.0,147.7 L152.0,149.4 L153.0,150.9 L154.0,152.5 L155.0,153.9 L156.0,155.4 L157.0,156.7 L158.0,158.0 L159.0,159.3 L160.0,160.4 L161.0,161.6 L162.0,162.6 L163.0,163.7 L164.0,164.6 L165.0,165.5 L166.0,166.3 L167.0,167.1 L168.0,167.8 L169.0,168.5 L170.0,169.1 L171.0,169.7 L172.0,170.2 L173.0,170.6 L174.0,171.0 L175.0,171.3 L176.0,171.5 L177.0,171.7 L178.0,171.9 L179.0,172.0 L180.0,172.0 L290.0,172.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M10,111 H290" style="stroke:var(--s3);stroke-width:1.6;stroke-dasharray:8 3;fill:none"/><text x="292" y="115" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">F</tspan><tspan dy="-3"> </tspan></text><path d="M270,50 V102" style="stroke:var(--accent);stroke-width:1.1" marker-start="url(#mv)" marker-end="url(#mv)"/><text x="266" y="80.0" class="ns" text-anchor="end">eV<tspan dy="3" style="font-size:8px">bi</tspan><tspan dy="-3"> </tspan></text><text x="30" y="160" class="nt" text-anchor="middle">p</text><text x="270" y="192" class="nt" text-anchor="middle">n</text><text x="480" y="18" class="ns" text-anchor="middle">(b) Chiếu sáng, hở mạch: E<tspan dy="3" style="font-size:8px">Fn</tspan><tspan dy="-3"> </tspan> và E<tspan dy="3" style="font-size:8px">Fp</tspan><tspan dy="-3"> </tspan> tách ra</text><path d="M340.0,50.0 L456.0,50.0 L456.8,50.0 L457.6,50.0 L458.4,50.1 L459.2,50.2 L460.0,50.3 L460.8,50.4 L461.6,50.6 L462.4,50.8 L463.2,51.0 L464.0,51.2 L464.8,51.5 L465.6,51.8 L466.4,52.1 L467.2,52.4 L468.0,52.8 L468.8,53.1 L469.6,53.5 L470.4,54.0 L471.2,54.4 L472.0,54.9 L472.8,55.4 L473.6,55.9 L474.4,56.5 L475.2,57.0 L476.0,57.6 L476.8,58.3 L477.6,58.9 L478.4,59.6 L479.2,60.3 L480.0,61.0 L480.8,61.7 L481.6,62.4 L482.4,63.1 L483.2,63.7 L484.0,64.4 L484.8,65.0 L485.6,65.5 L486.4,66.1 L487.2,66.6 L488.0,67.1 L488.8,67.6 L489.6,68.0 L490.4,68.5 L491.2,68.9 L492.0,69.2 L492.8,69.6 L493.6,69.9 L494.4,70.2 L495.2,70.5 L496.0,70.8 L496.8,71.0 L497.6,71.2 L498.4,71.4 L499.2,71.6 L500.0,71.7 L500.8,71.8 L501.6,71.9 L502.4,72.0 L503.2,72.0 L504.0,72.0 L620.0,72.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M340.0,120.0 L456.0,120.0 L456.8,120.0 L457.6,120.0 L458.4,120.1 L459.2,120.2 L460.0,120.3 L460.8,120.4 L461.6,120.6 L462.4,120.8 L463.2,121.0 L464.0,121.2 L464.8,121.5 L465.6,121.8 L466.4,122.1 L467.2,122.4 L468.0,122.8 L468.8,123.1 L469.6,123.5 L470.4,124.0 L471.2,124.4 L472.0,124.9 L472.8,125.4 L473.6,125.9 L474.4,126.5 L475.2,127.0 L476.0,127.6 L476.8,128.3 L477.6,128.9 L478.4,129.6 L479.2,130.3 L480.0,131.0 L480.8,131.7 L481.6,132.4 L482.4,133.1 L483.2,133.7 L484.0,134.4 L484.8,135.0 L485.6,135.5 L486.4,136.1 L487.2,136.6 L488.0,137.1 L488.8,137.6 L489.6,138.0 L490.4,138.5 L491.2,138.9 L492.0,139.2 L492.8,139.6 L493.6,139.9 L494.4,140.2 L495.2,140.5 L496.0,140.8 L496.8,141.0 L497.6,141.2 L498.4,141.4 L499.2,141.6 L500.0,141.7 L500.8,141.8 L501.6,141.9 L502.4,142.0 L503.2,142.0 L504.0,142.0 L620.0,142.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M340,111 H620" style="stroke:var(--s3);stroke-width:1.6;stroke-dasharray:8 3;fill:none"/><path d="M340,81 H620" style="stroke:var(--s2);stroke-width:1.6;stroke-dasharray:3 3;fill:none"/><text x="622" y="115" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">Fp</tspan><tspan dy="-3"> </tspan></text><text x="622" y="85" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">Fn</tspan><tspan dy="-3"> </tspan></text><path d="M370,81 V111" style="stroke:var(--accent);stroke-width:1.1" marker-start="url(#mv)" marker-end="url(#mv)"/><text x="376" y="100.0" class="ns" text-anchor="start">qV<tspan dy="3" style="font-size:8px">oc</tspan><tspan dy="-3"> </tspan></text><path d="M460,26 l10,10 l-6,4 l14,14" style="stroke:var(--s3);stroke-width:1.6;fill:none" marker-end="url(#mv)"/><text x="456" y="36" class="tk" text-anchor="end">hν</text><circle cx="495" cy="65.0" r="5" style="fill:var(--s1)"/><path d="M500,69.0 L530,76" class="arr" marker-end="url(#mv)"/><circle cx="470" cy="126" r="5" style="fill:none;stroke:var(--s1);stroke-width:2"/><path d="M464,122 L434,108" class="arr" marker-end="url(#mv)"/><text x="360" y="160" class="nt" text-anchor="middle">p</text><text x="600" y="162" class="nt" text-anchor="middle">n</text></svg><figcaption>Hình 1. Tiếp giáp pn (a) trong tối ở cân bằng và (b) dưới ánh sáng ở trạng thái hở mạch (vẽ lại, định tính). Điện trường vùng nghèo cuốn điện tử sang n, lỗ trống sang p; hạt tải tích tụ làm giảm rào thế và tách \(E_{Fn}\), \(E_{Fp}\). Khoảng tách ở hai đầu chính là \(eV_{oc}\).</figcaption></figure>
+<p>Đây là <strong>hiệu ứng quang điện (photovoltaic effect)</strong>: điện trường trong tiếp giáp tách cặp hạt tải; nếu nối tắt, chúng chảy qua mạch ngoài thành dòng quang điện; nếu hở mạch, chúng tích tụ và tự phân cực thuận tiếp giáp cho tới khi dòng thuận cân bằng dòng quang điện, tạo điện áp hở mạch.</p>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p><p>Ga₂O₃ chưa có pha tạp loại p hiệu quả, một nguyên nhân là lỗ trống tự bẫy (self-trapping) trong vùng hóa trị phẳng của nhiều oxit vùng cấm rộng (Varley và cộng sự, 2012). Vì vậy tiếp giáp "pn" với Ga₂O₃ là dị chất: p-NiO/n-Ga₂O₃ trong linh kiện công suất, hoặc ngược lại n-Ga₂O₃ làm lớp loại n trên đế p-Cu₂O trong pin mặt trời oxit. Minami, Nishi và Miyata (2013) báo cáo pin AZO/Ga₂O₃/Cu₂O đạt hiệu suất 5,38 %, cao hơn rõ so với dùng ZnO làm lớp n. Với dị chất, \(V_{bi}\) không còn tính bằng công thức đồng chất ở trên mà phụ thuộc ái lực điện tử và độ lệch vùng (band offset) giữa hai vật liệu.</p></div>
+
+<h2 id="v-s7">7. Bài tập</h2>
+<ol>
+<li>Tiếp giáp Si n⁺p, \(N_D=10^{19}\) cm⁻³, \(N_A=10^{16}\) cm⁻³, \(n_i=10^{10}\) cm⁻³, 300 K. Tính \(V_{bi}\).</li>
+<li>Coi là tiếp giáp một phía (vùng nghèo nằm gần hết bên p), \(\varepsilon_s=11{,}7\varepsilon_0\). Tính W và \(|E_{max}|\) ở 0 V.</li>
+<li>Pin này được chiếu sáng, hở mạch, đo được 0,60 V. Khoảng cách \(E_{Fn}-E_{Fp}\) ở hai đầu cực là bao nhiêu? Rào thế còn lại là bao nhiêu?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> \(V_{bi}=0{,}0259\ln(10^{35}/10^{20})=0{,}0259\times34{,}5=0{,}89\) V.</p>
+<p><strong>2.</strong> \(W\approx[2\varepsilon_sV_{bi}/(eN_A)]^{1/2}=[2\times1{,}04\times10^{-12}\times0{,}89/(1{,}6\times10^{-19}\times10^{16})]^{1/2}=3{,}4\times10^{-5}\) cm = 0,34 µm. \(|E_{max}|=eN_AW/\varepsilon_s\approx5{,}3\times10^4\) V/cm.</p>
+<p><strong>3.</strong> \(E_{Fn}-E_{Fp}=0{,}60\) eV. Rào thế còn \(e(V_{bi}-V_{oc})\approx0{,}29\) eV: ánh sáng đã tự phân cực thuận tiếp giáp.</p>
+</details>
+
+<h2 id="v-s8">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>M. Shin (신명훈), bài giảng <em>Renewable Energy/Solar Cell Engineering</em> (신재생에너지 공학/태양전지 공학개론), Korea Aerospace University, chương "p-n junction in solar cells".</li>
+<li>D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012), Ch. 5 (Bảng 4.1, Mục 5.1–5.4, 6.4) và Ch. 7.</li>
+<li>C. Honsberg, S. Bowden, <em>Photovoltaics Education Website</em> (PVCDROM), www.pveducation.org, Chapter 3: p-n Junctions.</li>
+<li>J. B. Varley, A. Janotti, C. Franchini, C. G. Van de Walle, "Role of self-trapping in luminescence and p-type conductivity of wide-band-gap oxides," <em>Phys. Rev. B</em> 85, 081109(R) (2012).</li>
+<li>T. Minami, Y. Nishi, T. Miyata, "High-efficiency Cu₂O-based heterojunction solar cells fabricated using a Ga₂O₃ thin film as n-type layer," <em>Applied Physics Express</em> 6, 044101 (2013).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">Every common solar cell relies on a junction: its internal field separates the electron–hole pairs that light creates. This lesson reviews the pn-junction analysis (drift and diffusion, the continuity equation, built-in potential, field, depletion width) and ends with what makes a solar cell different from an ordinary diode: illumination splits the Fermi level into two quasi-Fermi levels, and that splitting is the output voltage.</p>
+
+<h2 id="e-s1">1. The approach</h2>
+<p>The goal is the current as a function of voltage. The lecture's procedure has three steps: (1) solve for the properties of the depletion region; (2) solve for carrier concentrations and currents in the quasi-neutral regions (QNR); (3) combine them into the total current. This lesson covers step 1; Lesson 6 covers steps 2 and 3. Semiconductors are analysed under three conditions: thermal equilibrium (no light, no voltage), steady state (constant excitation) and transient.</p>
+
+<h2 id="e-s2">2. Structure and how the depletion region forms</h2>
+<p>Take a homojunction (e.g. p-Si/n-Si) with a step doping profile. On contact, majority carriers diffuse to the other side (holes p→n, electrons n→p), leaving behind immobile dopant ions: \(N_A^-\) on the p side, \(N_D^+\) on the n side. This space-charge layer (the depletion region) creates a field pointing from n to p that opposes diffusion. Minority carriers reaching the junction are swept across by the field (drift).</p>
+<p>At thermal equilibrium, for each carrier type, the diffusion current is equal and opposite to the drift current, so the net current is zero.</p>
+
+<h2 id="e-s3">3. The basic equations</h2>
+<p><strong>Poisson's equation</strong> links potential to charge; in the full-depletion (abrupt-junction) approximation:</p>
+$$\frac{d^2\phi}{dx^2}=-\frac{dE}{dx}=-\frac{\rho}{\varepsilon_s},\qquad \rho=\begin{cases}-eN_A,&-x_p\lt x\lt0\\ +eN_D,&0\lt x\lt x_n\end{cases}$$
+<p><strong>Current equations</strong>: current = drift + diffusion.</p>
+$$J_n=e\mu_n nE+eD_n\frac{dn}{dx},\qquad J_p=e\mu_p pE-eD_p\frac{dp}{dx}$$
+<ul>
+<li><strong>Drift</strong>: in a field, carriers accelerate, then collide with dopant ions and lattice vibrations, lose velocity and accelerate again. The average velocity is proportional to the field, \(v_d=\mu E\). Mobilities at 300 K and low doping (Neamen, Table 4.1): Si \(\mu_n=1350\), \(\mu_p=480\); GaAs 8500 and 400; Ge 3900 and 1900 cm²/(V·s).</li>
+<li><strong>Diffusion</strong>: random thermal motion produces a net carrier flow from high to low concentration, proportional to \(-dn/dx\). The diffusion coefficient is tied to mobility by the Einstein relation \(D/\mu=kT/e\).</li>
+</ul>
+<p>The <strong>continuity equation</strong> (one dimension) for electrons:</p>
+$$\frac{\partial n}{\partial t}=\frac{1}{e}\frac{\partial J_n}{\partial x}+G-U$$
+<p>with G the generation rate and U the recombination rate. In steady state \(\partial n/\partial t=0\); at thermal equilibrium additionally \(G=U\) and \(J=0\).</p>
+
+<h2 id="e-s4">4. Built-in potential, field and depletion width</h2>
+<p>At equilibrium the Fermi level is flat through the device; the bands bend in the depletion region, forming a barrier \(eV_{bi}\) that majority carriers must climb. From \(n_{n0}=N_D\) and \(n_{p0}=n_i^2/N_A\):</p>
+$$V_{bi}=\frac{kT}{e}\ln\!\left(\frac{N_AN_D}{n_i^2}\right),\qquad \frac{kT}{e}=0.0259\ \mathrm{V}\ (300\ \mathrm{K})$$
+<p>Integrating Poisson's equation gives a triangular field, maximum at the junction:</p>
+$$|E_{max}|=\frac{eN_Ax_p}{\varepsilon_s}=\frac{eN_Dx_n}{\varepsilon_s},\qquad N_Ax_p=N_Dx_n$$
+<p>and the depletion width, with an applied voltage \(V_a\) (positive for forward bias):</p>
+$$W=x_n+x_p=\left[\frac{2\varepsilon_s(V_{bi}-V_a)}{e}\left(\frac{N_A+N_D}{N_AN_D}\right)\right]^{1/2}$$
+<p>Figures of the charge, field, potential and band diagrams in all four states are in the lesson <a href="nm-pn-bands.html">The pn junction: electrostatics and band diagrams</a>.</p>
+
+<h2 id="e-s5">5. Forward and reverse bias</h2>
+<ul>
+<li><strong>Forward</strong> (p positive relative to n): the applied voltage reduces the field in the depletion region; the barrier falls to \(e(V_{bi}-V_a)\) and the region narrows. Majority carriers diffuse across easily, are injected as excess minority carriers on the other side and recombine there. The external circuit keeps supplying majority carriers to replace them, so the diffusion current grows exponentially with \(V_a\).</li>
+<li><strong>Reverse</strong> (p negative relative to n): the field grows, the barrier becomes \(e(V_{bi}+V_R)\) and the region widens. Majority-carrier diffusion is blocked; only thermally generated minority carriers near the depletion region are swept across, so the current saturates at a small value set by minority carriers.</li>
+</ul>
+<p>Under bias the system is out of equilibrium and E_F is no longer flat. Far from the junction on each side the Fermi level equals that side's level, and the separation between \(E_{Fn}\) (n side) and \(E_{Fp}\) (p side) is \(|eV_a|\). In the formulas, \(V_{bi}\) is replaced by \(V_{total}=V_{bi}-V_a\) (forward) or \(V_{bi}+V_R\) (reverse).</p>
+
+<h2 id="e-s6">6. Quasi-Fermi levels and the photovoltaic effect</h2>
+<p>At equilibrium one Fermi level describes both electrons and holes. When light creates excess carriers, \(np\gt n_i^2\), and two <strong>quasi-Fermi levels</strong> are needed:</p>
+$$n=n_i\exp\!\left(\frac{E_{Fn}-E_i}{kT}\right),\qquad p=n_i\exp\!\left(\frac{E_i-E_{Fp}}{kT}\right),\qquad np=n_i^2\exp\!\left(\frac{E_{Fn}-E_{Fp}}{kT}\right)$$
+<p>In illuminated p-type material at low injection, \(E_{Fp}\) hardly moves (majority holes change very little), while \(E_{Fn}\) rises strongly toward the conduction band because minority electrons increase by orders of magnitude.</p>
+<figure><svg viewBox="0 0 640 260" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><text x="150" y="18" class="ns" text-anchor="middle">(a) Dark, equilibrium: E<tspan dy="3" style="font-size:8px">F</tspan><tspan dy="-3"> </tspan> flat</text><path d="M10.0,50.0 L120.0,50.0 L121.0,50.0 L122.0,50.1 L123.0,50.3 L124.0,50.5 L125.0,50.7 L126.0,51.0 L127.0,51.4 L128.0,51.8 L129.0,52.3 L130.0,52.9 L131.0,53.5 L132.0,54.2 L133.0,54.9 L134.0,55.7 L135.0,56.5 L136.0,57.4 L137.0,58.3 L138.0,59.4 L139.0,60.4 L140.0,61.6 L141.0,62.7 L142.0,64.0 L143.0,65.3 L144.0,66.6 L145.0,68.1 L146.0,69.5 L147.0,71.1 L148.0,72.6 L149.0,74.3 L150.0,76.0 L151.0,77.7 L152.0,79.4 L153.0,80.9 L154.0,82.5 L155.0,83.9 L156.0,85.4 L157.0,86.7 L158.0,88.0 L159.0,89.3 L160.0,90.4 L161.0,91.6 L162.0,92.6 L163.0,93.7 L164.0,94.6 L165.0,95.5 L166.0,96.3 L167.0,97.1 L168.0,97.8 L169.0,98.5 L170.0,99.1 L171.0,99.7 L172.0,100.2 L173.0,100.6 L174.0,101.0 L175.0,101.3 L176.0,101.5 L177.0,101.7 L178.0,101.9 L179.0,102.0 L180.0,102.0 L290.0,102.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M10.0,120.0 L120.0,120.0 L121.0,120.0 L122.0,120.1 L123.0,120.3 L124.0,120.5 L125.0,120.7 L126.0,121.0 L127.0,121.4 L128.0,121.8 L129.0,122.3 L130.0,122.9 L131.0,123.5 L132.0,124.2 L133.0,124.9 L134.0,125.7 L135.0,126.5 L136.0,127.4 L137.0,128.3 L138.0,129.4 L139.0,130.4 L140.0,131.6 L141.0,132.7 L142.0,134.0 L143.0,135.3 L144.0,136.6 L145.0,138.1 L146.0,139.5 L147.0,141.1 L148.0,142.6 L149.0,144.3 L150.0,146.0 L151.0,147.7 L152.0,149.4 L153.0,150.9 L154.0,152.5 L155.0,153.9 L156.0,155.4 L157.0,156.7 L158.0,158.0 L159.0,159.3 L160.0,160.4 L161.0,161.6 L162.0,162.6 L163.0,163.7 L164.0,164.6 L165.0,165.5 L166.0,166.3 L167.0,167.1 L168.0,167.8 L169.0,168.5 L170.0,169.1 L171.0,169.7 L172.0,170.2 L173.0,170.6 L174.0,171.0 L175.0,171.3 L176.0,171.5 L177.0,171.7 L178.0,171.9 L179.0,172.0 L180.0,172.0 L290.0,172.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M10,111 H290" style="stroke:var(--s3);stroke-width:1.6;stroke-dasharray:8 3;fill:none"/><text x="292" y="115" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">F</tspan><tspan dy="-3"> </tspan></text><path d="M270,50 V102" style="stroke:var(--accent);stroke-width:1.1" marker-start="url(#me)" marker-end="url(#me)"/><text x="266" y="80.0" class="ns" text-anchor="end">eV<tspan dy="3" style="font-size:8px">bi</tspan><tspan dy="-3"> </tspan></text><text x="30" y="160" class="nt" text-anchor="middle">p</text><text x="270" y="192" class="nt" text-anchor="middle">n</text><text x="480" y="18" class="ns" text-anchor="middle">(b) Illuminated, open circuit: E<tspan dy="3" style="font-size:8px">Fn</tspan><tspan dy="-3"> </tspan> and E<tspan dy="3" style="font-size:8px">Fp</tspan><tspan dy="-3"> </tspan> split</text><path d="M340.0,50.0 L456.0,50.0 L456.8,50.0 L457.6,50.0 L458.4,50.1 L459.2,50.2 L460.0,50.3 L460.8,50.4 L461.6,50.6 L462.4,50.8 L463.2,51.0 L464.0,51.2 L464.8,51.5 L465.6,51.8 L466.4,52.1 L467.2,52.4 L468.0,52.8 L468.8,53.1 L469.6,53.5 L470.4,54.0 L471.2,54.4 L472.0,54.9 L472.8,55.4 L473.6,55.9 L474.4,56.5 L475.2,57.0 L476.0,57.6 L476.8,58.3 L477.6,58.9 L478.4,59.6 L479.2,60.3 L480.0,61.0 L480.8,61.7 L481.6,62.4 L482.4,63.1 L483.2,63.7 L484.0,64.4 L484.8,65.0 L485.6,65.5 L486.4,66.1 L487.2,66.6 L488.0,67.1 L488.8,67.6 L489.6,68.0 L490.4,68.5 L491.2,68.9 L492.0,69.2 L492.8,69.6 L493.6,69.9 L494.4,70.2 L495.2,70.5 L496.0,70.8 L496.8,71.0 L497.6,71.2 L498.4,71.4 L499.2,71.6 L500.0,71.7 L500.8,71.8 L501.6,71.9 L502.4,72.0 L503.2,72.0 L504.0,72.0 L620.0,72.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M340.0,120.0 L456.0,120.0 L456.8,120.0 L457.6,120.0 L458.4,120.1 L459.2,120.2 L460.0,120.3 L460.8,120.4 L461.6,120.6 L462.4,120.8 L463.2,121.0 L464.0,121.2 L464.8,121.5 L465.6,121.8 L466.4,122.1 L467.2,122.4 L468.0,122.8 L468.8,123.1 L469.6,123.5 L470.4,124.0 L471.2,124.4 L472.0,124.9 L472.8,125.4 L473.6,125.9 L474.4,126.5 L475.2,127.0 L476.0,127.6 L476.8,128.3 L477.6,128.9 L478.4,129.6 L479.2,130.3 L480.0,131.0 L480.8,131.7 L481.6,132.4 L482.4,133.1 L483.2,133.7 L484.0,134.4 L484.8,135.0 L485.6,135.5 L486.4,136.1 L487.2,136.6 L488.0,137.1 L488.8,137.6 L489.6,138.0 L490.4,138.5 L491.2,138.9 L492.0,139.2 L492.8,139.6 L493.6,139.9 L494.4,140.2 L495.2,140.5 L496.0,140.8 L496.8,141.0 L497.6,141.2 L498.4,141.4 L499.2,141.6 L500.0,141.7 L500.8,141.8 L501.6,141.9 L502.4,142.0 L503.2,142.0 L504.0,142.0 L620.0,142.0" style="stroke:var(--s1);stroke-width:2;fill:none"/><path d="M340,111 H620" style="stroke:var(--s3);stroke-width:1.6;stroke-dasharray:8 3;fill:none"/><path d="M340,81 H620" style="stroke:var(--s2);stroke-width:1.6;stroke-dasharray:3 3;fill:none"/><text x="622" y="115" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">Fp</tspan><tspan dy="-3"> </tspan></text><text x="622" y="85" class="tk" text-anchor="start">E<tspan dy="3" style="font-size:8px">Fn</tspan><tspan dy="-3"> </tspan></text><path d="M370,81 V111" style="stroke:var(--accent);stroke-width:1.1" marker-start="url(#me)" marker-end="url(#me)"/><text x="376" y="100.0" class="ns" text-anchor="start">qV<tspan dy="3" style="font-size:8px">oc</tspan><tspan dy="-3"> </tspan></text><path d="M460,26 l10,10 l-6,4 l14,14" style="stroke:var(--s3);stroke-width:1.6;fill:none" marker-end="url(#me)"/><text x="456" y="36" class="tk" text-anchor="end">hν</text><circle cx="495" cy="65.0" r="5" style="fill:var(--s1)"/><path d="M500,69.0 L530,76" class="arr" marker-end="url(#me)"/><circle cx="470" cy="126" r="5" style="fill:none;stroke:var(--s1);stroke-width:2"/><path d="M464,122 L434,108" class="arr" marker-end="url(#me)"/><text x="360" y="160" class="nt" text-anchor="middle">p</text><text x="600" y="162" class="nt" text-anchor="middle">n</text></svg><figcaption>Figure 1. A pn junction (a) in the dark at equilibrium and (b) under light at open circuit (redrawn, qualitative). The depletion field sweeps electrons to n and holes to p; the accumulated carriers lower the barrier and split \(E_{Fn}\) and \(E_{Fp}\). Their separation at the contacts is \(eV_{oc}\).</figcaption></figure>
+<p>This is the <strong>photovoltaic effect</strong>: the junction field separates the carriers; at short circuit they flow through the external circuit as photocurrent; at open circuit they accumulate and forward-bias the junction until the forward current balances the photocurrent, producing the open-circuit voltage.</p>
+
+<div class="box ga"><p class="t">The Ga₂O₃ angle</p><p>Ga₂O₃ still lacks effective p-type doping, partly because holes self-trap in the flat valence bands of many wide-gap oxides (Varley et al., 2012). A "pn" junction with Ga₂O₃ is therefore a heterojunction: p-NiO/n-Ga₂O₃ in power devices, or n-Ga₂O₃ as the n-type layer on a p-Cu₂O substrate in oxide solar cells. Minami, Nishi and Miyata (2013) reported an AZO/Ga₂O₃/Cu₂O cell with 5.38 % efficiency, clearly better than with ZnO as the n layer. For a heterojunction, \(V_{bi}\) no longer follows the homojunction formula above; it depends on the electron affinities and band offsets of the two materials.</p></div>
+
+<h2 id="e-s7">7. Exercises</h2>
+<ol>
+<li>A Si n⁺p junction, \(N_D=10^{19}\) cm⁻³, \(N_A=10^{16}\) cm⁻³, \(n_i=10^{10}\) cm⁻³, 300 K. Find \(V_{bi}\).</li>
+<li>Treat it as one-sided (depletion almost entirely on the p side), \(\varepsilon_s=11.7\varepsilon_0\). Find W and \(|E_{max}|\) at 0 V.</li>
+<li>The cell is illuminated at open circuit and reads 0.60 V. What is \(E_{Fn}-E_{Fp}\) at the contacts? What barrier remains?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> \(V_{bi}=0.0259\ln(10^{35}/10^{20})=0.0259\times34.5=0.89\) V.</p>
+<p><strong>2.</strong> \(W\approx[2\varepsilon_sV_{bi}/(eN_A)]^{1/2}=[2\times1.04\times10^{-12}\times0.89/(1.6\times10^{-19}\times10^{16})]^{1/2}=3.4\times10^{-5}\) cm = 0.34 µm. \(|E_{max}|=eN_AW/\varepsilon_s\approx5.3\times10^4\) V/cm.</p>
+<p><strong>3.</strong> \(E_{Fn}-E_{Fp}=0.60\) eV. The remaining barrier is \(e(V_{bi}-V_{oc})\approx0.29\) eV: light has forward-biased the junction by itself.</p>
+</details>
+
+<h2 id="e-s8">References</h2>
+<ol class="refs">
+<li>M. Shin (신명훈), lecture notes <em>Renewable Energy/Solar Cell Engineering</em> (신재생에너지 공학/태양전지 공학개론), Korea Aerospace University, chapter "p-n junction in solar cells".</li>
+<li>D. A. Neamen, <em>Semiconductor Physics and Devices: Basic Principles</em>, 4th ed., McGraw-Hill (2012), Ch. 5 (Table 4.1, Secs. 5.1–5.4, 6.4) and Ch. 7.</li>
+<li>C. Honsberg, S. Bowden, <em>Photovoltaics Education Website</em> (PVCDROM), www.pveducation.org, Chapter 3: p-n Junctions.</li>
+<li>J. B. Varley, A. Janotti, C. Franchini, C. G. Van de Walle, "Role of self-trapping in luminescence and p-type conductivity of wide-band-gap oxides," <em>Phys. Rev. B</em> 85, 081109(R) (2012).</li>
+<li>T. Minami, Y. Nishi, T. Miyata, "High-efficiency Cu₂O-based heterojunction solar cells fabricated using a Ga₂O₃ thin film as n-type layer," <em>Applied Physics Express</em> 6, 044101 (2013).</li>
+</ol>
+</div>
+<nav class="pager"><a href="pv-semi-review.html">← <span class="l-vi">Ôn tập bán dẫn cho pin mặt trời</span><span class="l-en">Semiconductor review for solar cells</span></a><a class="n" href="pv-photocurrent.html"><span class="l-vi">Dòng quang điện: dẫn ra phương trình pin mặt trời</span><span class="l-en">Photocurrent: deriving the solar-cell equation</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên bài giảng <em>Renewable Energy/Solar Cell Engineering</em> (신재생에너지 공학/태양전지 공학개론) của GS. Myunghun Shin (신명훈), Korea Aerospace University, vốn theo PVCDROM của C. Honsberg và S. Bowden (pveducation.org). Nội dung do Thi-Thanh-Huong Vo viết lại bằng lời của mình; hình minh họa được vẽ lại hoặc tính toán cho trang này, không sao chép từ slide.</span><span class="l-en">Based on the lecture course <em>Renewable Energy/Solar Cell Engineering</em> (신재생에너지 공학/태양전지 공학개론) by Prof. Myunghun Shin (신명훈), Korea Aerospace University, which follows the PVCDROM of C. Honsberg and S. Bowden (pveducation.org). Written in her own words by Thi-Thanh-Huong Vo; figures were redrawn or computed for this site, not copied from the slides.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>
