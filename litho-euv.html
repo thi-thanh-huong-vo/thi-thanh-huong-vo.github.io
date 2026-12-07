@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Quang khắc EUV" data-title-en="EUV lithography">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EUV lithography · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="The limit of 193 nm, vacuum and reflective optics, Mo/Si mirrors, reflective masks, the tin-plasma source and EUV resists.">
+<meta property="og:title" content="EUV lithography">
+<meta property="og:description" content="The limit of 193 nm, vacuum and reflective optics, Mo/Si mirrors, reflective masks, the tin-plasma source and EUV resists.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="processing.html"><span class="l-vi">Công nghệ chế tạo bán dẫn tiên tiến</span><span class="l-en">Advanced Semiconductor Processing Technology</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 11 · Bài 4</span><span class="l-en">Part 11 · Lesson 4</span></p>
+  <h1><span class="l-vi">Quang khắc EUV</span><span class="l-en">EUV lithography</span></h1>
+  <p class="sub"><span class="l-vi">Giới hạn của 193 nm, chân không và quang học phản xạ, gương Mo/Si, mặt nạ phản xạ, nguồn plasma thiếc và cản quang EUV.</span><span class="l-en">The limit of 193 nm, vacuum and reflective optics, Mo/Si mirrors, reflective masks, the tin-plasma source and EUV resists.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Quang khắc tia cực tím cực ngắn (EUV) dùng bước sóng 13,5 nm, ngắn hơn ArF khoảng 14 lần. Bước nhảy ấy buộc phải thay đổi gần như mọi thứ: chân không thay cho không khí, gương thay cho thấu kính, mặt nạ phản xạ thay cho mặt nạ truyền qua, nguồn plasma thiếc thay cho laser excimer, và những thách thức mới với cản quang.</p>
+
+<h2 id="v-s1">1. Giới hạn của 193 nm</h2>
+<p>Với ArF nhúng nước, NA cao nhất là khoảng 1,35 và \(k_1\) bị giới hạn ở 0,25, nên \(R\ge0{,}25\times193/1{,}35\approx36\) nm cho một lần chiếu. Laser F₂ 157 nm từng được thử rồi bỏ; các bước sóng ngắn hơn đòi hỏi chân không và quang học chỉ dùng gương. Tạo mẫu kép, bốn lần kéo dài 193 nm thêm vài thế hệ, nhưng chi phí và số bước tăng nhanh.</p>
+<figure><svg viewBox="0 0 640 260" class="fig-svg" role="img"><text x="112" y="36" class="ns" text-anchor="end">g-line</text><rect x="120" y="24" width="325.45072761170115" height="18" style="fill:var(--s1);opacity:0.35"/><text x="451.45072761170115" y="37" class="tk" text-anchor="start">459 nm  (λ=436, NA=0.38)</text><text x="112" y="68" class="ns" text-anchor="end">i-line</text><rect x="120" y="56" width="291.7581627499353" height="18" style="fill:var(--s1);opacity:0.44"/><text x="417.7581627499353" y="69" class="tk" text-anchor="start">243 nm  (λ=365, NA=0.6)</text><text x="112" y="100" class="ns" text-anchor="end">KrF</text><rect x="120" y="88" width="255.96029410986003" height="18" style="fill:var(--s1);opacity:0.53"/><text x="381.96029410986" y="101" class="tk" text-anchor="start">124 nm  (λ=248, NA=0.8)</text><text x="112" y="132" class="ns" text-anchor="end">ArF</text><rect x="120" y="120" width="234.65037961538883" height="18" style="fill:var(--s1);opacity:0.62"/><text x="360.65037961538883" y="133" class="tk" text-anchor="start">83 nm  (λ=193, NA=0.93)</text><text x="112" y="164" class="ns" text-anchor="end">ArFi</text><rect x="120" y="152" width="214.86106350785647" height="18" style="fill:var(--s1);opacity:0.71"/><text x="340.86106350785644" y="165" class="tk" text-anchor="start">57 nm  (λ=193, NA=1.35)</text><text x="112" y="196" class="ns" text-anchor="end">EUV</text><rect x="120" y="184" width="148.41970823622572" height="18" style="fill:var(--s1);opacity:0.80"/><text x="274.4197082362257" y="197" class="tk" text-anchor="start">16 nm  (λ=13.5, NA=0.33)</text><text x="112" y="228" class="ns" text-anchor="end">High-NA EUV</text><rect x="120" y="216" width="121.29451334492188" height="18" style="fill:var(--s1);opacity:0.89"/><text x="247.29451334492188" y="229" class="tk" text-anchor="start">10 nm  (λ=13.5, NA=0.55)</text><text x="320" y="252" class="ns" text-anchor="middle">R = k₁λ/NA với k₁ = 0,4; NA là giá trị tiêu biểu (thang log)</text></svg><figcaption>Hình 1. Độ phân giải một lần chiếu ước tính theo \(R=k_1\lambda/NA\) với cùng \(k_1=0{,}4\) cho các thế hệ nguồn sáng (NA là giá trị tiêu biểu, thang log).</figcaption></figure>
+
+<h2 id="v-s2">2. Vì sao 13,5 nm thay đổi mọi thứ</h2>
+<p>Tia UV tới khoảng 170 nm (≈ 7 eV); EUV và tia X mềm nằm trong khoảng 2–50 nm. Ánh sáng 13,5 nm (khoảng 92 eV) bị mọi vật liệu đã biết hấp thụ mạnh, kể cả không khí. Hệ quả:</p>
+<ul>
+<li>toàn bộ đường đi của ánh sáng phải ở trong chân không;</li>
+<li>không có thấu kính: quang học hoàn toàn bằng gương, và cả mặt nạ cũng là gương;</li>
+<li>mỗi lần phản xạ chỉ giữ lại khoảng 70 % ánh sáng, nên phải dùng ít gương nhất có thể.</li>
+</ul>
+<figure><svg viewBox="0 0 600 250" class="fig-svg" role="img"><line x1="70" y1="200" x2="570" y2="200" class="ax"/><line x1="70" y1="200" x2="70" y2="30" class="ax"/><line x1="70.0" y1="200" x2="70.0" y2="205" class="ax"/><text x="70.0" y="220" class="tk" text-anchor="middle">1</text><line x1="206.4" y1="200" x2="206.4" y2="205" class="ax"/><text x="206.4" y="220" class="tk" text-anchor="middle">4</text><line x1="388.2" y1="200" x2="388.2" y2="205" class="ax"/><text x="388.2" y="220" class="tk" text-anchor="middle">8</text><line x1="570.0" y1="200" x2="570.0" y2="205" class="ax"/><text x="570.0" y="220" class="tk" text-anchor="middle">12</text><line x1="65" y1="210.0" x2="70" y2="210.0" class="ax"/><line x1="70" y1="210.0" x2="570" y2="210.0" class="grid"/><text x="61" y="214.0" class="tk" text-anchor="end">0</text><line x1="65" y1="125.0" x2="70" y2="125.0" class="ax"/><line x1="70" y1="125.0" x2="570" y2="125.0" class="grid"/><text x="61" y="129.0" class="tk" text-anchor="end">0.5</text><line x1="65" y1="40.0" x2="70" y2="40.0" class="ax"/><line x1="70" y1="40.0" x2="570" y2="40.0" class="grid"/><text x="61" y="44.0" class="tk" text-anchor="end">1</text><text x="320.0" y="244" class="lab" text-anchor="middle">Số gương</text><text x="14" y="115.0" class="lab" text-anchor="middle" transform="rotate(-90 14 115.0)">Phần ánh sáng còn lại</text><path d="M70.0,91.0 L115.5,126.7 L160.9,151.7 L206.4,169.2 L251.8,181.4 L297.3,190.0 L342.7,196.0 L388.2,200.2 L433.6,203.1 L479.1,205.2 L524.5,206.6 L570.0,207.6" class="s1" fill="none"/><text x="479.0909090909091" y="189.6" class="tk" text-anchor="start">0.7¹⁰ ≈ 2.8 %</text></svg><figcaption>Hình 2. Phần ánh sáng còn lại sau N gương, mỗi gương phản xạ 70 %. Sau mười gương chỉ còn chưa tới 3 %: đây là lý do nguồn EUV phải rất mạnh.</figcaption></figure>
+
+<h2 id="v-s3">3. Gương nhiều lớp</h2>
+<p>Không vật liệu nào phản xạ tốt EUV ở góc gần vuông góc. Gương EUV là gương Bragg nhiều lớp: hàng chục cặp Mo/Si xen kẽ, mỗi cặp dày khoảng một nửa bước sóng. Mỗi mặt phân cách chỉ phản xạ một phần rất nhỏ, nhưng các phản xạ cùng pha cộng lại thành phản xạ cực đại khoảng 70 % trong một dải bước sóng hẹp quanh 13,5 nm. Chế tạo gương đòi hỏi kiểm soát bề dày từng lớp và độ đồng đều ngang tốt hơn 0,2 %, độ nhám bề mặt ở mức nguyên tử, và lớp phủ ổn định nhiệt.</p>
+<figure><svg viewBox="0 0 640 230" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="200" y="80" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="87" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="94" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="101" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="108" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="115" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="122" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="129" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="136" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="143" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="150" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="157" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="164" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="171" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="178" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="185" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="192" width="240" height="20" style="fill:var(--rule);stroke:var(--muted)"/><text x="450" y="86" class="tk" text-anchor="start">Mo</text><text x="450" y="100" class="tk" text-anchor="start">Si</text><text x="455" y="205" class="tk" text-anchor="start">đế gương</text><path d="M110,20 L240,80" style="stroke:var(--s3);stroke-width:1.6" marker-end="url(#mv)"/><path d="M240,80 L370,20" style="stroke:var(--s3);stroke-width:1.6;opacity:1.0" marker-end="url(#mv)"/><path d="M260,94 L390,20" style="stroke:var(--s3);stroke-width:1.3;opacity:0.8" marker-end="url(#mv)"/><path d="M280,108 L410,20" style="stroke:var(--s3);stroke-width:1.0;opacity:0.6" marker-end="url(#mv)"/><path d="M300,122 L430,20" style="stroke:var(--s3);stroke-width:0.7000000000000002;opacity:0.3999999999999999" marker-end="url(#mv)"/><path d="M190,80 V108" style="stroke:var(--accent)" marker-start="url(#mv)" marker-end="url(#mv)"/><text x="186" y="98" class="tk" text-anchor="end">d ≈ 6.9 nm</text><text x="110" y="14" class="tk" text-anchor="middle">13.5 nm</text><text x="520" y="40" class="ns" text-anchor="middle">các phản xạ cùng pha cộng lại</text><text x="320" y="226" class="ns" text-anchor="middle">40–50 cặp Mo/Si: R cực đại khoảng 70 %</text></svg><figcaption>Hình 3. Gương Bragg Mo/Si (vẽ lại): mỗi cặp dày khoảng λ/2, các sóng phản xạ từ các mặt phân cách cộng pha với nhau. Ngược với lớp chống phản xạ của quang học DUV, ở đây giao thoa được thiết kế để tăng cường phản xạ.</figcaption></figure>
+<p>Hệ quang gồm gương thu ánh sáng từ plasma, hệ chiếu sáng (gương mặt phân đoạn) và hệ chiếu ảnh. Máy EUV thế hệ đầu dùng NA = 0,33; thế hệ NA cao dùng NA = 0,55, đòi hỏi gương lớn hơn vì góc mở của chùm sáng lớn hơn.</p>
+
+<h2 id="v-s4">4. Mặt nạ phản xạ</h2>
+<p>Mặt nạ EUV gồm đế thủy tinh giãn nở nhiệt thấp, lớp phản xạ nhiều lớp Mo/Si (40–50 cặp), lớp phủ bảo vệ mỏng (thường là Ru), và lớp hấp thụ dày vài chục nanomet (ví dụ hợp chất của Ta) được tạo mẫu. Ánh sáng tới mặt nạ dưới một góc nhỏ (khoảng 6°) thay vì vuông góc. Yêu cầu: phản xạ cao, bền nhiệt và bền môi trường. Một khuyết tật nằm trong lớp nhiều lớp, ví dụ một hạt bị phủ lên trong lúc lắng đọng, làm biến dạng các lớp phía trên và có thể in ra wafer ở mọi chip: ảnh hưởng tới hiệu suất rất nghiêm trọng, nên kiểm tra và sửa mặt nạ là một thách thức lớn.</p>
+
+<h2 id="v-s5">5. Nguồn plasma tạo bằng laser</h2>
+<p>Nguồn EUV thương mại là plasma tạo bằng laser (LPP): các giọt thiếc nhỏ được bắn qua buồng và bị laser CO₂ xung công suất lớn bắn trúng, tạo plasma thiếc nóng phát xạ mạnh quanh 13,5 nm. Một gương thu nhiều lớp hội tụ ánh sáng tới tiêu điểm trung gian; từ trường và khí được dùng để giữ mảnh vụn thiếc không làm bẩn gương thu. Công suất nguồn là yếu tố quyết định năng suất của máy.</p>
+
+<h2 id="v-s6">6. Cản quang EUV</h2>
+<p>Cản quang EUV ban đầu rất giống cản quang 248 nm và 193 nm (khuếch đại hóa học). Khó khăn lớn là đồng thời đạt độ phân giải cao, độ nhám mép đường (LER) thấp và độ nhạy tốt: mỗi photon EUV mang năng lượng lớn (92 eV) nên với cùng liều có ít photon hơn nhiều so với DUV, và nhiễu thống kê của số photon (shot noise) làm mép đường nhám (xem bài <a href="etch-effects.html">hiệu ứng khắc</a> về LER). Ngoài ra, việc thử nghiệm vật liệu mới bị giới hạn vì có ít nguồn EUV để thí nghiệm.</p>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p><p>Linh kiện công suất Ga₂O₃ không cần EUV: kích thước quan trọng của chúng (bề rộng tấm trường, khoảng cách cổng–máng, bề rộng vây) nằm trong khoảng từ dưới micromet tới hàng chục micromet và được quyết định bởi việc phân bố điện trường, không phải bởi mật độ tích hợp. Quang khắc i-line hoặc chùm điện tử là đủ. Những khái niệm của bài này vẫn hữu ích khi đọc các bài báo về linh kiện tần số cao Ga₂O₃, nơi cổng ngắn cỡ trăm nanomet bắt đầu được quan tâm.</p></div>
+
+<h2 id="v-s7">7. Bài tập</h2>
+<ol>
+<li>Tính độ phân giải một lần chiếu của EUV với \(k_1=0{,}4\) ở NA = 0,33 và NA = 0,55.</li>
+<li>Năng lượng photon 13,5 nm là bao nhiêu eV? So với ArF 193 nm, ở cùng liều chiếu (mJ/cm²), số photon trên một đơn vị diện tích chênh nhau bao nhiêu lần?</li>
+<li>Gương Mo/Si cho ánh sáng tới gần vuông góc: chu kỳ mỗi cặp lớp khoảng bao nhiêu?</li>
+<li>Hệ có 11 gương phản xạ 70 % mỗi gương (kể cả mặt nạ). Phần trăm công suất nguồn tới được wafer là bao nhiêu?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> \(0{,}4\times13{,}5/0{,}33\approx16\) nm; \(0{,}4\times13{,}5/0{,}55\approx10\) nm.</p>
+<p><strong>2.</strong> \(E=1240/13{,}5\approx92\) eV; ArF: \(1240/193\approx6{,}4\) eV. Cùng năng lượng thì số photon tỉ lệ nghịch với năng lượng mỗi photon: EUV có ít hơn khoảng \(92/6{,}4\approx14\) lần, nên nhiễu thống kê lớn hơn.</p>
+<p><strong>3.</strong> Điều kiện Bragg bậc một gần vuông góc: \(d\approx\lambda/2\approx6{,}8\) nm (trong thực tế khoảng 6,9 nm vì góc tới và chiết suất).</p>
+<p><strong>4.</strong> \(0{,}7^{11}\approx2\,\%\) (chưa tính các tổn hao khác).</p>
+</details>
+
+<h2 id="v-s8">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. S. Hwang, bài giảng <em>Extreme Ultraviolet (EUV)</em>, Korea Aerospace University (dùng tư liệu công khai của ZEISS, ASML, Gigaphoton).</li>
+<li>V. Bakshi (ed.), <em>EUV Lithography</em>, 2nd ed., SPIE Press (2018).</li>
+<li>H. J. Levinson, <em>Principles of Lithography</em>, 4th ed., SPIE Press (2019), Ch. về EUV.</li>
+<li>C. A. Mack, <em>Fundamental Principles of Optical Lithography</em>, Wiley (2007).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">Extreme-ultraviolet (EUV) lithography uses a 13.5 nm wavelength, about 14 times shorter than ArF. That jump forces almost everything to change: vacuum instead of air, mirrors instead of lenses, reflective instead of transmissive masks, a tin-plasma source instead of an excimer laser, and new challenges for resists.</p>
+
+<h2 id="e-s1">1. The limit of 193 nm</h2>
+<p>With ArF immersion, the highest NA is about 1.35 and \(k_1\) is limited to 0.25, so \(R\ge0.25\times193/1.35\approx36\) nm for one exposure. F₂ lasers at 157 nm were tried and abandoned; shorter wavelengths require vacuum and mirror-only optics. Double and quadruple patterning stretched 193 nm for several more generations, but cost and step count rise quickly.</p>
+<figure><svg viewBox="0 0 640 260" class="fig-svg" role="img"><text x="112" y="36" class="ns" text-anchor="end">g-line</text><rect x="120" y="24" width="325.45072761170115" height="18" style="fill:var(--s1);opacity:0.35"/><text x="451.45072761170115" y="37" class="tk" text-anchor="start">459 nm  (λ=436, NA=0.38)</text><text x="112" y="68" class="ns" text-anchor="end">i-line</text><rect x="120" y="56" width="291.7581627499353" height="18" style="fill:var(--s1);opacity:0.44"/><text x="417.7581627499353" y="69" class="tk" text-anchor="start">243 nm  (λ=365, NA=0.6)</text><text x="112" y="100" class="ns" text-anchor="end">KrF</text><rect x="120" y="88" width="255.96029410986003" height="18" style="fill:var(--s1);opacity:0.53"/><text x="381.96029410986" y="101" class="tk" text-anchor="start">124 nm  (λ=248, NA=0.8)</text><text x="112" y="132" class="ns" text-anchor="end">ArF</text><rect x="120" y="120" width="234.65037961538883" height="18" style="fill:var(--s1);opacity:0.62"/><text x="360.65037961538883" y="133" class="tk" text-anchor="start">83 nm  (λ=193, NA=0.93)</text><text x="112" y="164" class="ns" text-anchor="end">ArFi</text><rect x="120" y="152" width="214.86106350785647" height="18" style="fill:var(--s1);opacity:0.71"/><text x="340.86106350785644" y="165" class="tk" text-anchor="start">57 nm  (λ=193, NA=1.35)</text><text x="112" y="196" class="ns" text-anchor="end">EUV</text><rect x="120" y="184" width="148.41970823622572" height="18" style="fill:var(--s1);opacity:0.80"/><text x="274.4197082362257" y="197" class="tk" text-anchor="start">16 nm  (λ=13.5, NA=0.33)</text><text x="112" y="228" class="ns" text-anchor="end">High-NA EUV</text><rect x="120" y="216" width="121.29451334492188" height="18" style="fill:var(--s1);opacity:0.89"/><text x="247.29451334492188" y="229" class="tk" text-anchor="start">10 nm  (λ=13.5, NA=0.55)</text><text x="320" y="252" class="ns" text-anchor="middle">R = k₁λ/NA with k₁ = 0.4; typical NA values (log scale)</text></svg><figcaption>Figure 1. Estimated single-exposure resolution from \(R=k_1\lambda/NA\) with the same \(k_1=0.4\) for each light-source generation (typical NA values, log scale).</figcaption></figure>
+
+<h2 id="e-s2">2. Why 13.5 nm changes everything</h2>
+<p>UV extends down to about 170 nm (≈ 7 eV); EUV and soft X-rays lie in the 2–50 nm range. Light at 13.5 nm (about 92 eV) is strongly absorbed by every known material, air included. Consequences:</p>
+<ul>
+<li>the whole light path must be in vacuum;</li>
+<li>no lenses: the optics are all mirrors, and so is the mask;</li>
+<li>each reflection keeps only about 70 % of the light, so as few mirrors as possible are used.</li>
+</ul>
+<figure><svg viewBox="0 0 600 250" class="fig-svg" role="img"><line x1="70" y1="200" x2="570" y2="200" class="ax"/><line x1="70" y1="200" x2="70" y2="30" class="ax"/><line x1="70.0" y1="200" x2="70.0" y2="205" class="ax"/><text x="70.0" y="220" class="tk" text-anchor="middle">1</text><line x1="206.4" y1="200" x2="206.4" y2="205" class="ax"/><text x="206.4" y="220" class="tk" text-anchor="middle">4</text><line x1="388.2" y1="200" x2="388.2" y2="205" class="ax"/><text x="388.2" y="220" class="tk" text-anchor="middle">8</text><line x1="570.0" y1="200" x2="570.0" y2="205" class="ax"/><text x="570.0" y="220" class="tk" text-anchor="middle">12</text><line x1="65" y1="210.0" x2="70" y2="210.0" class="ax"/><line x1="70" y1="210.0" x2="570" y2="210.0" class="grid"/><text x="61" y="214.0" class="tk" text-anchor="end">0</text><line x1="65" y1="125.0" x2="70" y2="125.0" class="ax"/><line x1="70" y1="125.0" x2="570" y2="125.0" class="grid"/><text x="61" y="129.0" class="tk" text-anchor="end">0.5</text><line x1="65" y1="40.0" x2="70" y2="40.0" class="ax"/><line x1="70" y1="40.0" x2="570" y2="40.0" class="grid"/><text x="61" y="44.0" class="tk" text-anchor="end">1</text><text x="320.0" y="244" class="lab" text-anchor="middle">Number of mirrors</text><text x="14" y="115.0" class="lab" text-anchor="middle" transform="rotate(-90 14 115.0)">Fraction of light left</text><path d="M70.0,91.0 L115.5,126.7 L160.9,151.7 L206.4,169.2 L251.8,181.4 L297.3,190.0 L342.7,196.0 L388.2,200.2 L433.6,203.1 L479.1,205.2 L524.5,206.6 L570.0,207.6" class="s1" fill="none"/><text x="479.0909090909091" y="189.6" class="tk" text-anchor="start">0.7¹⁰ ≈ 2.8 %</text></svg><figcaption>Figure 2. Fraction of light left after N mirrors, each reflecting 70 %. After ten mirrors less than 3 % remains: this is why EUV sources must be very powerful.</figcaption></figure>
+
+<h2 id="e-s3">3. Multilayer mirrors</h2>
+<p>No material reflects EUV well at near-normal incidence. An EUV mirror is a multilayer Bragg reflector: tens of alternating Mo/Si pairs, each about half a wavelength thick. Each interface reflects only a tiny fraction, but the in-phase reflections add up to a peak reflectance of about 70 % in a narrow band around 13.5 nm. Making the mirrors requires layer-thickness control and lateral uniformity better than 0.2 %, atomic-scale surface roughness, and thermally stable coatings.</p>
+<figure><svg viewBox="0 0 640 230" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="200" y="80" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="87" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="94" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="101" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="108" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="115" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="122" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="129" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="136" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="143" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="150" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="157" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="164" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="171" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="178" width="240" height="7" style="fill:var(--s2);opacity:.6"/><rect x="200" y="185" width="240" height="7" style="fill:var(--rule)"/><rect x="200" y="192" width="240" height="20" style="fill:var(--rule);stroke:var(--muted)"/><text x="450" y="86" class="tk" text-anchor="start">Mo</text><text x="450" y="100" class="tk" text-anchor="start">Si</text><text x="455" y="205" class="tk" text-anchor="start">mirror substrate</text><path d="M110,20 L240,80" style="stroke:var(--s3);stroke-width:1.6" marker-end="url(#me)"/><path d="M240,80 L370,20" style="stroke:var(--s3);stroke-width:1.6;opacity:1.0" marker-end="url(#me)"/><path d="M260,94 L390,20" style="stroke:var(--s3);stroke-width:1.3;opacity:0.8" marker-end="url(#me)"/><path d="M280,108 L410,20" style="stroke:var(--s3);stroke-width:1.0;opacity:0.6" marker-end="url(#me)"/><path d="M300,122 L430,20" style="stroke:var(--s3);stroke-width:0.7000000000000002;opacity:0.3999999999999999" marker-end="url(#me)"/><path d="M190,80 V108" style="stroke:var(--accent)" marker-start="url(#me)" marker-end="url(#me)"/><text x="186" y="98" class="tk" text-anchor="end">d ≈ 6.9 nm</text><text x="110" y="14" class="tk" text-anchor="middle">13.5 nm</text><text x="520" y="40" class="ns" text-anchor="middle">in-phase reflections add up</text><text x="320" y="226" class="ns" text-anchor="middle">40–50 Mo/Si pairs: peak R about 70 %</text></svg><figcaption>Figure 3. An Mo/Si Bragg mirror (redrawn): each pair is about λ/2 thick and the waves reflected from the interfaces add in phase. Unlike the anti-reflective coatings of DUV optics, here interference is designed to enhance reflection.</figcaption></figure>
+<p>The optics comprise a collector mirror for the plasma light, an illuminator (faceted mirrors) and the projection optics. First-generation EUV tools use NA = 0.33; the high-NA generation uses NA = 0.55, which needs larger mirrors because the light cones open wider.</p>
+
+<h2 id="e-s4">4. The reflective mask</h2>
+<p>An EUV mask consists of a low-thermal-expansion glass substrate, an Mo/Si multilayer reflector (40–50 pairs), a thin capping layer (usually Ru), and a patterned absorber a few tens of nanometres thick (e.g. a Ta compound). Light strikes the mask at a small angle (about 6°) rather than normally. Requirements: high reflectivity, thermal and environmental robustness. A defect inside the multilayer, such as a particle buried during deposition, distorts the layers above it and can print on the wafer in every chip: a devastating yield impact, so mask inspection and repair are major challenges.</p>
+
+<h2 id="e-s5">5. The laser-produced plasma source</h2>
+<p>Commercial EUV sources are laser-produced plasmas (LPP): small tin droplets are fired through a chamber and hit by a high-power pulsed CO₂ laser, creating a hot tin plasma that emits strongly around 13.5 nm. A multilayer collector mirror focuses the light to an intermediate focus; magnetic fields and gas keep tin debris from contaminating the collector. Source power determines the tool's throughput.</p>
+
+<h2 id="e-s6">6. EUV resists</h2>
+<p>Early EUV resists are very similar to 248 nm and 193 nm (chemically amplified) resists. The big difficulty is getting high resolution, low line-edge roughness (LER) and good sensitivity at once: each EUV photon carries a lot of energy (92 eV), so at the same dose there are far fewer photons than in DUV, and photon shot noise roughens line edges (see the <a href="etch-effects.html">etch effects</a> lesson on LER). Testing new materials is also limited because few EUV sources are available for experiments.</p>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p><p>Ga₂O₃ power devices do not need EUV: their critical dimensions (field-plate widths, gate–drain spacing, fin widths) range from sub-micrometre to tens of micrometres and are set by electric-field management, not integration density. i-line or electron-beam lithography is enough. The ideas in this lesson are still useful when reading papers on Ga₂O₃ RF devices, where gates around a hundred nanometres are starting to be explored.</p></div>
+
+<h2 id="e-s7">7. Exercises</h2>
+<ol>
+<li>Compute the single-exposure EUV resolution with \(k_1=0.4\) at NA = 0.33 and NA = 0.55.</li>
+<li>What is the photon energy at 13.5 nm in eV? Compared with ArF at 193 nm, at the same dose (mJ/cm²), by what factor does the number of photons per unit area differ?</li>
+<li>For an Mo/Si mirror at near-normal incidence, roughly what is the period of each bilayer?</li>
+<li>A system has 11 mirrors at 70 % each (including the mask). What percentage of the source power reaches the wafer?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> \(0.4\times13.5/0.33\approx16\) nm; \(0.4\times13.5/0.55\approx10\) nm.</p>
+<p><strong>2.</strong> \(E=1240/13.5\approx92\) eV; ArF: \(1240/193\approx6.4\) eV. For the same energy the photon count scales inversely with photon energy: EUV has about \(92/6.4\approx14\) times fewer photons, so statistical noise is larger.</p>
+<p><strong>3.</strong> First-order Bragg condition at near-normal incidence: \(d\approx\lambda/2\approx6.8\) nm (about 6.9 nm in practice because of the incidence angle and refractive index).</p>
+<p><strong>4.</strong> \(0.7^{11}\approx2\,\%\) (before other losses).</p>
+</details>
+
+<h2 id="e-s8">References</h2>
+<ol class="refs">
+<li>W. S. Hwang, lecture <em>Extreme Ultraviolet (EUV)</em>, Korea Aerospace University (using public material from ZEISS, ASML, Gigaphoton).</li>
+<li>V. Bakshi (ed.), <em>EUV Lithography</em>, 2nd ed., SPIE Press (2018).</li>
+<li>H. J. Levinson, <em>Principles of Lithography</em>, 4th ed., SPIE Press (2019), chapter on EUV.</li>
+<li>C. A. Mack, <em>Fundamental Principles of Optical Lithography</em>, Wiley (2007).</li>
+</ol>
+</div>
+<nav class="pager"><a href="litho-expose-develop.html">← <span class="l-vi">Chiếu sáng và tráng rửa</span><span class="l-en">Exposure and development</span></a><a class="n" href="quiz.html"><span class="l-vi">Kiểm tra kiến thức</span><span class="l-en">Test your knowledge</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên học phần của GS. Wan Sik Hwang, Korea Aerospace University. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt. Hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on the course by Prof. Wan Sik Hwang, Korea Aerospace University. Written by Thi-Thanh-Huong Vo. Figures were redrawn for this page.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

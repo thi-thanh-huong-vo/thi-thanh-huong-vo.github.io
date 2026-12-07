@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Phủ cản quang: làm sạch, lớp mồi, phủ quay, nướng mềm" data-title-en="Resist coating: cleaning, priming, spin coating, soft bake">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resist coating: cleaning, priming, spin coating, soft bake · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="Cleaning, HMDS, spin-coating stages, thickness versus speed, edge bead, soft bake and coating defects.">
+<meta property="og:title" content="Resist coating: cleaning, priming, spin coating, soft bake">
+<meta property="og:description" content="Cleaning, HMDS, spin-coating stages, thickness versus speed, edge bead, soft bake and coating defects.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="processing.html"><span class="l-vi">Công nghệ chế tạo bán dẫn tiên tiến</span><span class="l-en">Advanced Semiconductor Processing Technology</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 11 · Bài 2</span><span class="l-en">Part 11 · Lesson 2</span></p>
+  <h1><span class="l-vi">Phủ cản quang: làm sạch, lớp mồi, phủ quay, nướng mềm</span><span class="l-en">Resist coating: cleaning, priming, spin coating, soft bake</span></h1>
+  <p class="sub"><span class="l-vi">Làm sạch, HMDS, các giai đoạn phủ quay, bề dày theo tốc độ, gờ mép, nướng mềm và khuyết tật phủ.</span><span class="l-en">Cleaning, HMDS, spin-coating stages, thickness versus speed, edge bead, soft bake and coating defects.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Trước khi chiếu sáng, wafer phải sạch, bám dính tốt và được phủ một lớp cản quang đều tới vài phần trăm. Bài này đi qua làm sạch, lớp mồi bám dính, phủ quay và các giai đoạn của nó, bề dày theo tốc độ quay, loại bỏ gờ mép, nướng mềm và cách xử lý các khuyết tật phủ thường gặp.</p>
+
+<h2 id="v-s1">1. Làm sạch bề mặt</h2>
+<p>Các chất bẩn phải loại bỏ trước khi phủ cản quang gồm: bụi từ cắt laser hoặc tách wafer, bụi không khí, hạt còn lại sau CMP, sợi vải từ khăn lau, cặn cản quang cũ và cả vi khuẩn. Chỉ dùng khăn lau không xơ trong phòng sạch. Một hạt bụi trên bề mặt sẽ tạo lỗ kim hoặc vệt trong lớp cản quang.</p>
+
+<h2 id="v-s2">2. Lớp mồi bám dính</h2>
+<p>Bề mặt oxide có nhóm –OH hút ẩm, nên cản quang (kỵ nước) bám kém và dễ bị dung dịch tráng rửa luồn xuống bên dưới. Lớp mồi (primer) tạo liên kết với bề mặt và biến nó thành bề mặt kỵ nước, tương thích với cản quang:</p>
+<ul>
+<li>Với silicon và oxide: phần lớn là hợp chất liên kết siloxane (Si–O–Si), phổ biến nhất là hexamethyldisilazane (HMDS), (CH₃)₃SiNHSi(CH₃)₃; ngoài ra có trichlorophenylsilane (TCPS), C₆H₅SiCl₃, và bistrimethylsilylacetamide (BSA).</li>
+<li>Với GaAs: bề mặt vốn đã phân cực, có thể dùng monazoline C, trichlorobenzene hoặc xylene.</li>
+</ul>
+<p>Hiệu quả của lớp mồi được kiểm tra bằng góc tiếp xúc của giọt nước: bề mặt ưa nước cho giọt lan rộng (góc nhỏ), bề mặt sau HMDS cho giọt tròn (góc lớn).</p>
+
+<h2 id="v-s3">3. Phủ quay</h2>
+<p>Wafer được giữ trên mâm quay bằng chân không, cản quang được nhỏ lên rồi quay để có lớp đều; thông thường 3000–6000 vòng/phút trong 15–30 giây. Cản quang có thể được nhỏ khi wafer đứng yên (tĩnh) hoặc khi đang quay chậm (động), rồi tăng tốc lên tốc độ chính.</p>
+<figure><svg viewBox="0 0 640 230" class="fig-svg" role="img"><rect x="20" y="70" width="280" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M130,70 Q160,30 190,70 Z" style="fill:var(--s3);opacity:.75"/><text x="160" y="104" class="ns" text-anchor="middle">1. nhỏ cản quang (đứng yên)</text><rect x="340" y="70" width="280" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M380,70 Q400,54 480,52 Q560,54 580,70 Z" style="fill:var(--s3);opacity:.75"/><text x="480" y="104" class="ns" text-anchor="middle">2. tăng tốc: lan ra</text><rect x="20" y="180" width="280" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M20,180 L20,172 Q160,170 300,172 L300,180 Z" style="fill:var(--s3);opacity:.75"/><circle cx="10" cy="168" r="3" style="fill:var(--s3)"/><circle cx="310" cy="168" r="3" style="fill:var(--s3)"/><text x="160" y="214" class="ns" text-anchor="middle">3. quay đều: mỏng dần, dư văng ra</text><rect x="340" y="180" width="280" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M340,180 L340,170 Q346,174 354,175 H606 Q614,174 620,170 L620,180 Z" style="fill:var(--s3);opacity:.75"/><text x="480" y="214" class="ns" text-anchor="middle">4. bay hơi dung môi: gờ mép</text></svg><figcaption>Hình 1. Các giai đoạn phủ quay (vẽ lại theo mô tả của bài giảng): cản quang lan ra trong vài vòng đầu, phần thừa bị văng ra, rồi lớp mỏng dần do dòng chảy và bay hơi dung môi, để lại gờ ở mép wafer.</figcaption></figure>
+<p>Bề dày được quyết định chủ yếu bởi độ nhớt của cản quang, thứ yếu bởi tốc độ quay. Bài giảng dùng công thức thực nghiệm (theo ghi chú EE-527 của R. B. Darling):</p>
+$$t=\frac{kp^2}{\sqrt{\omega}}$$
+<p>với \(k\) là hằng số của máy quay (thường 80–100), \(p\) là phần trăm chất rắn trong cản quang, \(\omega\) là tốc độ quay tính bằng vòng/phút chia 1000. Phân tích dòng chảy của Emslie, Bonner và Peck (1958) và mô hình có bay hơi của Meyerhofer (1978) giải thích dạng giảm theo lũy thừa của tốc độ quay; trong thực tế, nhà sản xuất cung cấp đường cong bề dày–tốc độ cho từng loại cản quang.</p>
+<figure><svg viewBox="0 0 600 260" class="fig-svg" role="img"><line x1="70" y1="210" x2="570" y2="210" class="ax"/><line x1="70" y1="210" x2="70" y2="30" class="ax"/><line x1="70.0" y1="210" x2="70.0" y2="215" class="ax"/><text x="70.0" y="230" class="tk" text-anchor="middle">1000</text><line x1="170.0" y1="210" x2="170.0" y2="215" class="ax"/><text x="170.0" y="230" class="tk" text-anchor="middle">2000</text><line x1="270.0" y1="210" x2="270.0" y2="215" class="ax"/><text x="270.0" y="230" class="tk" text-anchor="middle">3000</text><line x1="370.0" y1="210" x2="370.0" y2="215" class="ax"/><text x="370.0" y="230" class="tk" text-anchor="middle">4000</text><line x1="470.0" y1="210" x2="470.0" y2="215" class="ax"/><text x="470.0" y="230" class="tk" text-anchor="middle">5000</text><line x1="570.0" y1="210" x2="570.0" y2="215" class="ax"/><text x="570.0" y="230" class="tk" text-anchor="middle">6000</text><line x1="65" y1="210.0" x2="70" y2="210.0" class="ax"/><line x1="70" y1="210.0" x2="570" y2="210.0" class="grid"/><text x="61" y="214.0" class="tk" text-anchor="end">0</text><line x1="65" y1="158.6" x2="70" y2="158.6" class="ax"/><line x1="70" y1="158.6" x2="570" y2="158.6" class="grid"/><text x="61" y="162.6" class="tk" text-anchor="end">1</text><line x1="65" y1="107.1" x2="70" y2="107.1" class="ax"/><line x1="70" y1="107.1" x2="570" y2="107.1" class="grid"/><text x="61" y="111.1" class="tk" text-anchor="end">2</text><line x1="65" y1="55.7" x2="70" y2="55.7" class="ax"/><line x1="70" y1="55.7" x2="570" y2="55.7" class="grid"/><text x="61" y="59.7" class="tk" text-anchor="end">3</text><text x="320.0" y="254" class="lab" text-anchor="middle">Tốc độ quay (rpm)</text><text x="14" y="120.0" class="lab" text-anchor="middle" transform="rotate(-90 14 120.0)">Độ dày (µm)</text><path d="M70.0,120.9 L80.0,125.1 L90.0,128.7 L100.0,131.9 L110.0,134.7 L120.0,137.3 L130.0,139.6 L140.0,141.7 L150.0,143.6 L160.0,145.4 L170.0,147.0 L180.0,148.5 L190.0,149.9 L200.0,151.3 L210.0,152.5 L220.0,153.7 L230.0,154.8 L240.0,155.8 L250.0,156.8 L260.0,157.7 L270.0,158.6 L280.0,159.4 L290.0,160.2 L300.0,161.0 L310.0,161.7 L320.0,162.4 L330.0,163.1 L340.0,163.7 L350.0,164.3 L360.0,164.9 L370.0,165.5 L380.0,166.0 L390.0,166.5 L400.0,167.0 L410.0,167.5 L420.0,168.0 L430.0,168.5 L440.0,168.9 L450.0,169.3 L460.0,169.8 L470.0,170.2 L480.0,170.6 L490.0,170.9 L500.0,171.3 L510.0,171.7 L520.0,172.0 L530.0,172.4 L540.0,172.7 L550.0,173.0 L560.0,173.3 L570.0,173.6" class="s1" fill="none"/><path d="M70.0,31.8 L80.0,40.1 L90.0,47.4 L100.0,53.7 L110.0,59.4 L120.0,64.5 L130.0,69.2 L140.0,73.4 L150.0,77.2 L160.0,80.8 L170.0,84.0 L180.0,87.1 L190.0,89.9 L200.0,92.5 L210.0,95.0 L220.0,97.3 L230.0,99.5 L240.0,101.6 L250.0,103.5 L260.0,105.4 L270.0,107.1 L280.0,108.8 L290.0,110.4 L300.0,111.9 L310.0,113.4 L320.0,114.8 L330.0,116.1 L340.0,117.4 L350.0,118.6 L360.0,119.8 L370.0,120.9 L380.0,122.0 L390.0,123.1 L400.0,124.1 L410.0,125.1 L420.0,126.0 L430.0,126.9 L440.0,127.8 L450.0,128.7 L460.0,129.5 L470.0,130.3 L480.0,131.1 L490.0,131.9 L500.0,132.6 L510.0,133.3 L520.0,134.0 L530.0,134.7 L540.0,135.4 L550.0,136.0 L560.0,136.7 L570.0,137.3" class="s2" fill="none"/><line x1="380" y1="60" x2="404" y2="60" class="s1"/><text x="410" y="64" class="tk">cản quang loãng</text><line x1="380" y1="78" x2="404" y2="78" class="s2"/><text x="410" y="82" class="tk">cản quang đặc hơn</text></svg><figcaption>Hình 2. Bề dày theo tốc độ quay theo quy luật \(t\propto\omega^{-1/2}\), cho hai cản quang có độ nhớt khác nhau (chuẩn hóa ở 1 và 2 µm tại 3000 rpm).</figcaption></figure>
+<p>Với Si trong công nghiệp, cản quang thường dày 1–2 µm. Quay ở tốc độ cao cho lớp đều hơn; vì vậy muốn lớp dày, chọn cản quang đặc hơn thay vì quay quá chậm.</p>
+
+<h2 id="v-s4">4. Gờ mép và loại bỏ gờ mép</h2>
+<p>Ở mép wafer, cản quang tạo một gờ dày gấp 20–30 lần bề dày danh định. Wafer có mép bo tròn giảm mạnh chiều cao gờ; wafer không tròn (mẫu vuông, mảnh vỡ) thì gờ cao hơn nhiều, nhất là ở góc. Gờ mép làm mặt nạ không tiếp xúc đều trong máy căn chỉnh tiếp xúc và gây bụi khi bong ra. Bước loại bỏ gờ mép (EBR) phun dung môi lên mép khi wafer đang quay để hòa tan một vành hẹp.</p>
+
+<h2 id="v-s5">5. Nướng mềm</h2>
+<p>Nướng mềm làm bay hơi dung môi và làm chặt lớp cản quang sau khi quay. Chu trình điển hình trong bài giảng: 90–100 °C trong 20 phút với lò đối lưu, hoặc 75–85 °C trong 45 giây trên bếp nhiệt (luôn kiểm tra bảng dữ liệu của cản quang cụ thể). Trong sản xuất còn dùng gia nhiệt vi sóng hoặc đèn hồng ngoại.</p>
+<ul>
+<li><strong>Lò đối lưu</strong>: dung môi ở mặt trên bay hơi trước, có thể tạo một lớp vỏ không thấm, giam dung môi bên trong; phải tăng nhiệt chậm để tránh hiện tượng dung môi bục ra.</li>
+<li><strong>Bếp nhiệt (dẫn nhiệt)</strong>: nhiệt đi từ đáy wafer lên, đẩy dung môi ra ngoài triệt để hơn; nhanh, dễ điều khiển, phù hợp tự động hóa; cần mặt bếp rất phẳng để tiếp xúc và gia nhiệt đều.</li>
+</ul>
+<p>Nướng thiếu để lại dung môi, cản quang dính mặt nạ và tan không đều khi tráng rửa; nướng quá làm phân hủy chất nhạy quang, giảm độ nhạy.</p>
+
+<h2 id="v-s6">6. Khuyết tật khi phủ và cách xử lý</h2>
+<div class="tablewrap"><table>
+<tr><th>Khuyết tật</th><th>Nguyên nhân thường gặp</th></tr>
+<tr><td>Bọt khí trên bề mặt</td><td>bọt trong cản quang; đầu phun bị cắt lệch hoặc có ba via; nhỏ cản quang khi wafer đang quay</td></tr>
+<tr><td>Hoa văn xoáy</td><td>nhỏ lệch tâm; gia tốc quá lớn; thời gian quay quá ngắn; hút khí quá mạnh</td></tr>
+<tr><td>Vết tròn ở tâm</td><td>dấu của mâm hút (đổi loại mâm)</td></tr>
+<tr><td>Vệt tỏa tia</td><td>gia tốc quá lớn; nhỏ lệch tâm; hạt bụi trên bề mặt (hạt lớn hơn bề dày lớp)</td></tr>
+<tr><td>Vùng không phủ</td><td>lượng cản quang quá ít</td></tr>
+<tr><td>Lỗ kim</td><td>bọt khí; hạt trong cản quang; hạt trên đế</td></tr>
+<tr><td>Vân sọc (striation)</td><td>khô không đều khi quay, dao động bề dày cỡ 30 nm với chu kỳ 80–100 µm tỏa từ tâm</td></tr>
+</table></div>
+<p><strong>Bề dày sai</strong>: lớp quá mỏng thì giảm tốc độ quay hoặc rút ngắn bước quay chính; lớp quá dày thì tăng tốc độ hoặc kéo dài bước quay chính. Trong cả hai trường hợp, kiểm tra hạn dùng của cản quang, vì dung môi bay hơi dần làm độ nhớt thay đổi.</p>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p><p>Nghiên cứu Ga₂O₃ thường làm trên mẫu cắt nhỏ (ví dụ 10 × 10 mm²) thay vì wafer tròn. Với mẫu vuông nhỏ, gờ mép và gờ ở góc chiếm một phần lớn diện tích, nên nên đặt các linh kiện quan trọng xa mép vài milimet, hoặc loại bỏ gờ bằng dung môi. Bề mặt Ga₂O₃ là oxide, nên về nguyên tắc lớp mồi HMDS hoạt động tương tự như trên SiO₂; nếu cản quang bị bong khi tráng rửa, kiểm tra bước khử nước và HMDS trước khi đổi các thông số khác.</p></div>
+
+<h2 id="v-s7">7. Bài tập</h2>
+<ol>
+<li>Một cản quang cho 1,0 µm ở 3000 rpm. Theo \(t\propto\omega^{-1/2}\), bề dày ở 5000 rpm là bao nhiêu? Cần tốc độ nào để có 1,3 µm?</li>
+<li>Vì sao không nên lấy lớp dày bằng cách quay ở 800 rpm?</li>
+<li>Sau khi phủ, bạn thấy các vệt tỏa ra từ một điểm nằm lệch tâm. Hãy kể hai nguyên nhân có thể và cách kiểm tra.</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> \(1{,}0\sqrt{3000/5000}=0{,}77\) µm. \(\omega=3000\,(1{,}0/1{,}3)^2\approx1780\) rpm.</p>
+<p><strong>2.</strong> Ở tốc độ thấp, lực ly tâm yếu, lớp kém đều, gờ mép cao và dễ có hoa văn xoáy; nên chọn cản quang đặc hơn và quay ở tốc độ trong khoảng khuyến nghị.</p>
+<p><strong>3.</strong> Một hạt bụi trên bề mặt (lớn hơn bề dày lớp), hoặc cản quang được nhỏ lệch tâm, hoặc gia tốc quá lớn. Kiểm tra bằng kính hiển vi tại điểm gốc của vệt: nếu có hạt, cải thiện làm sạch và lọc cản quang; nếu không, chỉnh vị trí đầu phun và gia tốc.</p>
+</details>
+
+<h2 id="v-s8">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. S. Hwang, bài giảng <em>Spin coating process</em>, Korea Aerospace University (trích dẫn ghi chú EE-527 của R. B. Darling, University of Washington).</li>
+<li>A. G. Emslie, F. T. Bonner, L. G. Peck, "Flow of a viscous liquid on a rotating disk," <em>Journal of Applied Physics</em> 29, 858 (1958).</li>
+<li>D. Meyerhofer, "Characteristics of resist films produced by spinning," <em>Journal of Applied Physics</em> 49, 3993 (1978).</li>
+<li>J. D. Plummer, M. D. Deal, P. B. Griffin, <em>Silicon VLSI Technology</em>, Prentice Hall (2000), Ch. 5.</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">Before exposure the wafer must be clean, adhesion-ready and coated with resist uniform to within a few percent. This lesson covers cleaning, adhesion primers, spin coating and its stages, thickness versus spin speed, edge-bead removal, soft bake, and how to deal with common coating defects.</p>
+
+<h2 id="e-s1">1. Surface cleaning</h2>
+<p>Contaminants to remove before coating include: dust from laser scribing or cleaving, atmospheric dust, particles left after CMP, lint from wipes, old resist residues and even bacteria. Only lint-free wipes are used in the cleanroom. A particle on the surface becomes a pinhole or a streak in the resist.</p>
+
+<h2 id="e-s2">2. Adhesion primers</h2>
+<p>Oxide surfaces carry –OH groups that attract moisture, so the (hydrophobic) resist adheres poorly and the developer can creep underneath. A primer bonds to the surface and turns it hydrophobic, compatible with the resist:</p>
+<ul>
+<li>For silicon and oxides: mostly siloxane-linkage (Si–O–Si) compounds, most commonly hexamethyldisilazane (HMDS), (CH₃)₃SiNHSi(CH₃)₃; also trichlorophenylsilane (TCPS), C₆H₅SiCl₃, and bistrimethylsilylacetamide (BSA).</li>
+<li>For GaAs: the surface is already polar; monazoline C, trichlorobenzene or xylene can be used.</li>
+</ul>
+<p>Primer effectiveness is checked with the contact angle of a water drop: a hydrophilic surface lets the drop spread (small angle), a surface after HMDS keeps it round (large angle).</p>
+
+<h2 id="e-s3">3. Spin coating</h2>
+<p>The wafer is held on a spinner chuck by vacuum, resist is dispensed, and the wafer spins to give a uniform layer; typically 3000–6000 rpm for 15–30 seconds. Resist can be dispensed with the wafer at rest (static) or spinning slowly (dynamic), then ramped to the main speed.</p>
+<figure><svg viewBox="0 0 640 230" class="fig-svg" role="img"><rect x="20" y="70" width="280" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M130,70 Q160,30 190,70 Z" style="fill:var(--s3);opacity:.75"/><text x="160" y="104" class="ns" text-anchor="middle">1. dispense (at rest)</text><rect x="340" y="70" width="280" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M380,70 Q400,54 480,52 Q560,54 580,70 Z" style="fill:var(--s3);opacity:.75"/><text x="480" y="104" class="ns" text-anchor="middle">2. spin-up: spreads out</text><rect x="20" y="180" width="280" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M20,180 L20,172 Q160,170 300,172 L300,180 Z" style="fill:var(--s3);opacity:.75"/><circle cx="10" cy="168" r="3" style="fill:var(--s3)"/><circle cx="310" cy="168" r="3" style="fill:var(--s3)"/><text x="160" y="214" class="ns" text-anchor="middle">3. spin-off: thins, excess flung off</text><rect x="340" y="180" width="280" height="14" style="fill:var(--rule);stroke:var(--muted)"/><path d="M340,180 L340,170 Q346,174 354,175 H606 Q614,174 620,170 L620,180 Z" style="fill:var(--s3);opacity:.75"/><text x="480" y="214" class="ns" text-anchor="middle">4. evaporation: edge bead</text></svg><figcaption>Figure 1. The stages of spin coating (redrawn from the lecture's description): the resist spreads in the first few revolutions, the excess is flung off, then the layer thins by flow and solvent evaporation, leaving a bead at the wafer edge.</figcaption></figure>
+<p>Thickness is set mainly by resist viscosity and secondarily by spin speed. The lecture uses the empirical formula (from R. B. Darling's EE-527 notes):</p>
+$$t=\frac{kp^2}{\sqrt{\omega}}$$
+<p>with \(k\) the spinner constant (typically 80–100), \(p\) the resist solids content in percent, and \(\omega\) the spin speed in rpm divided by 1000. The flow analysis of Emslie, Bonner and Peck (1958) and Meyerhofer's model with evaporation (1978) explain the power-law decrease with spin speed; in practice, manufacturers supply a thickness–speed curve for each resist.</p>
+<figure><svg viewBox="0 0 600 260" class="fig-svg" role="img"><line x1="70" y1="210" x2="570" y2="210" class="ax"/><line x1="70" y1="210" x2="70" y2="30" class="ax"/><line x1="70.0" y1="210" x2="70.0" y2="215" class="ax"/><text x="70.0" y="230" class="tk" text-anchor="middle">1000</text><line x1="170.0" y1="210" x2="170.0" y2="215" class="ax"/><text x="170.0" y="230" class="tk" text-anchor="middle">2000</text><line x1="270.0" y1="210" x2="270.0" y2="215" class="ax"/><text x="270.0" y="230" class="tk" text-anchor="middle">3000</text><line x1="370.0" y1="210" x2="370.0" y2="215" class="ax"/><text x="370.0" y="230" class="tk" text-anchor="middle">4000</text><line x1="470.0" y1="210" x2="470.0" y2="215" class="ax"/><text x="470.0" y="230" class="tk" text-anchor="middle">5000</text><line x1="570.0" y1="210" x2="570.0" y2="215" class="ax"/><text x="570.0" y="230" class="tk" text-anchor="middle">6000</text><line x1="65" y1="210.0" x2="70" y2="210.0" class="ax"/><line x1="70" y1="210.0" x2="570" y2="210.0" class="grid"/><text x="61" y="214.0" class="tk" text-anchor="end">0</text><line x1="65" y1="158.6" x2="70" y2="158.6" class="ax"/><line x1="70" y1="158.6" x2="570" y2="158.6" class="grid"/><text x="61" y="162.6" class="tk" text-anchor="end">1</text><line x1="65" y1="107.1" x2="70" y2="107.1" class="ax"/><line x1="70" y1="107.1" x2="570" y2="107.1" class="grid"/><text x="61" y="111.1" class="tk" text-anchor="end">2</text><line x1="65" y1="55.7" x2="70" y2="55.7" class="ax"/><line x1="70" y1="55.7" x2="570" y2="55.7" class="grid"/><text x="61" y="59.7" class="tk" text-anchor="end">3</text><text x="320.0" y="254" class="lab" text-anchor="middle">Spin speed (rpm)</text><text x="14" y="120.0" class="lab" text-anchor="middle" transform="rotate(-90 14 120.0)">Thickness (µm)</text><path d="M70.0,120.9 L80.0,125.1 L90.0,128.7 L100.0,131.9 L110.0,134.7 L120.0,137.3 L130.0,139.6 L140.0,141.7 L150.0,143.6 L160.0,145.4 L170.0,147.0 L180.0,148.5 L190.0,149.9 L200.0,151.3 L210.0,152.5 L220.0,153.7 L230.0,154.8 L240.0,155.8 L250.0,156.8 L260.0,157.7 L270.0,158.6 L280.0,159.4 L290.0,160.2 L300.0,161.0 L310.0,161.7 L320.0,162.4 L330.0,163.1 L340.0,163.7 L350.0,164.3 L360.0,164.9 L370.0,165.5 L380.0,166.0 L390.0,166.5 L400.0,167.0 L410.0,167.5 L420.0,168.0 L430.0,168.5 L440.0,168.9 L450.0,169.3 L460.0,169.8 L470.0,170.2 L480.0,170.6 L490.0,170.9 L500.0,171.3 L510.0,171.7 L520.0,172.0 L530.0,172.4 L540.0,172.7 L550.0,173.0 L560.0,173.3 L570.0,173.6" class="s1" fill="none"/><path d="M70.0,31.8 L80.0,40.1 L90.0,47.4 L100.0,53.7 L110.0,59.4 L120.0,64.5 L130.0,69.2 L140.0,73.4 L150.0,77.2 L160.0,80.8 L170.0,84.0 L180.0,87.1 L190.0,89.9 L200.0,92.5 L210.0,95.0 L220.0,97.3 L230.0,99.5 L240.0,101.6 L250.0,103.5 L260.0,105.4 L270.0,107.1 L280.0,108.8 L290.0,110.4 L300.0,111.9 L310.0,113.4 L320.0,114.8 L330.0,116.1 L340.0,117.4 L350.0,118.6 L360.0,119.8 L370.0,120.9 L380.0,122.0 L390.0,123.1 L400.0,124.1 L410.0,125.1 L420.0,126.0 L430.0,126.9 L440.0,127.8 L450.0,128.7 L460.0,129.5 L470.0,130.3 L480.0,131.1 L490.0,131.9 L500.0,132.6 L510.0,133.3 L520.0,134.0 L530.0,134.7 L540.0,135.4 L550.0,136.0 L560.0,136.7 L570.0,137.3" class="s2" fill="none"/><line x1="380" y1="60" x2="404" y2="60" class="s1"/><text x="410" y="64" class="tk">lower-viscosity resist</text><line x1="380" y1="78" x2="404" y2="78" class="s2"/><text x="410" y="82" class="tk">higher-viscosity resist</text></svg><figcaption>Figure 2. Thickness versus spin speed following \(t\propto\omega^{-1/2}\), for two resists of different viscosity (normalised to 1 and 2 µm at 3000 rpm).</figcaption></figure>
+<p>For industrial Si processes, resists are usually 1–2 µm thick. High spin speeds give more uniform layers; so for a thick layer, choose a more viscous resist rather than spinning too slowly.</p>
+
+<h2 id="e-s4">4. Edge bead and edge-bead removal</h2>
+<p>At the wafer edge the resist forms a bead 20–30 times the nominal thickness. A rounded wafer edge greatly reduces the bead height; non-round wafers (square samples, pieces) have much taller beads, especially at corners. The edge bead stops the mask from contacting evenly in a contact aligner and sheds particles when it flakes. Edge-bead removal (EBR) sprays solvent onto the edge while the wafer spins, dissolving a narrow ring.</p>
+
+<h2 id="e-s5">5. Soft bake</h2>
+<p>Soft bake evaporates the solvent and densifies the resist after spinning. Typical cycles in the lecture: 90–100 °C for 20 minutes in a convection oven, or 75–85 °C for 45 seconds on a hot plate (always check the datasheet of the specific resist). Production lines also use microwave heating or infrared lamps.</p>
+<ul>
+<li><strong>Convection oven</strong>: solvent at the top surface evaporates first and can form an impermeable skin that traps solvent inside; heating must be slow to avoid solvent burst.</li>
+<li><strong>Hot plate (conduction)</strong>: heat rises from the wafer's bottom, driving out the solvent more thoroughly; fast, controllable and suited to automation; needs a very flat plate for even contact and heating.</li>
+</ul>
+<p>Underbaking leaves solvent, so the resist sticks to the mask and develops unevenly; overbaking decomposes the photoactive compound and reduces sensitivity.</p>
+
+<h2 id="e-s6">6. Coating defects and fixes</h2>
+<div class="tablewrap"><table>
+<tr><th>Defect</th><th>Common causes</th></tr>
+<tr><td>Air bubbles on the surface</td><td>bubbles in the resist; dispense tip cut unevenly or burred; dispensing while the wafer is spinning</td></tr>
+<tr><td>Swirl pattern</td><td>off-centre dispense; acceleration too high; spin time too short; exhaust too strong</td></tr>
+<tr><td>Mark or circle at the centre</td><td>chuck mark (change chuck type)</td></tr>
+<tr><td>Radial streaks</td><td>acceleration too high; off-centre dispense; particles on the surface (larger than the film thickness)</td></tr>
+<tr><td>Uncoated areas</td><td>too little resist dispensed</td></tr>
+<tr><td>Pinholes</td><td>air bubbles; particles in the resist; particles on the substrate</td></tr>
+<tr><td>Striations</td><td>non-uniform drying during spinning; about 30 nm thickness ripples with 80–100 µm period radiating from the centre</td></tr>
+</table></div>
+<p><strong>Wrong thickness</strong>: too thin, lower the spin speed or shorten the main spin step; too thick, raise the speed or lengthen the main step. Either way, check the resist's expiry date, since solvent slowly evaporates and the viscosity changes.</p>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p><p>Ga₂O₃ research often uses small diced samples (e.g. 10 × 10 mm²) rather than round wafers. On small square samples the edge and corner beads take up a large share of the area, so place important devices a few millimetres from the edge or remove the bead with solvent. The Ga₂O₃ surface is an oxide, so in principle HMDS priming works much as on SiO₂; if resist lifts during development, check the dehydration and HMDS steps before changing anything else.</p></div>
+
+<h2 id="e-s7">7. Exercises</h2>
+<ol>
+<li>A resist gives 1.0 µm at 3000 rpm. Using \(t\propto\omega^{-1/2}\), what is the thickness at 5000 rpm? What speed gives 1.3 µm?</li>
+<li>Why should a thick layer not be made by spinning at 800 rpm?</li>
+<li>After coating, you see streaks radiating from an off-centre point. Give two possible causes and how to check.</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> \(1.0\sqrt{3000/5000}=0.77\) µm. \(\omega=3000\,(1.0/1.3)^2\approx1780\) rpm.</p>
+<p><strong>2.</strong> At low speed the centrifugal force is weak, the layer is less uniform, the edge bead is tall and swirls are likely; choose a more viscous resist and spin within the recommended range.</p>
+<p><strong>3.</strong> A particle on the surface (larger than the film thickness), or an off-centre dispense, or too high an acceleration. Check the streak's origin under a microscope: if there is a particle, improve cleaning and filter the resist; if not, adjust the dispense position and acceleration.</p>
+</details>
+
+<h2 id="e-s8">References</h2>
+<ol class="refs">
+<li>W. S. Hwang, lecture <em>Spin coating process</em>, Korea Aerospace University (citing R. B. Darling's EE-527 notes, University of Washington).</li>
+<li>A. G. Emslie, F. T. Bonner, L. G. Peck, "Flow of a viscous liquid on a rotating disk," <em>Journal of Applied Physics</em> 29, 858 (1958).</li>
+<li>D. Meyerhofer, "Characteristics of resist films produced by spinning," <em>Journal of Applied Physics</em> 49, 3993 (1978).</li>
+<li>J. D. Plummer, M. D. Deal, P. B. Griffin, <em>Silicon VLSI Technology</em>, Prentice Hall (2000), Ch. 5.</li>
+</ol>
+</div>
+<nav class="pager"><a href="litho-basics.html">← <span class="l-vi">Quang khắc: chuyển mẫu, độ phân giải và độ sâu tiêu cự</span><span class="l-en">Lithography: pattern transfer, resolution and depth of focus</span></a><a class="n" href="litho-expose-develop.html"><span class="l-vi">Chiếu sáng và tráng rửa</span><span class="l-en">Exposure and development</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên học phần của GS. Wan Sik Hwang, Korea Aerospace University. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt. Hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on the course by Prof. Wan Sik Hwang, Korea Aerospace University. Written by Thi-Thanh-Huong Vo. Figures were redrawn for this page.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>

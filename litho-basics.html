@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi" data-title-vi="Quang khắc: chuyển mẫu, độ phân giải và độ sâu tiêu cự" data-title-en="Lithography: pattern transfer, resolution and depth of focus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lithography: pattern transfer, resolution and depth of focus · Thi-Thanh-Huong Vo</title>
+<meta name="description" content="Lift-off and etch-back, the role of lithography, the Rayleigh formula, DOF, double patterning and the lithography cycle.">
+<meta property="og:title" content="Lithography: pattern transfer, resolution and depth of focus">
+<meta property="og:description" content="Lift-off and etch-back, the role of lithography, the Rayleigh formula, DOF, double patterning and the lithography cycle.">
+<meta property="og:image" content="https://thi-thanh-huong-vo.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+  :root{--paper:#fcfcfd;--ink:#1d2230;--muted:#5d6475;--rule:#e3e5ec;--accent:#4a3f8c;--accent-soft:#eeecf7;--band-head:#eeecf6;
+    --s1:#4a3f8c;--s2:#1f77b4;--s3:#c2410c;--box:#f6f5fb;box-sizing:border-box}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}}
+  :root[data-theme="dark"]{--paper:#15171e;--ink:#e6e7ec;--muted:#9ea3b3;--rule:#2b2f3b;--accent:#a99df0;--accent-soft:#252338;--band-head:#1e1c2c;--s1:#a99df0;--s2:#6cb4ee;--s3:#f59e6b;--box:#1c1b28}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.65;overflow-x:clip}
+  main{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+  header{margin-inline:calc(50% - 50vw);padding:1.25rem calc(50vw - 50%) 2.25rem;background:var(--band-head)}
+  .topbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;margin-bottom:1.5rem}
+  .topbar a{text-decoration:none}
+  .kicker{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--accent);margin:0 0 .5rem}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+  h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0;font-weight:600}
+  .sub{color:var(--muted);margin:.75rem 0 0;font-size:1.05rem;text-align:left}
+  h2{font-size:1.4rem;margin:2.5rem 0 .75rem;font-weight:600}
+  h3{font-size:1.12rem;margin:1.75rem 0 .5rem;font-weight:600}
+  p,li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  a{color:var(--accent);text-underline-offset:.18em}
+  .lead{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;line-height:1.7}
+  .box{background:var(--box);border-left:3px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box .t{font-weight:600;color:var(--accent);margin:0 0 .35rem;text-align:left}
+  .ga{border-left-color:#0f766e}.ga .t{color:#0f766e}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ga{border-left-color:#5eead4}:root:not([data-theme="light"]) .ga .t{color:#5eead4}}
+  figure{margin:1.75rem 0}figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;text-align:left}
+  .fig-svg{width:100%;height:auto;display:block;font-family:"Public Sans",Arial,sans-serif}
+  .fig-svg .ax{stroke:var(--muted);stroke-width:1}.fig-svg .grid{stroke:var(--rule);stroke-width:1}
+  .fig-svg .tk{fill:var(--muted);font-size:11px}.fig-svg .lab{fill:var(--ink);font-size:12px}
+  .fig-svg .s1{stroke:var(--s1);stroke-width:2.5}.fig-svg .s2{stroke:var(--s2);stroke-width:2.5;stroke-dasharray:7 4}.fig-svg .s3{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:2 4}
+  .fig-svg .node{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.fig-svg .nt{fill:var(--ink);font-size:13px}.fig-svg .ns{fill:var(--muted);font-size:11px}
+  .fig-svg .arr{stroke:var(--accent);stroke-width:2;fill:none}.fig-svg .atom{fill:var(--rule);stroke:var(--muted)}.fig-svg .imp{fill:var(--s3)}.fig-svg .vac{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.88rem}
+  .tablewrap{overflow-x:auto}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+  ol.toc{list-style:none;padding:0;margin:0;counter-reset:l}
+  ol.toc li{counter-increment:l;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem 1rem 3.4rem;margin-bottom:.75rem;position:relative;text-align:left}
+  ol.toc li::before{content:counter(l);position:absolute;left:1.1rem;top:.95rem;font-family:"Source Serif 4",serif;font-size:1.5rem;color:var(--accent)}
+  ol.toc a{font-weight:600;font-size:1.05rem;text-decoration:none}ol.toc span{display:block;color:var(--muted);font-size:.93rem;margin-top:.2rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.95rem}
+  .pager a{text-decoration:none;max-width:48%}.pager .n{margin-left:auto;text-align:right}
+  .refs{font-size:.9rem;color:var(--muted)}.refs li{text-align:left;margin-bottom:.35rem}
+  footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+  footer p{text-align:left}
+  html[lang="vi"] .l-en, html[lang="en"] .l-vi{display:none!important}
+  .lang-switch{display:flex;gap:.25rem}
+  .lang-switch button{font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;min-height:32px;border-radius:6px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--muted)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .topright{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+  details.ans{border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0;background:var(--box)}details.ans summary{cursor:pointer;font-weight:600}details.ans p{margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="topbar"><a href="index.html">← Thi-Thanh-Huong Vo</a><div class="topright"><a href="processing.html"><span class="l-vi">Công nghệ chế tạo bán dẫn tiên tiến</span><span class="l-en">Advanced Semiconductor Processing Technology</span></a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div></div></div>
+  <p class="kicker"><span class="l-vi">Phần 11 · Bài 1</span><span class="l-en">Part 11 · Lesson 1</span></p>
+  <h1><span class="l-vi">Quang khắc: chuyển mẫu, độ phân giải và độ sâu tiêu cự</span><span class="l-en">Lithography: pattern transfer, resolution and depth of focus</span></h1>
+  <p class="sub"><span class="l-vi">Lift-off và khắc, vai trò của quang khắc, công thức Rayleigh, DOF, tạo mẫu kép và chu trình quang khắc.</span><span class="l-en">Lift-off and etch-back, the role of lithography, the Rayleigh formula, DOF, double patterning and the lithography cycle.</span></p>
+</header>
+<div class="l-vi">
+<p class="lead">Quang khắc (lithography) là bước chuyển thiết kế từ máy tính của người thiết kế vi mạch xuống wafer. Bài này trình bày các cách chuyển mẫu, vai trò của quang khắc trong dây chuyền, hai đại lượng quyết định giới hạn của nó là độ phân giải và độ sâu tiêu cự, và chuỗi các bước của một chu trình quang khắc.</p>
+
+<h2 id="v-s1">1. Chuyển mẫu từ thiết kế xuống wafer</h2>
+<p>Tên gọi đến từ tiếng Hy Lạp: <em>lithos</em> (đá) và <em>graphein</em> (viết). Bản chất của chế tạo vi mạch là chuyển thông tin hình học từ thiết kế xuống bề mặt wafer. Sau khi cản quang (photoresist) đã được tạo mẫu, có nhiều cách dùng nó để tạo cấu trúc thật: khắc phần vật liệu không được che, mọc vật liệu vào những chỗ hở, hoặc lift-off.</p>
+<figure><svg viewBox="0 0 640 330" class="fig-svg" role="img"><text x="160" y="16" class="nt" text-anchor="middle">Lift-off</text><text x="480" y="16" class="nt" text-anchor="middle">Khắc (etch-back)</text><rect x="20" y="80" width="280" height="16" style="fill:var(--rule);stroke:var(--muted)"/><rect x="40" y="56" width="40" height="24" style="fill:var(--s3);opacity:.75"/><rect x="140" y="56" width="40" height="24" style="fill:var(--s3);opacity:.75"/><rect x="240" y="56" width="40" height="24" style="fill:var(--s3);opacity:.75"/><text x="160" y="114" class="ns" text-anchor="middle">1. phủ và tạo mẫu cản quang</text><rect x="340" y="80" width="280" height="16" style="fill:var(--rule);stroke:var(--muted)"/><rect x="340" y="74" width="280" height="6" style="fill:var(--s2);opacity:.7"/><text x="480" y="114" class="ns" text-anchor="middle">1. lắng đọng màng</text><rect x="20" y="175" width="280" height="16" style="fill:var(--rule);stroke:var(--muted)"/><rect x="40" y="151" width="40" height="24" style="fill:var(--s3);opacity:.75"/><rect x="140" y="151" width="40" height="24" style="fill:var(--s3);opacity:.75"/><rect x="240" y="151" width="40" height="24" style="fill:var(--s3);opacity:.75"/><rect x="40" y="145" width="40" height="6" style="fill:var(--s2);opacity:.7"/><rect x="140" y="145" width="40" height="6" style="fill:var(--s2);opacity:.7"/><rect x="240" y="145" width="40" height="6" style="fill:var(--s2);opacity:.7"/><rect x="80" y="169" width="60" height="6" style="fill:var(--s2);opacity:.7"/><rect x="180" y="169" width="60" height="6" style="fill:var(--s2);opacity:.7"/><rect x="20" y="169" width="20" height="6" style="fill:var(--s2);opacity:.7"/><rect x="280" y="169" width="20" height="6" style="fill:var(--s2);opacity:.7"/><text x="160" y="209" class="ns" text-anchor="middle">2. lắng đọng màng</text><rect x="340" y="175" width="280" height="16" style="fill:var(--rule);stroke:var(--muted)"/><rect x="340" y="169" width="280" height="6" style="fill:var(--s2);opacity:.7"/><rect x="360" y="149" width="40" height="20" style="fill:var(--s3);opacity:.75"/><rect x="460" y="149" width="40" height="20" style="fill:var(--s3);opacity:.75"/><rect x="560" y="149" width="40" height="20" style="fill:var(--s3);opacity:.75"/><text x="480" y="209" class="ns" text-anchor="middle">2. phủ và tạo mẫu cản quang</text><rect x="20" y="270" width="280" height="16" style="fill:var(--rule);stroke:var(--muted)"/><rect x="80" y="264" width="60" height="6" style="fill:var(--s2);opacity:.7"/><rect x="180" y="264" width="60" height="6" style="fill:var(--s2);opacity:.7"/><rect x="20" y="264" width="20" height="6" style="fill:var(--s2);opacity:.7"/><rect x="280" y="264" width="20" height="6" style="fill:var(--s2);opacity:.7"/><text x="160" y="304" class="ns" text-anchor="middle">3. hòa tan cản quang</text><rect x="340" y="270" width="280" height="16" style="fill:var(--rule);stroke:var(--muted)"/><rect x="360" y="264" width="40" height="6" style="fill:var(--s2);opacity:.7"/><rect x="460" y="264" width="40" height="6" style="fill:var(--s2);opacity:.7"/><rect x="560" y="264" width="40" height="6" style="fill:var(--s2);opacity:.7"/><text x="480" y="304" class="ns" text-anchor="middle">3. khắc, bóc cản quang</text></svg><figcaption>Hình 1. Hai cách tạo mẫu một màng mỏng (vẽ lại). Lift-off: cản quang có cực tính ngược với mẫu cuối cùng, màng thừa nằm trên cản quang và bị cuốn đi khi hòa tan cản quang. Khắc: cản quang cùng cực tính với mẫu cuối cùng và che phần màng cần giữ.</figcaption></figure>
+<ul>
+<li><strong>Lift-off</strong>: cản quang mở ra ở chỗ cần màng; màng lắng đọng phủ cả lên cản quang; ngâm dung môi làm cản quang trương và tan, cuốn theo phần màng phía trên. Màng thừa không bao giờ chạm đế. Cần cản quang có mép dốc ngược hoặc lớp kép để màng bị đứt ở mép, và cách lắng đọng có hướng (bốc bay tốt hơn phún xạ).</li>
+<li><strong>Khắc</strong>: lắng đọng màng trước, tạo mẫu cản quang lên trên, khắc phần hở rồi bóc cản quang. Cản quang không bao giờ chạm đế. Đây là cách dùng trong hầu hết dây chuyền CMOS (xem các bài về <a href="etch-fundamentals.html">khắc plasma</a>).</li>
+</ul>
+
+<h2 id="v-s2">2. Vai trò của quang khắc</h2>
+<p>Một wafer CMOS hiện đại có thể đi qua chu trình quang khắc tới khoảng 50 lần. Quang khắc chiếm khoảng 40–50 % tổng thời gian xử lý wafer và cần những thiết bị đắt nhất của nhà máy. Hai chiến lược tạo ảnh cơ bản là cản quang âm (phần được chiếu sáng còn lại) và cản quang dương (phần được chiếu sáng bị tan), sẽ trình bày ở bài <a href="litho-expose-develop.html">chiếu sáng và tráng rửa</a>.</p>
+
+<h2 id="v-s3">3. Độ phân giải</h2>
+<p>Độ phân giải là kích thước nhỏ nhất in được một cách lặp lại. Với hệ chiếu ảnh, nó được ước lượng bằng công thức Rayleigh:</p>
+$$R=CD=k_1\frac{\lambda}{NA}$$
+<figure><svg viewBox="0 0 640 250" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><path d="M120,60 Q320,40 520,60 Q320,80 120,60 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="540" y="64" class="ns" text-anchor="start">thấu kính</text><path d="M140,62 L320,210 L500,62" style="stroke:var(--s1);stroke-width:1.6;fill:none"/><path d="M320,62 V210" style="stroke:var(--muted);stroke-dasharray:4 3"/><path d="M320,150 A60,60 0 0 1 274,172" style="stroke:var(--s3);fill:none;stroke-width:1.4"/><text x="292" y="150" class="nt" text-anchor="end">θ</text><path d="M180,210 H460" style="stroke:var(--ink);stroke-width:2"/><text x="470" y="214" class="ns" text-anchor="start">mặt wafer</text><text x="320" y="238" class="nt" text-anchor="middle">NA = n sin θ</text><text x="80" y="120" class="ns" text-anchor="start">NA lớn: thu nhiều bậc nhiễu xạ hơn,</text><text x="80" y="136" class="ns" text-anchor="start">ảnh sắc hơn nhưng DOF nhỏ</text></svg><figcaption>Hình 2. Khẩu độ số NA = n sin θ đo khả năng của thấu kính thu ánh sáng nhiễu xạ. Thấu kính thu được nhiều bậc nhiễu xạ hơn thì tạo ảnh sắc hơn.</figcaption></figure>
+<ul>
+<li>\(\lambda\): bước sóng ánh sáng chiếu.</li>
+<li>\(NA=n\sin\theta\): khẩu độ số, với \(n\) là chiết suất môi trường giữa thấu kính và wafer (không khí \(n=1\), quang khắc nhúng nước \(n\approx1{,}44\)). Bài giảng dùng gần đúng \(NA\approx2r_0/D\), với \(r_0\) là bán kính thấu kính và \(D\) là khoảng cách tới vật.</li>
+<li>\(k_1\): hệ số công nghệ, gộp ảnh hưởng của cản quang, cách chiếu sáng và các kỹ thuật mặt nạ. Với một lần chiếu, \(k_1\) không thể nhỏ hơn 0,25.</li>
+</ul>
+<p>Muốn in nhỏ hơn có ba hướng: giảm λ (từ đèn thủy ngân tới laser excimer KrF, ArF, rồi EUV), tăng NA (thấu kính lớn hơn, quang khắc nhúng), và giảm \(k_1\) (mặt nạ dịch pha, hiệu chỉnh cận kề quang học, chiếu sáng lệch trục).</p>
+
+<h2 id="v-s4">4. Độ sâu tiêu cự</h2>
+<p>Độ sâu tiêu cự (DOF) là khoảng dọc trục mà ảnh vẫn đủ sắc:</p>
+$$DOF=k_2\frac{\lambda}{NA^2}$$
+<p>(bài giảng viết dạng nửa khoảng \(\pm k_2\lambda/2NA^2\) quanh mặt phẳng tiêu cự). NA nhỏ cho DOF lớn, như máy ảnh dùng một lần với thấu kính nhỏ: gần như mọi thứ đều nét, nhưng độ phân giải kém. Vì R tỉ lệ với 1/NA còn DOF tỉ lệ với 1/NA², tăng NA để cải thiện độ phân giải làm DOF giảm nhanh hơn; do đó giảm bước sóng thường được ưu tiên hơn. Thông thường mặt phẳng tiêu cự được đặt ở giữa lớp cản quang. DOF nhỏ là lý do cần bề mặt phẳng (xem bài <a href="planarization.html">làm phẳng</a>).</p>
+
+<h2 id="v-s5">5. Thách thức và tạo mẫu kép</h2>
+<p>Từ những năm 2000, kích thước chi tiết giảm nhanh hơn bước sóng: với ArF 193 nm, ngay cả khi nhúng nước (NA = 1,35) và \(k_1=0{,}25\), giới hạn một lần chiếu là khoảng 36 nm. Để in nhỏ hơn mà chưa có EUV, ngành công nghiệp dùng tạo mẫu kép: chia mẫu thành hai lần in và khắc (LELE), hoặc dùng spacer tự căn chỉnh (SADP, SAQP, xem bài <a href="etch-profile-integration.html">tích hợp mẫu</a>).</p>
+
+<h2 id="v-s6">6. Chu trình quang khắc</h2>
+<figure><svg viewBox="0 0 640 220" class="fig-svg" role="img"><defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="20" y="30" width="104" height="46" rx="6" class="node"/><text x="72" y="58" class="ns" text-anchor="middle">Chuẩn bị bề mặt</text><path d="M124,53 H140" class="arr" marker-end="url(#mv)"/><rect x="144" y="30" width="104" height="46" rx="6" class="node"/><text x="196" y="58" class="ns" text-anchor="middle">Phủ quay</text><path d="M248,53 H264" class="arr" marker-end="url(#mv)"/><rect x="268" y="30" width="104" height="46" rx="6" class="node"/><text x="320" y="58" class="ns" text-anchor="middle">Nướng mềm</text><path d="M372,53 H388" class="arr" marker-end="url(#mv)"/><rect x="392" y="30" width="104" height="46" rx="6" class="node"/><text x="444" y="58" class="ns" text-anchor="middle">Căn chỉnh</text><path d="M496,53 H512" class="arr" marker-end="url(#mv)"/><rect x="516" y="30" width="104" height="46" rx="6" class="node"/><text x="568" y="58" class="ns" text-anchor="middle">Chiếu sáng</text><path d="M568,76 V136" class="arr" marker-end="url(#mv)"/><rect x="516" y="140" width="104" height="46" rx="6" class="node"/><text x="568" y="168" class="ns" text-anchor="middle">Nướng sau chiếu</text><path d="M516,163 H500" class="arr" marker-end="url(#mv)"/><rect x="392" y="140" width="104" height="46" rx="6" class="node"/><text x="444" y="168" class="ns" text-anchor="middle">Tráng rửa</text><path d="M392,163 H376" class="arr" marker-end="url(#mv)"/><rect x="268" y="140" width="104" height="46" rx="6" class="node"/><text x="320" y="168" class="ns" text-anchor="middle">Nướng cứng</text><path d="M268,163 H252" class="arr" marker-end="url(#mv)"/><rect x="144" y="140" width="104" height="46" rx="6" class="node"/><text x="196" y="168" class="ns" text-anchor="middle">Khắc/cấy/lift-off</text><path d="M144,163 H128" class="arr" marker-end="url(#mv)"/><rect x="20" y="140" width="104" height="46" rx="6" class="node"/><text x="72" y="168" class="ns" text-anchor="middle">Bóc, tro hóa</text><text x="320" y="206" class="ns" text-anchor="middle">Một wafer CMOS hiện đại có thể đi qua chu trình này tới khoảng 50 lần</text></svg><figcaption>Hình 3. Các bước của một chu trình quang khắc.</figcaption></figure>
+<p>Chuẩn bị bề mặt → phủ quay → nướng mềm → căn chỉnh → chiếu sáng → (nướng sau chiếu) → tráng rửa → nướng cứng → dùng cản quang làm mặt nạ cho khắc, cấy ion hoặc lift-off → bóc cản quang → làm sạch sau xử lý (tro hóa). Hai bài tiếp theo đi qua từng bước.</p>
+
+<div class="box ga"><p class="t">Góc nhìn Ga₂O₃</p><p>Linh kiện Ga₂O₃ ở quy mô phòng thí nghiệm thường dùng máy căn chỉnh tiếp xúc hoặc máy ghi laser không mặt nạ với kích thước chi tiết từ khoảng một tới vài micromet; cổng dưới micromet thường được tạo bằng quang khắc chùm điện tử. Tiếp xúc Schottky và ohmic (Ni/Au, Ti/Au) phần lớn được tạo bằng lift-off, vì khắc kim loại quý trên Ga₂O₃ khó và dễ gây hư hỏng bề mặt. Cách vẽ mặt nạ cho các bước này có ở chương trình <a href="cad-tutorial.html">AutoCAD cho thiết kế mặt nạ</a>.</p></div>
+
+<h2 id="v-s7">7. Bài tập</h2>
+<ol>
+<li>Với \(k_1=0{,}6\) và \(NA=0{,}6\), tính độ phân giải cho g-line (436 nm), i-line (365 nm), KrF (248 nm) và ArF (193 nm).</li>
+<li>Cùng các điều kiện, với \(k_2=0{,}6\), tính DOF theo \(DOF=k_2\lambda/NA^2\).</li>
+<li>Một máy ArF nhúng nước có NA = 1,35. Kích thước nhỏ nhất in được trong một lần chiếu là bao nhiêu? Vì sao không giảm được nữa bằng cách chỉ tối ưu cản quang?</li>
+</ol>
+<details class="ans"><summary>Đáp án và hướng dẫn</summary>
+<p><strong>1.</strong> \(R=k_1\lambda/NA=\lambda\): 0,436; 0,365; 0,248; 0,193 µm.</p>
+<p><strong>2.</strong> \(DOF=0{,}6\lambda/0{,}36=1{,}67\lambda\): 0,73; 0,61; 0,41; 0,32 µm. DOF chỉ vài trăm nanomet, nên bề mặt gồ ghề vài trăm nanomet đã làm mất nét.</p>
+<p><strong>3.</strong> \(R=0{,}25\times193/1{,}35\approx36\) nm. \(k_1=0{,}25\) là giới hạn lý thuyết cho một lần chiếu (chỉ hai bậc nhiễu xạ lọt vào thấu kính); cản quang tốt hơn không vượt được giới hạn đó, phải dùng tạo mẫu kép hoặc giảm λ.</p>
+</details>
+
+<h2 id="v-s8">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. S. Hwang, bài giảng <em>Lithography</em>, Korea Aerospace University.</li>
+<li>J. D. Plummer, M. D. Deal, P. B. Griffin, <em>Silicon VLSI Technology</em>, Prentice Hall (2000), Ch. 5.</li>
+<li>C. A. Mack, <em>Fundamental Principles of Optical Lithography</em>, Wiley (2007).</li>
+<li>H. J. Levinson, <em>Principles of Lithography</em>, 4th ed., SPIE Press (2019).</li>
+</ol>
+</div>
+<div class="l-en">
+<p class="lead">Lithography is the step that moves a design from the IC designer's workstation onto the wafer. This lesson covers the ways patterns are transferred, the role of lithography in the fab, the two quantities that set its limits (resolution and depth of focus), and the sequence of steps in a lithography cycle.</p>
+
+<h2 id="e-s1">1. Transferring a pattern from design to wafer</h2>
+<p>The name comes from Greek: <em>lithos</em> (stone) and <em>graphein</em> (to write). The essence of IC fabrication is transferring geometric information from the design onto the wafer surface. Once the photoresist has been patterned, there are several ways to use it to make real structures: etch the uncovered material, grow material into the openings, or lift off.</p>
+<figure><svg viewBox="0 0 640 330" class="fig-svg" role="img"><text x="160" y="16" class="nt" text-anchor="middle">Lift-off</text><text x="480" y="16" class="nt" text-anchor="middle">Etch-back</text><rect x="20" y="80" width="280" height="16" style="fill:var(--rule);stroke:var(--muted)"/><rect x="40" y="56" width="40" height="24" style="fill:var(--s3);opacity:.75"/><rect x="140" y="56" width="40" height="24" style="fill:var(--s3);opacity:.75"/><rect x="240" y="56" width="40" height="24" style="fill:var(--s3);opacity:.75"/><text x="160" y="114" class="ns" text-anchor="middle">1. coat and pattern resist</text><rect x="340" y="80" width="280" height="16" style="fill:var(--rule);stroke:var(--muted)"/><rect x="340" y="74" width="280" height="6" style="fill:var(--s2);opacity:.7"/><text x="480" y="114" class="ns" text-anchor="middle">1. deposit the film</text><rect x="20" y="175" width="280" height="16" style="fill:var(--rule);stroke:var(--muted)"/><rect x="40" y="151" width="40" height="24" style="fill:var(--s3);opacity:.75"/><rect x="140" y="151" width="40" height="24" style="fill:var(--s3);opacity:.75"/><rect x="240" y="151" width="40" height="24" style="fill:var(--s3);opacity:.75"/><rect x="40" y="145" width="40" height="6" style="fill:var(--s2);opacity:.7"/><rect x="140" y="145" width="40" height="6" style="fill:var(--s2);opacity:.7"/><rect x="240" y="145" width="40" height="6" style="fill:var(--s2);opacity:.7"/><rect x="80" y="169" width="60" height="6" style="fill:var(--s2);opacity:.7"/><rect x="180" y="169" width="60" height="6" style="fill:var(--s2);opacity:.7"/><rect x="20" y="169" width="20" height="6" style="fill:var(--s2);opacity:.7"/><rect x="280" y="169" width="20" height="6" style="fill:var(--s2);opacity:.7"/><text x="160" y="209" class="ns" text-anchor="middle">2. deposit the film</text><rect x="340" y="175" width="280" height="16" style="fill:var(--rule);stroke:var(--muted)"/><rect x="340" y="169" width="280" height="6" style="fill:var(--s2);opacity:.7"/><rect x="360" y="149" width="40" height="20" style="fill:var(--s3);opacity:.75"/><rect x="460" y="149" width="40" height="20" style="fill:var(--s3);opacity:.75"/><rect x="560" y="149" width="40" height="20" style="fill:var(--s3);opacity:.75"/><text x="480" y="209" class="ns" text-anchor="middle">2. coat and pattern resist</text><rect x="20" y="270" width="280" height="16" style="fill:var(--rule);stroke:var(--muted)"/><rect x="80" y="264" width="60" height="6" style="fill:var(--s2);opacity:.7"/><rect x="180" y="264" width="60" height="6" style="fill:var(--s2);opacity:.7"/><rect x="20" y="264" width="20" height="6" style="fill:var(--s2);opacity:.7"/><rect x="280" y="264" width="20" height="6" style="fill:var(--s2);opacity:.7"/><text x="160" y="304" class="ns" text-anchor="middle">3. dissolve the resist</text><rect x="340" y="270" width="280" height="16" style="fill:var(--rule);stroke:var(--muted)"/><rect x="360" y="264" width="40" height="6" style="fill:var(--s2);opacity:.7"/><rect x="460" y="264" width="40" height="6" style="fill:var(--s2);opacity:.7"/><rect x="560" y="264" width="40" height="6" style="fill:var(--s2);opacity:.7"/><text x="480" y="304" class="ns" text-anchor="middle">3. etch, strip resist</text></svg><figcaption>Figure 1. Two ways to pattern a thin film (redrawn). Lift-off: the resist has the opposite polarity to the final pattern; the excess film sits on the resist and is carried away when the resist dissolves. Etch-back: the resist has the same polarity as the final pattern and protects the film to be kept.</figcaption></figure>
+<ul>
+<li><strong>Lift-off</strong>: the resist is open where the film is wanted; the deposited film covers the resist too; a solvent swells and dissolves the resist, carrying off the film on top. The excess film never touches the substrate. It needs a re-entrant resist edge or a bilayer so the film breaks at the edge, and a directional deposition (evaporation works better than sputtering).</li>
+<li><strong>Etch-back</strong>: deposit the film first, pattern resist on top, etch the open areas and strip the resist. The resist never touches the substrate. This is the route used in almost all CMOS flows (see the <a href="etch-fundamentals.html">plasma etching</a> lessons).</li>
+</ul>
+
+<h2 id="e-s2">2. The role of lithography</h2>
+<p>A modern CMOS wafer may pass through the lithography cycle up to about 50 times. Lithography accounts for about 40–50 % of total wafer processing time and requires the most expensive tools in the fab. The two basic imaging strategies are negative resist (exposed areas remain) and positive resist (exposed areas dissolve), covered in the <a href="litho-expose-develop.html">exposure and development</a> lesson.</p>
+
+<h2 id="e-s3">3. Resolution</h2>
+<p>Resolution is the smallest feature that can be printed repeatably. For a projection system it is estimated by the Rayleigh formula:</p>
+$$R=CD=k_1\frac{\lambda}{NA}$$
+<figure><svg viewBox="0 0 640 250" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><path d="M120,60 Q320,40 520,60 Q320,80 120,60 Z" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="540" y="64" class="ns" text-anchor="start">lens</text><path d="M140,62 L320,210 L500,62" style="stroke:var(--s1);stroke-width:1.6;fill:none"/><path d="M320,62 V210" style="stroke:var(--muted);stroke-dasharray:4 3"/><path d="M320,150 A60,60 0 0 1 274,172" style="stroke:var(--s3);fill:none;stroke-width:1.4"/><text x="292" y="150" class="nt" text-anchor="end">θ</text><path d="M180,210 H460" style="stroke:var(--ink);stroke-width:2"/><text x="470" y="214" class="ns" text-anchor="start">wafer surface</text><text x="320" y="238" class="nt" text-anchor="middle">NA = n sin θ</text><text x="80" y="120" class="ns" text-anchor="start">large NA: collects more diffraction orders,</text><text x="80" y="136" class="ns" text-anchor="start">sharper image but small DOF</text></svg><figcaption>Figure 2. The numerical aperture NA = n sin θ measures a lens's ability to collect diffracted light. A lens that collects more diffraction orders forms a sharper image.</figcaption></figure>
+<ul>
+<li>\(\lambda\): exposure wavelength.</li>
+<li>\(NA=n\sin\theta\): numerical aperture, with \(n\) the refractive index between lens and wafer (air \(n=1\), water immersion \(n\approx1.44\)). The lecture uses the approximation \(NA\approx2r_0/D\), with \(r_0\) the lens radius and \(D\) the distance to the object.</li>
+<li>\(k_1\): a process factor lumping together resist, illumination and mask techniques. For a single exposure, \(k_1\) cannot be smaller than 0.25.</li>
+</ul>
+<p>Printing smaller has three routes: reduce λ (from mercury lamps to KrF and ArF excimer lasers, then EUV), increase NA (bigger lenses, immersion), and reduce \(k_1\) (phase-shift masks, optical proximity correction, off-axis illumination).</p>
+
+<h2 id="e-s4">4. Depth of focus</h2>
+<p>Depth of focus (DOF) is the range along the axis over which the image stays sharp enough:</p>
+$$DOF=k_2\frac{\lambda}{NA^2}$$
+<p>(the lecture writes it as a half-range \(\pm k_2\lambda/2NA^2\) about the focal plane). Small NA gives large DOF, like a disposable camera with a tiny lens: almost everything is in focus, but resolution is poor. Since R scales with 1/NA while DOF scales with 1/NA², raising NA to improve resolution shrinks DOF faster; so reducing the wavelength is usually preferred. The focal plane is normally set at the middle of the resist layer. Small DOF is why flat surfaces are needed (see the <a href="planarization.html">planarization</a> lesson).</p>
+
+<h2 id="e-s5">5. The challenge and double patterning</h2>
+<p>Since the 2000s, feature sizes have shrunk faster than the wavelength: with ArF at 193 nm, even with water immersion (NA = 1.35) and \(k_1=0.25\), the single-exposure limit is about 36 nm. To print smaller before EUV was available, the industry used double patterning: split the pattern into two print-and-etch passes (LELE), or use self-aligned spacers (SADP, SAQP, see the <a href="etch-profile-integration.html">pattern integration</a> lesson).</p>
+
+<h2 id="e-s6">6. The lithography cycle</h2>
+<figure><svg viewBox="0 0 640 220" class="fig-svg" role="img"><defs><marker id="me" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs><rect x="20" y="30" width="104" height="46" rx="6" class="node"/><text x="72" y="58" class="ns" text-anchor="middle">Surface prep</text><path d="M124,53 H140" class="arr" marker-end="url(#me)"/><rect x="144" y="30" width="104" height="46" rx="6" class="node"/><text x="196" y="58" class="ns" text-anchor="middle">Spin coat</text><path d="M248,53 H264" class="arr" marker-end="url(#me)"/><rect x="268" y="30" width="104" height="46" rx="6" class="node"/><text x="320" y="58" class="ns" text-anchor="middle">Soft bake</text><path d="M372,53 H388" class="arr" marker-end="url(#me)"/><rect x="392" y="30" width="104" height="46" rx="6" class="node"/><text x="444" y="58" class="ns" text-anchor="middle">Align</text><path d="M496,53 H512" class="arr" marker-end="url(#me)"/><rect x="516" y="30" width="104" height="46" rx="6" class="node"/><text x="568" y="58" class="ns" text-anchor="middle">Expose</text><path d="M568,76 V136" class="arr" marker-end="url(#me)"/><rect x="516" y="140" width="104" height="46" rx="6" class="node"/><text x="568" y="168" class="ns" text-anchor="middle">PEB</text><path d="M516,163 H500" class="arr" marker-end="url(#me)"/><rect x="392" y="140" width="104" height="46" rx="6" class="node"/><text x="444" y="168" class="ns" text-anchor="middle">Develop</text><path d="M392,163 H376" class="arr" marker-end="url(#me)"/><rect x="268" y="140" width="104" height="46" rx="6" class="node"/><text x="320" y="168" class="ns" text-anchor="middle">Hard bake</text><path d="M268,163 H252" class="arr" marker-end="url(#me)"/><rect x="144" y="140" width="104" height="46" rx="6" class="node"/><text x="196" y="168" class="ns" text-anchor="middle">Etch/implant/lift-off</text><path d="M144,163 H128" class="arr" marker-end="url(#me)"/><rect x="20" y="140" width="104" height="46" rx="6" class="node"/><text x="72" y="168" class="ns" text-anchor="middle">Strip, ash</text><text x="320" y="206" class="ns" text-anchor="middle">A modern CMOS wafer may go through this cycle up to about 50 times</text></svg><figcaption>Figure 3. The steps of a lithography cycle.</figcaption></figure>
+<p>Surface preparation → spin coating → soft bake → alignment → exposure → (post-exposure bake) → development → hard bake → use the resist as a mask for etching, implantation or lift-off → strip the resist → post-process cleaning (ashing). The next two lessons go through each step.</p>
+
+<div class="box ga"><p class="t">Ga₂O₃ perspective</p><p>Lab-scale Ga₂O₃ devices usually use contact aligners or maskless laser writers, with features from about one to a few micrometres; sub-micrometre gates are usually made by electron-beam lithography. Schottky and ohmic contacts (Ni/Au, Ti/Au) are mostly patterned by lift-off, because etching noble metals on Ga₂O₃ is difficult and risks surface damage. Drawing the masks for these steps is covered in the <a href="cad-tutorial.html">AutoCAD for mask design</a> programme.</p></div>
+
+<h2 id="e-s7">7. Exercises</h2>
+<ol>
+<li>With \(k_1=0.6\) and \(NA=0.6\), compute the resolution for g-line (436 nm), i-line (365 nm), KrF (248 nm) and ArF (193 nm).</li>
+<li>Under the same conditions, with \(k_2=0.6\), compute DOF from \(DOF=k_2\lambda/NA^2\).</li>
+<li>An ArF immersion tool has NA = 1.35. What is the smallest feature printable in one exposure? Why can it not be reduced further just by optimising the resist?</li>
+</ol>
+<details class="ans"><summary>Answers and hints</summary>
+<p><strong>1.</strong> \(R=k_1\lambda/NA=\lambda\): 0.436; 0.365; 0.248; 0.193 µm.</p>
+<p><strong>2.</strong> \(DOF=0.6\lambda/0.36=1.67\lambda\): 0.73; 0.61; 0.41; 0.32 µm. DOF is only a few hundred nanometres, so a surface with a few hundred nanometres of topography already loses focus.</p>
+<p><strong>3.</strong> \(R=0.25\times193/1.35\approx36\) nm. \(k_1=0.25\) is the theoretical single-exposure limit (only two diffraction orders enter the lens); a better resist cannot beat it, so double patterning or a shorter λ is needed.</p>
+</details>
+
+<h2 id="e-s8">References</h2>
+<ol class="refs">
+<li>W. S. Hwang, lecture <em>Lithography</em>, Korea Aerospace University.</li>
+<li>J. D. Plummer, M. D. Deal, P. B. Griffin, <em>Silicon VLSI Technology</em>, Prentice Hall (2000), Ch. 5.</li>
+<li>C. A. Mack, <em>Fundamental Principles of Optical Lithography</em>, Wiley (2007).</li>
+<li>H. J. Levinson, <em>Principles of Lithography</em>, 4th ed., SPIE Press (2019).</li>
+</ol>
+</div>
+<nav class="pager"><a href="cmp-defects.html">← <span class="l-vi">CMP: thông số quy trình và khuyết tật</span><span class="l-en">CMP: process parameters and defects</span></a><a class="n" href="litho-spin-coat.html"><span class="l-vi">Phủ cản quang: làm sạch, lớp mồi, phủ quay, nướng mềm</span><span class="l-en">Resist coating: cleaning, priming, spin coating, soft bake</span> →</a></nav>
+<footer><p><span class="l-vi">Biên soạn dựa trên học phần của GS. Wan Sik Hwang, Korea Aerospace University. Nội dung do Thi-Thanh-Huong Vo viết bằng tiếng Việt. Hình minh họa được vẽ lại cho trang này.</span><span class="l-en">Based on the course by Prof. Wan Sik Hwang, Korea Aerospace University. Written by Thi-Thanh-Huong Vo. Figures were redrawn for this page.</span></p></footer>
+</main>
+
+<script>
+(function(){
+  var T={vi:document.documentElement.dataset.titleVi,en:document.documentElement.dataset.titleEn};
+  function apply(l){document.documentElement.lang=l;document.title=T[l]+' · Thi-Thanh-Huong Vo';
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
+  apply(s==='vi'?'vi':'en');
+})();
+</script>
+</body>
+</html>
